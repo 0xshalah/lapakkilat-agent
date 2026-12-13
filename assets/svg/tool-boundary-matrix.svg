@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" role="img" aria-label="Matriks Pemisahan Safe Tools dan Sensitive HITL Tools">
+  <title>Agent Tool Boundary Matrix (Zod Verified)</title>
+  <rect width="600" height="280" fill="#0C0E10"/>
+  <text x="20" y="30" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.2">AGENT TOOL BOUNDARY MATRIX (ZOD VERIFIED)</text>
+
+  <!-- Safe Tools -->
+  <g transform="translate(20, 48)">
+    <rect width="560" height="106" fill="#121519" stroke="#24282E" stroke-width="1.2"/>
+    <text x="16" y="26" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">SAFE TOOLS (EKSEKUSI OTOMATIS)</text>
+    <g font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#A3AAB2">
+      <rect x="16" y="38" width="166" height="24" fill="#0C0E10" stroke="#363C44"/><text x="24" y="54">decompose_scene_media()</text>
+      <rect x="190" y="38" width="128" height="24" fill="#0C0E10" stroke="#363C44"/><text x="198" y="54">evaluate_offer()</text>
+      <rect x="326" y="38" width="174" height="24" fill="#0C0E10" stroke="#363C44"/><text x="334" y="54">rank_competing_offers()</text>
+      <rect x="16" y="70" width="184" height="24" fill="#0C0E10" stroke="#363C44"/><text x="24" y="86">propose_counter_bundle()</text>
+      <rect x="208" y="70" width="194" height="24" fill="#0C0E10" stroke="#363C44"/><text x="216" y="86">generate_channel_pitches()</text>
+    </g>
+  </g>
+
+  <!-- Sensitive HITL Tools -->
+  <g transform="translate(20, 168)">
+    <rect width="560" height="92" fill="#121519" stroke="#CCFF00" stroke-width="1.4"/>
+    <rect width="4" height="92" fill="#CCFF00"/>
+    <text x="18" y="26" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">SENSITIVE TOOLS (WAJIB HITL 1-KLIK PENJUAL)</text>
+    <g font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#F5F4EE">
+      <rect x="18" y="38" width="178" height="24" fill="#0C0E10" stroke="#CCFF00"/><text x="26" y="54">submit_deal_for_hitl()</text>
+      <rect x="204" y="38" width="224" height="24" fill="#0C0E10" stroke="#CCFF00"/><text x="212" y="54">recalculate_remaining_bundles()</text>
+    </g>
+    <text x="18" y="80" fill="#8B929A" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5">[ REQUIRES SELLER CONFIRMATION + ATOMIC DB LOCK ]</text>
+  </g>
+</svg>
