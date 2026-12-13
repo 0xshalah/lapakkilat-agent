@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" role="img" aria-label="LapakKilat AGENT Horizontal Logo (Dark Theme)">
+  <title>LapakKilat AGENT Horizontal Logo (Dark Theme)</title>
+  <g transform="translate(20, 20) scale(0.80)">
+    <path fill="#F5F4EE" d="M 0 0 H 21 V 70 H 35 L 18 100 H 0 Z"/>
+    <path fill="#F5F4EE" d="M 37 0 H 73 L 100 27 V 100 H 21 L 52.5 68.5 L 60.5 79 H 80 L 57.5 48 L 77.5 21 H 58 L 37 48.5 Z"/>
+    <path fill="#CCFF00" d="M 49.5 48 H 57 L 46.5 62 H 39 Z"/>
+  </g>
+  <text x="122" y="79" font-family="'Noto Sans', 'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#F5F4EE">LapakKilat</text>
+  <g transform="translate(422, 37)">
+    <rect x="0.75" y="0.75" width="148.5" height="44.5" fill="none" stroke="#CCFF00" stroke-width="2.2"/>
+    <text x="75" y="31" text-anchor="middle" font-family="'Noto Mono', 'JetBrains Mono', monospace" font-size="25" font-weight="600" letter-spacing="3.5" fill="#CCFF00">AGENT</text>
+  </g>
+</svg>

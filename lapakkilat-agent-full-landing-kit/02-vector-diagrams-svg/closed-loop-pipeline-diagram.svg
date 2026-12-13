@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Diagram Alur Closed-Loop LapakKilat-Agent">
+  <title>LapakKilat-Agent 4-Stage Closed-Loop Pipeline</title>
+  <rect width="1200" height="420" fill="#0C0E10"/>
+  <!-- Hairline subtle grid -->
+  <g stroke="#24282E" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+  </g>
+  <text x="36" y="38" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="600" letter-spacing="1.8">02 // CLOSED-LOOP PIPELINE // FOUR AUTONOMOUS STAGES</text>
+
+  <!-- Stage 01 -->
+  <g transform="translate(36, 86)">
+    <rect width="256" height="198" fill="#121519" stroke="#24282E" stroke-width="1.2"/>
+    <rect width="256" height="3" fill="#F5F4EE"/>
+    <text x="18" y="34" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" font-weight="700">01 // INGEST SCENE</text>
+    <rect x="18" y="48" width="212" height="24" fill="#0C0E10" stroke="#363C44" stroke-width="1"/>
+    <text x="26" y="64" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">decompose_scene_media()</text>
+    <text x="18" y="102" fill="#F5F4EE" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">1 foto meja / video 5 dtk</text>
+    <text x="18" y="124" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">Gemini 2.5 Flash box_2d</text>
+    <text x="18" y="144" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">+ 8% crop pad + rembg</text>
+    <text x="18" y="178" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">LATENSI: &lt; 12 DTK (5 ITEM)</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 292 185 H 320 M 313 179 L 320 185 L 313 191" fill="none" stroke="#8B929A" stroke-width="1.5"/>
+
+  <!-- Stage 02 -->
+  <g transform="translate(324, 86)">
+    <rect width="256" height="198" fill="#121519" stroke="#24282E" stroke-width="1.2"/>
+    <rect width="256" height="3" fill="#F5F4EE"/>
+    <text x="18" y="34" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" font-weight="700">02 // DISTRIBUSI</text>
+    <rect x="18" y="48" width="216" height="24" fill="#0C0E10" stroke="#363C44" stroke-width="1"/>
+    <text x="26" y="64" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">generate_channel_pitches()</text>
+    <text x="18" y="102" fill="#F5F4EE" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">Etalase /s/slug tanpa login</text>
+    <text x="18" y="124" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">Auto-pitch WA Grup, IG Story</text>
+    <text x="18" y="144" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">&amp; deep link ?bundle=bnd_02</text>
+    <text x="18" y="178" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">ZERO-LOGIN BUYER ENTRY</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 580 185 H 608 M 601 179 L 608 185 L 601 191" fill="none" stroke="#8B929A" stroke-width="1.5"/>
+
+  <!-- Stage 03 -->
+  <g transform="translate(612, 86)">
+    <rect width="256" height="198" fill="#121519" stroke="#24282E" stroke-width="1.2"/>
+    <rect width="256" height="3" fill="#F59E0B"/>
+    <text x="18" y="34" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" font-weight="700">03 // TAWAR PARALEL</text>
+    <rect x="18" y="48" width="212" height="24" fill="#0C0E10" stroke="#363C44" stroke-width="1"/>
+    <text x="26" y="64" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">rank_competing_offers()</text>
+    <text x="18" y="102" fill="#F5F4EE" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">Antrean Time-Value Score</text>
+    <text x="18" y="124" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">Concession Ladder R1-R3</text>
+    <text x="18" y="144" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">+ Counter-Bundle slow stock</text>
+    <text x="18" y="178" fill="#F59E0B" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">FLOOR_PRICE: ISOLATED</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 868 185 H 896 M 889 179 L 896 185 L 889 191" fill="none" stroke="#8B929A" stroke-width="1.5"/>
+
+  <!-- Stage 04 (HITL Highlight) -->
+  <g transform="translate(900, 86)">
+    <rect width="264" height="198" fill="#121519" stroke="#CCFF00" stroke-width="1.8"/>
+    <rect width="264" height="4" fill="#CCFF00"/>
+    <text x="18" y="34" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" font-weight="700">04 // HITL &amp; RE-ROUTING</text>
+    <rect x="18" y="48" width="216" height="24" fill="#0C0E10" stroke="#CCFF00" stroke-width="1"/>
+    <text x="26" y="64" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">submit_deal_for_hitl()</text>
+    <text x="18" y="102" fill="#F5F4EE" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">Setujui 1-Klik kunci stok</text>
+    <text x="18" y="124" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">Atomic SQL + items.version</text>
+    <text x="18" y="144" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="12">Trigger re-optimasi bundel</text>
+    <rect x="18" y="162" width="150" height="24" fill="#CCFF00"/>
+    <text x="93" y="178" text-anchor="middle" fill="#0C0E10" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" font-weight="700">SETUJUI 1-KLIK</text>
+  </g>
+
+  <!-- Closed-Loop Feedback Orthogonal Route from Stage 04 bottom -> Stage 02 bottom -->
+  <path d="M 1032 284 V 326 H 452 V 290" fill="none" stroke="#CCFF00" stroke-width="2"/>
+  <path d="M 445 298 L 452 288 L 459 298" fill="none" stroke="#CCFF00" stroke-width="2"/>
+  <rect x="498" y="311" width="510" height="30" fill="#CCFF00"/>
+  <text x="753" y="330" text-anchor="middle" fill="#0C0E10" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">CLOSED-LOOP: recalculate_remaining_bundles() -> REVENUE GAP &amp; ETALASE DIPERBARUI</text>
+
+  <text x="36" y="394" fill="#8B929A" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">LATENSI INGEST: &lt; 12 DTK (5 ITEM)  |  LATENSI TAWAR: &lt; 2.5 DTK  |  ZERO CUSTOM ML TRAINING</text>
+</svg>

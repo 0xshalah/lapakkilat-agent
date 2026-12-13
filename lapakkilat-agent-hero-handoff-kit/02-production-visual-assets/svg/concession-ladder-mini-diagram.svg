@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" role="img" aria-label="Deterministic Concession Ladder R1 to R3">
+  <title>Deterministic Concession Ladder R1-R3 (Zero-Trust Floor Price Isolation)</title>
+  <rect width="840" height="220" fill="#0C0E10"/>
+  <rect x="1" y="1" width="838" height="218" fill="none" stroke="#24282E" stroke-width="2"/>
+  <text x="24" y="34" font-family="'Noto Mono', monospace" font-size="12" letter-spacing="1.4" fill="#CCFF00">DETERMINISTIC CONCESSION LADDER // ZERO-TRUST PRICING ENGINE</text>
+  <line x1="24" y1="48" x2="816" y2="48" stroke="#24282E" stroke-width="1"/>
+
+  <rect x="24" y="68" width="236" height="124" fill="#121519" stroke="#24282E" stroke-width="1.5"/>
+  <rect x="24" y="68" width="4" height="124" fill="#F5F4EE"/>
+  <text x="42" y="94" font-family="'Noto Mono', monospace" font-size="11" fill="#8B929A">ROUND 01 // HOLD</text>
+  <text x="42" y="122" font-family="'Noto Sans', sans-serif" font-size="16" font-weight="700" fill="#F5F4EE">Max -5% Buffer</text>
+  <text x="42" y="148" font-family="'Noto Sans', sans-serif" font-size="11.5" fill="#A3AAB2">Highlight photo condition</text>
+  <text x="42" y="168" font-family="'Noto Sans', sans-serif" font-size="11.5" fill="#A3AAB2">and box completeness.</text>
+
+  <rect x="302" y="68" width="236" height="124" fill="#121519" stroke="#24282E" stroke-width="1.5"/>
+  <rect x="302" y="68" width="4" height="124" fill="#F59E0B"/>
+  <text x="320" y="94" font-family="'Noto Mono', monospace" font-size="11" fill="#F59E0B">ROUND 02 // COUNTER-BUNDLE</text>
+  <text x="320" y="122" font-family="'Noto Sans', sans-serif" font-size="16" font-weight="700" fill="#F5F4EE">Max -30% or Bundle</text>
+  <text x="320" y="148" font-family="'Noto Sans', sans-serif" font-size="11.5" fill="#A3AAB2">Pair with SLOW_MOVING</text>
+  <text x="320" y="168" font-family="'Noto Sans', sans-serif" font-size="11.5" fill="#A3AAB2">stock to protect margin.</text>
+
+  <rect x="580" y="68" width="236" height="124" fill="#121519" stroke="#CCFF00" stroke-width="1.5"/>
+  <rect x="580" y="68" width="4" height="124" fill="#CCFF00"/>
+  <text x="598" y="94" font-family="'Noto Mono', monospace" font-size="11" fill="#CCFF00">ROUND 03 // LOCKED FINAL</text>
+  <text x="598" y="122" font-family="'Noto Sans', sans-serif" font-size="16" font-weight="700" fill="#F5F4EE">Floor + 15m Timer</text>
+  <text x="598" y="148" font-family="'Noto Sans', sans-serif" font-size="11.5" fill="#A3AAB2">floor_price isolated in DB.</text>
+  <text x="598" y="168" font-family="'Noto Sans', sans-serif" font-size="11.5" fill="#CCFF00">0% exposed to LLM prompt.</text>
+</svg>

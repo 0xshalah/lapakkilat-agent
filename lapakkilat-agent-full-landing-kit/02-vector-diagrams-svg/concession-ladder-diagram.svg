@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-label="Diagram Concession Ladder dan Zero-Trust Floor Shield">
+  <title>Concession Ladder R1-R3 and Zero-Trust Floor Isolation</title>
+  <rect width="640" height="440" fill="#0C0E10"/>
+  <text x="24" y="34" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.4">A // CONCESSION LADDER (DETERMINISTIC BACKEND)</text>
+
+  <!-- R1 -->
+  <g transform="translate(24, 54)">
+    <rect width="592" height="86" fill="#121519" stroke="#24282E" stroke-width="1"/>
+    <rect width="4" height="86" fill="#F5F4EE"/>
+    <text x="20" y="30" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" font-weight="700">ROUND 01 // HOLD MAX -5% BUFFER</text>
+    <text x="20" y="54" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">Bertahan di harga pajang sambil menyoroti kondisi 90% mulus</text>
+    <text x="20" y="72" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">dan kelengkapan box hasil scan foto meja bazar.</text>
+    <text x="572" y="30" text-anchor="end" fill="#8B929A" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">HOLD</text>
+  </g>
+
+  <!-- R2 -->
+  <g transform="translate(24, 154)">
+    <rect width="592" height="86" fill="#121519" stroke="#24282E" stroke-width="1"/>
+    <rect width="4" height="86" fill="#F59E0B"/>
+    <text x="20" y="30" fill="#F59E0B" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" font-weight="700">ROUND 02 // CONCESSION MAX -30% ATAU COUNTER-BUNDLE</text>
+    <text x="20" y="54" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">Jika pembeli minta diskon dalam, tawarkan paket bundling</text>
+    <text x="20" y="72" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">Lampu Meja + Rak Buku (SLOW_MOVING) Rp 95.000.</text>
+    <text x="572" y="30" text-anchor="end" fill="#F59E0B" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">BUNDLE</text>
+  </g>
+
+  <!-- R3 -->
+  <g transform="translate(24, 254)">
+    <rect width="592" height="86" fill="#121519" stroke="#CCFF00" stroke-width="1.2"/>
+    <rect width="4" height="86" fill="#CCFF00"/>
+    <text x="20" y="30" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" font-weight="700">ROUND 03 // LOCKED FINAL OFFER + TIMER 15:00</text>
+    <text x="20" y="54" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">Penawaran akhir terkunci di backend dengan hitung mundur</text>
+    <text x="20" y="72" fill="#A3AAB2" font-family="Plus Jakarta Sans, DejaVu Sans, Liberation Sans, sans-serif" font-size="13">15 menit sebelum otomatis hangus ke antrean berikutnya.</text>
+    <text x="572" y="30" text-anchor="end" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">LOCKED</text>
+  </g>
+
+  <!-- DB Vault Isolation -->
+  <g transform="translate(24, 360)">
+    <rect width="592" height="54" fill="#181C21" stroke="#363C44" stroke-width="1.2"/>
+    <rect x="14" y="17" width="20" height="20" fill="none" stroke="#CCFF00" stroke-width="1.5"/>
+    <rect x="19" y="22" width="10" height="10" fill="#CCFF00"/>
+    <text x="48" y="31" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="600">DB ISOLATION: items.floor_price_idr = TERISOLASI [0% KE CLIENT / LLM]</text>
+  </g>
+</svg>

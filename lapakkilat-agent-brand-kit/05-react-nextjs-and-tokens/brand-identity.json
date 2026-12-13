@@ -1,0 +1,36 @@
+{
+  "brandName": "LapakKilat-Agent",
+  "wordmark": "LapakKilat",
+  "badge": "AGENT",
+  "positioning": "Autonomous Re-Commerce and Live-Bargaining Storefront",
+  "geometry": {
+    "viewBox": "0 0 100 100",
+    "chamferAngleDeg": 45,
+    "leftBlockPath": "M 0 0 H 21 V 70 H 35 L 18 100 H 0 Z",
+    "rightTagPath": "M 37 0 H 73 L 100 27 V 100 H 21 L 52.5 68.5 L 60.5 79 H 80 L 57.5 48 L 77.5 21 H 58 L 37 48.5 Z",
+    "voltNotchPath": "M 49.5 48 H 57 L 46.5 62 H 39 Z"
+  },
+  "palette": {
+    "darkBackground": "#0C0E10",
+    "lightBackground": "#F5F4EE",
+    "darkInk": "#F5F4EE",
+    "lightInk": "#0C0E10",
+    "darkAccent": "#CCFF00",
+    "lightAccent": "#0B8F4E",
+    "lightAccentTextAA": "#087A42",
+    "hairlineDark": "#24282E",
+    "hairlineLight": "#DCDAD0"
+  },
+  "rules": {
+    "minNavbarIconPx": 24,
+    "minFaviconPx": 16,
+    "clearspaceRatio": "0.5x mark height on all four sides",
+    "forbiddenPatterns": [
+      "Purple/blue AI gradients",
+      "Neon outer drop-shadow glow",
+      "Rounded capsule pills around AGENT badge",
+      "Robot heads, sparkles, or shopping cart clich\u00e9s",
+      "Using #CCFF00 text on light #F5F4EE backgrounds (use #087A42 / #0B8F4E instead)"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+/* LapakKilat-Agent Brand Design Tokens (Swiss Neo-Industrial, Anti-AI-Slop, WCAG 2.2 AA) */
+:root {
+  /* Core Surfaces */
+  --lk-carbon: #0C0E10;
+  --lk-surface-1: #121519;
+  --lk-surface-2: #181C21;
+  --lk-chalk: #F5F4EE;
+  --lk-white: #FFFFFF;
+
+  /* Brand Accents */
+  --lk-volt: #CCFF00;         /* Dark-mode signal accent (16.2:1 contrast on #0C0E10) */
+  --lk-volt-hover: #D9FF3D;
+  --lk-emerald: #0B8F4E;      /* Light-mode accent */
+  --lk-emerald-aa: #087A42;   /* Light-mode WCAG AA text accent (5.2:1 on #F5F4EE) */
+
+  /* Technical Neutrals & Hairlines */
+  --lk-slate-light: #A3AAB2;
+  --lk-slate-muted: #767E87;
+  --lk-hairline-dark: #24282E;
+  --lk-hairline-light: #DCDAD0;
+
+  /* Semantic Trade States */
+  --lk-hitl-amber: #F59E0B;
+  --lk-outbid-red: #E5484D;
+
+  /* Typography */
+  --lk-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --lk-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.lk-carbon-grid {
+  background-color: var(--lk-carbon);
+  background-image: url("/assets/brand/carbon-hairline-grid.svg");
+  background-size: 96px 96px;
+}

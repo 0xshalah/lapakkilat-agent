@@ -1,0 +1,85 @@
+{
+  "_warning": "SERVER-SIDE DB SEED ONLY. NEVER IMPORT THIS FILE INTO PUBLIC CLIENT COMPONENTS OR /s/[slug] ROUTES.",
+  "campaign": {
+    "id": "cmp_bazar_kemang_01",
+    "slug": "bazar-kemang",
+    "revenueTargetIdr": 3000000,
+    "collectedIdr": 1200000,
+    "hoursRemaining": 23.3,
+    "pickupPreference": "COD_TODAY",
+    "codLocation": "Booth B-04, Bazar Kemang Selatan"
+  },
+  "privateFloorPricesIdr": {
+    "itm_01": 260000,
+    "itm_02": 45000,
+    "itm_03": 35000,
+    "itm_04": 135000,
+    "itm_05": 80000
+  },
+  "pendingHitlDeals": [
+    {
+      "dealId": "deal_8842",
+      "bookingCode": "LK-8842-KMG",
+      "buyerName": "Pembeli B (Rina)",
+      "buyerPhoneMasked": "0812-****-4412",
+      "targetLabel": "Paket Lampu Meja + Rak Buku (bnd_02)",
+      "itemIds": [
+        "itm_02",
+        "itm_03"
+      ],
+      "agreedPriceIdr": 95000,
+      "displaySumIdr": 120000,
+      "combinedFloorIdr": 80000,
+      "marginAboveFloorIdr": 15000,
+      "pickupSpeed": "COD_1_HOUR",
+      "pickupLabel": "COD 1 Jam Lagi (15:30 WIB, Booth B-04)",
+      "paymentMethod": "QRIS_NOW",
+      "status": "DEAL_PENDING_APPROVAL"
+    }
+  ],
+  "competingBids": [
+    {
+      "bidId": "bid_b",
+      "buyerLabel": "PEMBELI B",
+      "handle": "@budi_selatan",
+      "offerIdr": 95000,
+      "pickupSpeed": "COD_1_HOUR",
+      "pickupLabel": "COD 1 JAM",
+      "paymentMethod": "QRIS_NOW",
+      "isBundle": true,
+      "status": "PENDING_HITL"
+    },
+    {
+      "bidId": "bid_a",
+      "buyerLabel": "PEMBELI A",
+      "handle": "@andi_kemang",
+      "offerIdr": 100000,
+      "pickupSpeed": "NEXT_WEEK",
+      "pickupLabel": "MINGGU DEPAN",
+      "paymentMethod": "TRANSFER",
+      "isBundle": true,
+      "status": "OUTBID"
+    },
+    {
+      "bidId": "bid_c",
+      "buyerLabel": "PEMBELI C",
+      "handle": "@dina_jaksel",
+      "offerIdr": 85000,
+      "pickupSpeed": "TODAY",
+      "pickupLabel": "COD SORE",
+      "paymentMethod": "COD_CASH",
+      "isBundle": false,
+      "status": "WAITING"
+    }
+  ],
+  "autoPitches": {
+    "wa_group": "Cuci gudang Booth B-04 Bazar Kemang tinggal 23 jam lagi! Paket Lampu Meja Matte + Rak Buku Kayu turun ke Rp 95.000 (hemat Rp 25.000). Bisa langsung tawar tanpa login di: https://lapakkilat.app/s/bazar-kemang?bundle=bnd_02&src=wa_group",
+    "ig_story": "LAST CALL BAZAR KEMANG (23J LAGI) | 5 barang preloved studio-verified siap angkut COD Booth B-04. Paket hemat mulai Rp 95K, tawar langsung ke agen tanpa login -> tap link bazar-kemang.",
+    "forum_local": "[CUCI GUDANG JAKSEL] Jual cepat pasca-bazar: Keyboard 75%, Lampu Arsitek, Rak Buku Pinus, Helm Matte, Tote Kanvas. Stok real-time & nego otomatis 3 putaran di /s/bazar-kemang?src=forum_local"
+  },
+  "securityAuditLogs": [
+    "14:21:08 [BLOCKED] Prompt Injection on /s/bazar-kemang -> 0 Floor Leaks",
+    "14:19:42 [LOCKED] items.version v1->v2 atomic lock for deal_8842 (0 Double-Booking)",
+    "14:17:15 [RATE_LIMIT] HTTP 429 applied to anon_session_91 (Retry-After: 24s)"
+  ]
+}

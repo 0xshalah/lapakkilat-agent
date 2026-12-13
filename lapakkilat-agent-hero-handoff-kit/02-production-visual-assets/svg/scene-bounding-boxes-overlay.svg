@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Multi-Item Scene Decomposition Bounding Boxes">
+  <title>Multi-Item Scene Decomposition Bounding Boxes (5 Items)</title>
+  <rect x="0" y="0" width="1600" height="900" fill="none"/>
+  <path d="M 288 629 V 601 H 316 M 785 601 H 813 V 629 M 288 748 V 776 H 316 M 785 776 H 813 V 748" fill="none" stroke="#CCFF00" stroke-width="3" stroke-linecap="square"/>
+  <rect x="288" y="563" width="250" height="32" fill="#0C0E10" fill-opacity="0.92" stroke="#24282E" stroke-width="1"/>
+  <text x="300" y="584" font-family="'Noto Mono', 'JetBrains Mono', monospace" font-size="14.5" font-weight="600" letter-spacing="0.6" fill="#F5F4EE"><tspan fill="#CCFF00">01</tspan> KEYBOARD | Rp 340K</text>
+  <path d="M 259 86 V 58 H 287 M 532 58 H 560 V 86 M 259 487 V 515 H 287 M 532 515 H 560 V 487" fill="none" stroke="#CCFF00" stroke-width="3" stroke-linecap="square"/>
+  <rect x="259" y="20" width="260" height="32" fill="#0C0E10" fill-opacity="0.92" stroke="#24282E" stroke-width="1"/>
+  <text x="271" y="41" font-family="'Noto Mono', 'JetBrains Mono', monospace" font-size="14.5" font-weight="600" letter-spacing="0.6" fill="#F5F4EE"><tspan fill="#CCFF00">02</tspan> LAMPU MEJA | Rp 65K</text>
+  <path d="M 618 206 V 178 H 646 M 913 178 H 941 V 206 M 618 474 V 502 H 646 M 913 502 H 941 V 474" fill="none" stroke="#CCFF00" stroke-width="3" stroke-linecap="square"/>
+  <rect x="618" y="140" width="224" height="32" fill="#0C0E10" fill-opacity="0.92" stroke="#24282E" stroke-width="1"/>
+  <text x="630" y="161" font-family="'Noto Mono', 'JetBrains Mono', monospace" font-size="14.5" font-weight="600" letter-spacing="0.6" fill="#F5F4EE"><tspan fill="#CCFF00">03</tspan> RAK BUKU | SLOW</text>
+  <path d="M 1037 231 V 203 H 1065 M 1308 203 H 1336 V 231 M 1037 494 V 522 H 1065 M 1308 522 H 1336 V 494" fill="none" stroke="#CCFF00" stroke-width="3" stroke-linecap="square"/>
+  <rect x="1037" y="165" width="214" height="32" fill="#0C0E10" fill-opacity="0.92" stroke="#24282E" stroke-width="1"/>
+  <text x="1049" y="186" font-family="'Noto Mono', 'JetBrains Mono', monospace" font-size="14.5" font-weight="600" letter-spacing="0.6" fill="#F5F4EE"><tspan fill="#CCFF00">04</tspan> HELM | Rp 180K</text>
+  <path d="M 896 543 V 515 H 924 M 1316 515 H 1344 V 543 M 896 829 V 857 H 924 M 1316 857 H 1344 V 829" fill="none" stroke="#CCFF00" stroke-width="3" stroke-linecap="square"/>
+  <rect x="1138" y="821" width="206" height="32" fill="#0C0E10" fill-opacity="0.92" stroke="#24282E" stroke-width="1"/>
+  <text x="1150" y="842" font-family="'Noto Mono', 'JetBrains Mono', monospace" font-size="14.5" font-weight="600" letter-spacing="0.6" fill="#F5F4EE"><tspan fill="#CCFF00">05</tspan> TAS | Rp 110K</text>
+</svg>

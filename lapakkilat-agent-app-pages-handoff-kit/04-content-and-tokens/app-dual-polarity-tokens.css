@@ -1,0 +1,59 @@
+/* LapakKilat-Agent Dual-Polarity Design Tokens (Tech League 2026)
+ * Dark Carbon Studio: Landing (/), /seller/new, /seller/dashboard/[id], Security Plates, /demo/split Control Bar
+ * Light Archival Chalk: /s/[slug], /s/[slug]/item/[id], Post-Approval Handoff Receipt
+ * Hard Rules: 0 pill/capsule radii, 0 purple gradients, 0 neon glow, 0 em/en dashes
+ */
+
+:root {
+  /* Dark Polarity (Seller Studio & System Guardrails) */
+  --lk-dark-bg: #0C0E10;
+  --lk-dark-surface: #121519;
+  --lk-dark-elevated: #171B21;
+  --lk-dark-hairline: #24282E;
+  --lk-dark-ink: #F5F4EE;
+  --lk-dark-muted: #8B929A;
+  --lk-signal-volt: #CCFF00;
+  --lk-signal-amber: #F59E0B;
+  --lk-signal-red: #E5484D;
+
+  /* Light Polarity (Buyer Micro-Storefront & Receipt) */
+  --lk-light-bg: #F5F4EE;
+  --lk-light-card: #FFFFFF;
+  --lk-light-tile: #ECEAE2;
+  --lk-light-hairline: #DCDAD0;
+  --lk-light-ink: #0C0E10;
+  --lk-light-muted: #5A626B;
+  --lk-bazaar-emerald: #087A42;
+  --lk-light-amber: #B45309;
+  --lk-light-red: #C92A2A;
+
+  /* Architectural Geometry */
+  --lk-radius-sharp: 2px;
+  --lk-radius-none: 0px;
+}
+
+.lk-dark-grid-bg {
+  background-color: var(--lk-dark-bg);
+  background-image: url('/assets/svg/carbon-hairline-grid.svg');
+  background-size: 96px 96px;
+}
+
+.lk-light-grid-bg {
+  background-color: var(--lk-light-bg);
+  background-image: url('/assets/svg/chalk-hairline-grid.svg');
+  background-size: 96px 96px;
+}
+
+.lk-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.lk-focus-dark:focus-visible {
+  outline: 2px solid var(--lk-signal-volt);
+  outline-offset: 2px;
+}
+
+.lk-focus-light:focus-visible {
+  outline: 2px solid var(--lk-bazaar-emerald);
+  outline-offset: 2px;
+}

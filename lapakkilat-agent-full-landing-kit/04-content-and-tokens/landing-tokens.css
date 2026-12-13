@@ -1,0 +1,42 @@
+/* LapakKilat-Agent Full Landing Page Design Tokens (Swiss Neo-Industrial, Anti-AI-Slop) */
+:root {
+  --lk-carbon: #0C0E10;
+  --lk-surface-1: #121519;
+  --lk-surface-2: #181C21;
+  --lk-chalk: #F5F4EE;
+  --lk-chalk-muted: #E8E6DC;
+  --lk-volt: #CCFF00;
+  --lk-volt-hover: #D9FF3D;
+  --lk-emerald: #0B8F4E;
+  --lk-emerald-aa: #087A42;
+  --lk-slate-light: #A3AAB2;
+  --lk-slate-muted: #767E87;
+  --lk-hairline-dark: #24282E;
+  --lk-hairline-strong: #363C44;
+  --lk-hitl-amber: #F59E0B;
+  --lk-outbid-red: #E5484D;
+  --lk-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --lk-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--lk-carbon);
+  color: var(--lk-chalk);
+}
+
+.lk-grid-bg {
+  background-color: var(--lk-carbon);
+  background-image: url("/assets/svg/carbon-hairline-grid.svg");
+  background-size: 96px 96px;
+}
+
+.lk-focus-ring:focus-visible {
+  outline: 2px solid var(--lk-volt);
+  outline-offset: 2px;
+}
+
+.lk-focus-ring-light:focus-visible {
+  outline: 2px solid var(--lk-emerald-aa);
+  outline-offset: 2px;
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" fill="none">
+  <rect width="1200" height="420" fill="#0C0E10"/>
+  <rect x="0.5" y="0.5" width="1199" height="419" stroke="#24282E"/>
+  <text x="32" y="42" font-family="monospace" font-size="12" fill="#CCFF00" letter-spacing="2">CLOSED-LOOP APPLICATION ARCHITECTURE // LAPAKKILAT-AGENT</text>
+  <line x1="0" y1="62" x2="1200" y2="62" stroke="#24282E"/>
+
+  <!-- Node 1: Landing -->
+  <rect x="32" y="102" width="188" height="118" fill="#121519" stroke="#24282E"/>
+  <rect x="32" y="102" width="4" height="118" fill="#F5F4EE"/>
+  <text x="48" y="126" font-family="monospace" font-size="11" fill="#8B929A">ROUTE 00 [DARK]</text>
+  <text x="48" y="150" font-family="sans-serif" font-size="16" font-weight="700" fill="#F5F4EE">/</text>
+  <text x="48" y="172" font-family="monospace" font-size="11" fill="#A0A8B0">Landing &amp; Proof Lab</text>
+  <text x="48" y="194" font-family="monospace" font-size="10" fill="#CCFF00">6 Sections Complete</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="220" y1="161" x2="262" y2="161" stroke="#CCFF00" stroke-width="1.5"/>
+  <polygon points="262,156 272,161 262,166" fill="#CCFF00"/>
+
+  <!-- Node 2: /seller/new -->
+  <rect x="272" y="102" width="208" height="118" fill="#121519" stroke="#24282E"/>
+  <rect x="272" y="102" width="4" height="118" fill="#CCFF00"/>
+  <text x="288" y="126" font-family="monospace" font-size="11" fill="#CCFF00">ROUTE 01 [DARK]</text>
+  <text x="288" y="150" font-family="sans-serif" font-size="15" font-weight="700" fill="#F5F4EE">/seller/new</text>
+  <text x="288" y="172" font-family="monospace" font-size="11" fill="#A0A8B0">Scene Ingestion Studio</text>
+  <text x="288" y="194" font-family="monospace" font-size="10" fill="#F59E0B">floor_price DB Private</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="480" y1="161" x2="522" y2="161" stroke="#CCFF00" stroke-width="1.5"/>
+  <polygon points="522,156 532,161 522,166" fill="#CCFF00"/>
+
+  <!-- Node 3: /seller/dashboard/[id] -->
+  <rect x="532" y="102" width="240" height="118" fill="#121519" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="548" y="126" font-family="monospace" font-size="11" fill="#F59E0B">ROUTE 02 [DARK // HITL]</text>
+  <text x="548" y="150" font-family="sans-serif" font-size="15" font-weight="700" fill="#F5F4EE">/seller/dashboard/[id]</text>
+  <text x="548" y="172" font-family="monospace" font-size="11" fill="#A0A8B0">HITL Gate + Auction SSE</text>
+  <text x="548" y="194" font-family="monospace" font-size="10" fill="#CCFF00">401/403 Signed Cookie</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="772" y1="161" x2="814" y2="161" stroke="#087A42" stroke-width="1.5"/>
+  <polygon points="814,156 824,161 814,166" fill="#087A42"/>
+
+  <!-- Node 4: /s/[slug] -->
+  <rect x="824" y="102" width="164" height="118" fill="#F5F4EE" stroke="#DCDAD0"/>
+  <rect x="824" y="102" width="4" height="118" fill="#087A42"/>
+  <text x="840" y="126" font-family="monospace" font-size="10" fill="#087A42">ROUTE 03 [LIGHT]</text>
+  <text x="840" y="150" font-family="sans-serif" font-size="15" font-weight="700" fill="#0C0E10">/s/[slug]</text>
+  <text x="840" y="172" font-family="monospace" font-size="10" fill="#5A626B">Micro-Storefront</text>
+  <text x="840" y="194" font-family="monospace" font-size="10" fill="#087A42">Zero Login Buyer</text>
+
+  <!-- Arrow 4->5 -->
+  <line x1="988" y1="161" x2="1014" y2="161" stroke="#087A42" stroke-width="1.5"/>
+  <polygon points="1014,156 1024,161 1014,166" fill="#087A42"/>
+
+  <!-- Node 5: /s/[slug]/item/[id] -->
+  <rect x="1024" y="102" width="144" height="118" fill="#F5F4EE" stroke="#087A42" stroke-width="1.5"/>
+  <text x="1036" y="126" font-family="monospace" font-size="10" fill="#087A42">ROUTE 04 [LIGHT]</text>
+  <text x="1036" y="148" font-family="sans-serif" font-size="13" font-weight="700" fill="#0C0E10">/item/[id]</text>
+  <text x="1036" y="170" font-family="monospace" font-size="10" fill="#5A626B">Bargain R1-R3</text>
+  <text x="1036" y="192" font-family="monospace" font-size="10" fill="#087A42">+ Handoff QRIS</text>
+
+  <!-- Closed Loop Return Path -->
+  <path d="M1096 220 V268 H652 V220" stroke="#CCFF00" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <polygon points="647,230 652,220 657,230" fill="#CCFF00"/>
+  <rect x="752" y="254" width="256" height="28" fill="#0C0E10" stroke="#CCFF00"/>
+  <text x="880" y="272" text-anchor="middle" font-family="monospace" font-size="11" fill="#CCFF00">APPROVED -> recalculate_remaining_bundles()</text>
+
+  <!-- Bottom Bar: Bonus Judge Harness + Security Guardrails -->
+  <rect x="32" y="312" width="548" height="76" fill="#121519" stroke="#CCFF00"/>
+  <text x="48" y="338" font-family="monospace" font-size="11" fill="#CCFF00">BONUS JUDGE ROUTE // /demo/split</text>
+  <text x="48" y="364" font-family="sans-serif" font-size="14" font-weight="600" fill="#F5F4EE">3-Pane Live Demo Harness (Buyer A + Buyer B + Seller HITL SSE)</text>
+
+  <rect x="608" y="312" width="560" height="76" fill="#121519" stroke="#E5484D"/>
+  <text x="624" y="338" font-family="monospace" font-size="11" fill="#E5484D">CROSS-PAGE SECURITY &amp; CONCURRENCY GUARDRAILS</text>
+  <text x="624" y="364" font-family="monospace" font-size="12" fill="#F5F4EE">[401/403 Seller Gate]  |  [HTTP 429 Cooldown]  |  [409 items.version Lock]</text>
+</svg>
