@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "product": "LapakKilat-Agent",
+    "badge": "AGENT",
+    "locale": "id-ID",
+    "competition": "TECH LEAGUE 2026 // AUTONOMOUS RE-COMMERCE"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "CARA KERJA",
+        "href": "#cara-kerja"
+      },
+      {
+        "label": "MESIN TAWAR",
+        "href": "#mesin-tawar"
+      },
+      {
+        "label": "DEMO BAZAR",
+        "href": "/s/demo-bazar-kemang"
+      },
+      {
+        "label": "ARSITEKTUR",
+        "href": "#arsitektur"
+      }
+    ],
+    "secondaryCta": {
+      "label": "Demo Bazar Live",
+      "href": "/s/demo-bazar-kemang"
+    },
+    "primaryCta": {
+      "label": "Upload Foto",
+      "href": "/seller/new"
+    }
+  },
+  "hero": {
+    "eyebrow": "TECH LEAGUE 2026 // AUTONOMOUS RE-COMMERCE",
+    "headlineLines": [
+      {
+        "text": "1 Foto Meja.",
+        "accent": false
+      },
+      {
+        "text": "Katalog Studio &",
+        "accent": false
+      },
+      {
+        "text": "Negosiator Otonom.",
+        "accent": true
+      }
+    ],
+    "subheadline": "Ubah tumpukan stok cuci gudang atau bazar menjadi micro-storefront aktif dengan antrean tawar paralel, bundel dinamis, dan persetujuan HITL 1-klik.",
+    "primaryCta": {
+      "label": "Coba Upload 1 Foto",
+      "href": "/seller/new"
+    },
+    "secondaryCta": {
+      "label": "Masuk Demo Bazar Live",
+      "href": "/s/demo-bazar-kemang"
+    },
+    "metrics": [
+      {
+        "index": "01 // SCENE SCAN",
+        "value": "5 item < 12 dtk"
+      },
+      {
+        "index": "02 // FLOOR PRICE",
+        "value": "0% bocor ke LLM"
+      },
+      {
+        "index": "03 // HITL GATE",
+        "value": "Kunci stok 1-klik"
+      }
+    ]
+  },
+  "sceneDecomposition": {
+    "cleanImageSrc": "/assets/images/bazaar-table-clean-16x9.webp",
+    "fallbackAnnotatedSrc": "/assets/images/bazaar-table-annotated-plate.webp",
+    "imageAlt": "Foto meja bazar kayu berisi 5 barang preloved: keyboard mekanik compact 75%, lampu meja matte steel, rak buku kayu pinus, helm retro hitam matte, dan tas kanvas tote krem",
+    "detectedItems": [
+      {
+        "id": "itm_01",
+        "code": "01",
+        "label": "KEYBOARD",
+        "fullName": "Keyboard Mekanik Compact 75%",
+        "displayPriceIdr": 340000,
+        "priceTag": "Rp 340K",
+        "velocityTag": "FAST_MOVING",
+        "conditionScore": 92,
+        "conditionNotes": "Keycaps mulus 92%, switch responsif, tanpa baret rangka.",
+        "bboxPercent": {
+          "x": 16,
+          "y": 64,
+          "w": 36,
+          "h": 25
+        },
+        "labelPosition": "top-left"
+      },
+      {
+        "id": "itm_02",
+        "code": "02",
+        "label": "LAMPU MEJA",
+        "fullName": "Lampu Meja Minimalist Matte Steel",
+        "displayPriceIdr": 65000,
+        "priceTag": "Rp 65K",
+        "velocityTag": "NORMAL",
+        "conditionScore": 90,
+        "conditionNotes": "Engsel pegas kokoh, kabel utuh, bohlam hangat menyala.",
+        "bboxPercent": {
+          "x": 11,
+          "y": 5,
+          "w": 25,
+          "h": 53
+        },
+        "labelPosition": "top-left"
+      },
+      {
+        "id": "itm_03",
+        "code": "03",
+        "label": "RAK BUKU",
+        "fullName": "Rak Buku Meja Kayu Pinus",
+        "displayPriceIdr": 55000,
+        "priceTag": "Rp 55K",
+        "velocityTag": "SLOW_MOVING",
+        "conditionScore": 88,
+        "conditionNotes": "Kandidat utama Counter-Bundle (stok slow-moving).",
+        "bboxPercent": {
+          "x": 38,
+          "y": 20,
+          "w": 20,
+          "h": 36
+        },
+        "labelPosition": "top-left"
+      },
+      {
+        "id": "itm_04",
+        "code": "04",
+        "label": "HELM",
+        "fullName": "Helm Retro Half-Face Matte Black",
+        "displayPriceIdr": 180000,
+        "priceTag": "Rp 180K",
+        "velocityTag": "FAST_MOVING",
+        "conditionScore": 91,
+        "conditionNotes": "Shell matte bersih, busa dalam terawat, kancing visor lengkap.",
+        "bboxPercent": {
+          "x": 65,
+          "y": 23,
+          "w": 19,
+          "h": 35
+        },
+        "labelPosition": "top-left"
+      },
+      {
+        "id": "itm_05",
+        "code": "05",
+        "label": "TAS",
+        "fullName": "Tas Kanvas Tote Bag Krem",
+        "displayPriceIdr": 110000,
+        "priceTag": "Rp 110K",
+        "velocityTag": "NORMAL",
+        "conditionScore": 94,
+        "conditionNotes": "Kanvas tebal bersih, jahitan handle kuat tanpa noda.",
+        "bboxPercent": {
+          "x": 55,
+          "y": 56,
+          "w": 31,
+          "h": 39
+        },
+        "labelPosition": "bottom-right"
+      }
+    ]
+  },
+  "liveProof": {
+    "queueTitle": "MULTI-BUYER PRIORITY QUEUE",
+    "offers": [
+      {
+        "id": "neg_b",
+        "buyerLabel": "PEMBELI B",
+        "offerIdr": 95000,
+        "offerShort": "Rp 95K",
+        "fulfillment": "COD 1 JAM",
+        "urgentScore": 91.4,
+        "normalScore": 84.0
+      },
+      {
+        "id": "neg_a",
+        "buyerLabel": "PEMBELI A",
+        "offerIdr": 100000,
+        "offerShort": "Rp 100K",
+        "fulfillment": "MINGGU DEPAN",
+        "urgentScore": 78.2,
+        "normalScore": 86.5
+      }
+    ],
+    "bundleTitle": "COUNTER-BUNDLE & HITL GATE",
+    "bundleFormula": "TAWAR: Rp 40K -> BUNDLE: LAMPU + RAK Rp 95K (HEMAT 25K)",
+    "initialStatus": "DEAL_PENDING_APPROVAL",
+    "approvedStatus": "SOLD // BUNDLE RE-ROUTED",
+    "approveCta": "Setujui 1-Klik",
+    "resetCta": "Reset Demo"
+  },
+  "telemetryRail": {
+    "targetIdr": 3000000,
+    "collectedIdr": 1200000,
+    "approvedDeltaIdr": 95000,
+    "remainingTime": "35J 42M",
+    "protocols": [
+      "ZERO-TRUST PRICING",
+      "CONCESSION LADDER R1-R3",
+      "ZERO LOGIN BUYER"
+    ]
+  }
+}

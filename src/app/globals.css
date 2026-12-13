@@ -1,0 +1,35 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--lk-carbon);
+    color: var(--lk-chalk);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--lk-font-display);
+    min-height: 100vh;
+    /* Guardrail: no horizontal page scroll at 320px. */
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--lk-volt);
+    color: var(--lk-carbon);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lk-volt);
+    outline-offset: 2px;
+  }
+
+  /* Light-polarity pages opt in with data-polarity="light" on a wrapper. */
+  [data-polarity="light"] :focus-visible {
+    outline-color: var(--lk-emerald-aa);
+  }
+}

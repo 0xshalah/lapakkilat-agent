@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Diagram Topologi Arsitektur LapakKilat-Agent">
+  <title>LapakKilat-Agent System Topology and Zero-Trust Boundary</title>
+  <rect width="1200" height="320" fill="#121519"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" fill="none" stroke="#24282E"/>
+  <text x="28" y="34" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="600" letter-spacing="1.4">01 // SYSTEM TOPOLOGY &amp; DATA FLOW (NEXT.JS 15 + GEMINI 2.5 FLASH + REMBG + SQLITE WAL)</text>
+
+  <!-- Input -->
+  <g transform="translate(28, 114)">
+    <rect width="142" height="92" fill="#0C0E10" stroke="#363C44" stroke-width="1.2"/>
+    <text x="14" y="32" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="700">INPUT MEDIA</text>
+    <text x="14" y="54" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">1 Foto Meja</text>
+    <text x="14" y="72" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">atau Video 5 dtk</text>
+  </g>
+  <path d="M 170 160 H 212 M 205 154 L 212 160 L 205 166" fill="none" stroke="#8B929A" stroke-width="1.5"/>
+
+  <!-- Next.js Router -->
+  <g transform="translate(216, 114)">
+    <rect width="184" height="92" fill="#0C0E10" stroke="#F5F4EE" stroke-width="1.2"/>
+    <text x="14" y="32" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="700">NEXT.JS 15 ROUTER</text>
+    <text x="14" y="54" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">Seller Studio (/seller)</text>
+    <text x="14" y="72" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">Storefront (/s/slug)</text>
+  </g>
+
+  <!-- Fork from Router -->
+  <path d="M 400 160 H 426 V 106 H 458 M 451 100 L 458 106 L 451 112" fill="none" stroke="#8B929A" stroke-width="1.5"/>
+  <path d="M 400 160 H 426 V 214 H 458 M 451 208 L 458 214 L 451 220" fill="none" stroke="#CCFF00" stroke-width="2"/>
+
+  <!-- Vision Worker -->
+  <g transform="translate(462, 62)">
+    <rect width="236" height="88" fill="#0C0E10" stroke="#363C44" stroke-width="1.2"/>
+    <text x="14" y="28" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="700">VISION WORKER</text>
+    <text x="14" y="50" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">Gemini 2.5 Flash box_2d</text>
+    <text x="14" y="68" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">+ 8% Crop Pad + rembg</text>
+  </g>
+
+  <!-- Negotiation Engine -->
+  <g transform="translate(462, 170)">
+    <rect width="236" height="88" fill="#0C0E10" stroke="#CCFF00" stroke-width="1.8"/>
+    <text x="14" y="28" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" font-weight="700">NEGOTIATION ENGINE</text>
+    <text x="14" y="50" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">Concession Ladder R1-R3</text>
+    <text x="14" y="68" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">Time-Value Queue + SSE</text>
+  </g>
+
+  <!-- Arrows to DB -->
+  <path d="M 698 106 H 824 V 164 M 818 157 L 824 164 L 830 157" fill="none" stroke="#8B929A" stroke-width="1.5"/>
+  <path d="M 698 214 H 780 M 773 208 L 780 214 L 773 220" fill="none" stroke="#CCFF00" stroke-width="2"/>
+  <text x="739" y="198" text-anchor="middle" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="10">PRICING</text>
+  <text x="739" y="232" text-anchor="middle" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="10">PATH</text>
+
+  <!-- DB Box -->
+  <g transform="translate(784, 168)">
+    <rect width="194" height="92" fill="#0C0E10" stroke="#CCFF00" stroke-width="1.8"/>
+    <text x="14" y="28" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700">SQLITE WAL / PG</text>
+    <text x="14" y="50" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">Isolated floor_price</text>
+    <text x="14" y="68" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11">Atomic Lock (version)</text>
+  </g>
+
+  <!-- Zero-trust dashed boundary -->
+  <line x1="1002" y1="62" x2="1002" y2="262" stroke="#363C44" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- Outputs -->
+  <path d="M 978 200 H 996 V 106 H 1020 M 1013 100 L 1020 106 L 1013 112" fill="none" stroke="#8B929A" stroke-width="1.5"/>
+  <path d="M 978 228 H 1020 M 1013 222 L 1020 228 L 1013 234" fill="none" stroke="#CCFF00" stroke-width="1.8"/>
+
+  <g transform="translate(1024, 68)">
+    <rect width="148" height="74" fill="#0C0E10" stroke="#363C44" stroke-width="1.2"/>
+    <text x="12" y="28" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" font-weight="700">BUYER SSE</text>
+    <text x="12" y="48" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5">Live Queue &amp;</text>
+    <text x="12" y="62" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5">Output Verifier</text>
+  </g>
+
+  <g transform="translate(1024, 188)">
+    <rect width="148" height="74" fill="#0C0E10" stroke="#CCFF00" stroke-width="1.4"/>
+    <text x="12" y="28" fill="#CCFF00" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" font-weight="700">HITL GATE</text>
+    <text x="12" y="48" fill="#F5F4EE" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5">Seller 1-Klik</text>
+    <text x="12" y="62" fill="#A3AAB2" font-family="JetBrains Mono, DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.5">Lock &amp; Re-Route</text>
+  </g>
+</svg>

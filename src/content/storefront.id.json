@@ -1,0 +1,146 @@
+{
+  "storefront": {
+    "slug": "bazar-kemang",
+    "title": "Bazar Kemang Cuci Gudang",
+    "codLocation": "Booth B-04, Bazar Kemang Selatan",
+    "hoursRemaining": 23.3,
+    "countdownLabel": "23J 18M",
+    "sellerWhatsappMasked": "0811-****-9021",
+    "deepLinkDefault": {
+      "source": "wa_group",
+      "bundleId": "bnd_02",
+      "eyebrow": "[ DARI GRUP WA // PAKET BND_02 AUTO-OPEN ]",
+      "greeting": "Halo! Baru mampir dari grup WA untuk Paket Lampu Meja + Rak Buku ya? Langsung kunci paket hemat Rp 25.000 atau tawar satuan di bawah ini."
+    }
+  },
+  "bundles": [
+    {
+      "id": "bnd_02",
+      "name": "Paket Lampu Meja + Rak Buku",
+      "itemIds": [
+        "itm_02",
+        "itm_03"
+      ],
+      "bundlePriceIdr": 95000,
+      "normalSumIdr": 120000,
+      "savingsIdr": 25000,
+      "status": "ACTIVE",
+      "highlight": true
+    },
+    {
+      "id": "bnd_03",
+      "name": "Paket Keyboard + Tas Kanvas",
+      "itemIds": [
+        "itm_01",
+        "itm_05"
+      ],
+      "bundlePriceIdr": 420000,
+      "normalSumIdr": 450000,
+      "savingsIdr": 30000,
+      "status": "ACTIVE",
+      "highlight": false
+    }
+  ],
+  "items": [
+    {
+      "id": "itm_01",
+      "code": "01",
+      "name": "Keyboard Mekanik Compact 75%",
+      "category": "Elektronik",
+      "conditionScore": 92,
+      "conditionNotes": "92% MULUS // KEYCAPS BERSIH // SWITCH RESPONSIF",
+      "velocityTag": "FAST_MOVING",
+      "displayPriceIdr": 340000,
+      "status": "AVAILABLE",
+      "activeBiddersCount": 1,
+      "version": 1,
+      "imageSrc": "/assets/items/item-01-keyboard.webp",
+      "bboxPercent": {
+        "x": 16,
+        "y": 64,
+        "w": 36,
+        "h": 25
+      }
+    },
+    {
+      "id": "itm_02",
+      "code": "02",
+      "name": "Lampu Meja Minimalist Matte Steel",
+      "category": "Pencahayaan",
+      "conditionScore": 90,
+      "conditionNotes": "90% MULUS // ENGSEL KOKOH // KABEL UTUH",
+      "velocityTag": "NORMAL",
+      "displayPriceIdr": 65000,
+      "status": "DEAL_PENDING_APPROVAL",
+      "activeBiddersCount": 2,
+      "version": 2,
+      "imageSrc": "/assets/items/item-02-desk-lamp.webp",
+      "bboxPercent": {
+        "x": 11,
+        "y": 5,
+        "w": 25,
+        "h": 53
+      }
+    },
+    {
+      "id": "itm_03",
+      "code": "03",
+      "name": "Rak Buku Meja Kayu Pinus",
+      "category": "Furnitur Kecil",
+      "conditionScore": 88,
+      "conditionNotes": "88% MULUS // SERAT KAYU UTUH // BUNDLE READY",
+      "velocityTag": "SLOW_MOVING",
+      "displayPriceIdr": 55000,
+      "status": "DEAL_PENDING_APPROVAL",
+      "activeBiddersCount": 2,
+      "version": 2,
+      "imageSrc": "/assets/items/item-03-book-rack.webp",
+      "bboxPercent": {
+        "x": 38,
+        "y": 20,
+        "w": 20,
+        "h": 36
+      }
+    },
+    {
+      "id": "itm_04",
+      "code": "04",
+      "name": "Helm Retro Half-Face Matte Black",
+      "category": "Otomotif",
+      "conditionScore": 91,
+      "conditionNotes": "91% MULUS // BUSA BERSIH // KLIP KUAT",
+      "velocityTag": "FAST_MOVING",
+      "displayPriceIdr": 180000,
+      "status": "AVAILABLE",
+      "activeBiddersCount": 0,
+      "version": 1,
+      "imageSrc": "/assets/items/item-04-helmet.webp",
+      "bboxPercent": {
+        "x": 65,
+        "y": 23,
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "id": "itm_05",
+      "code": "05",
+      "name": "Tas Kanvas Tote Bag Krem",
+      "category": "Aksesori",
+      "conditionScore": 94,
+      "conditionNotes": "94% MULUS // JAHITAN RAPI // TANPA NODA",
+      "velocityTag": "NORMAL",
+      "displayPriceIdr": 110000,
+      "status": "AVAILABLE",
+      "activeBiddersCount": 0,
+      "version": 1,
+      "imageSrc": "/assets/items/item-05-canvas-tote.webp",
+      "bboxPercent": {
+        "x": 55,
+        "y": 56,
+        "w": 31,
+        "h": 39
+      }
+    }
+  ]
+}

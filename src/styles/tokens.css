@@ -1,0 +1,90 @@
+/* LapakKilat-Agent - single source of truth design tokens.
+ * Kanonik: --lk-* (brand). Alias --lk-dark-* / --lk-light-* untuk komponen app.
+ * Hard rules: 0 pill radius, 0 gradient, 0 neon glow, 0 em/en dash.
+ */
+
+:root {
+  /* Core surfaces */
+  --lk-carbon: #0c0e10;
+  --lk-surface-1: #121519;
+  --lk-surface-2: #181c21;
+  --lk-chalk: #f5f4ee;
+  --lk-chalk-muted: #e8e6dc;
+  --lk-white: #ffffff;
+
+  /* Accents */
+  --lk-volt: #ccff00;
+  --lk-volt-hover: #d9ff3d;
+  --lk-emerald: #0b8f4e;
+  --lk-emerald-aa: #087a42;
+
+  /* Neutrals and hairlines */
+  --lk-slate-light: #a3aab2;
+  --lk-slate-muted: #767e87;
+  --lk-hairline-dark: #24282e;
+  --lk-hairline-strong: #363c44;
+  --lk-hairline-light: #dcdad0;
+
+  /* Semantic trade states */
+  --lk-hitl-amber: #f59e0b;
+  --lk-outbid-red: #e5484d;
+
+  /* Light polarity extras */
+  --lk-light-card: #ffffff;
+  --lk-light-tile: #eceae2;
+  --lk-light-muted: #5a626b;
+  --lk-light-amber: #b45309;
+  --lk-light-red: #c92a2a;
+  --lk-dark-elevated: #121519;
+
+  /* Geometry */
+  --lk-radius-sharp: 2px;
+  --lk-radius-none: 0px;
+
+  /* Typography */
+  --lk-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --lk-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Utility classes referenced by ported components. */
+
+.lk-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.lk-grid-bg,
+.lk-dark-grid-bg,
+.lk-carbon-grid {
+  background-color: var(--lk-carbon);
+  background-image: url("/assets/svg/carbon-hairline-grid.svg");
+  background-size: 96px 96px;
+}
+
+.lk-hero-surface {
+  background-color: var(--lk-carbon);
+  color: var(--lk-chalk);
+}
+
+.lk-light-grid-bg {
+  background-color: var(--lk-chalk);
+  background-image: url("/assets/svg/chalk-hairline-grid.svg");
+  background-size: 96px 96px;
+}
+
+.lk-focus-ring:focus-visible,
+.lk-focus-dark:focus-visible {
+  outline: 2px solid var(--lk-volt);
+  outline-offset: 2px;
+}
+
+.lk-focus-ring-light:focus-visible,
+.lk-focus-light:focus-visible {
+  outline: 2px solid var(--lk-emerald-aa);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

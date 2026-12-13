@@ -21,6 +21,14 @@ npm-debug.log*
 .turbo/
 *.tsbuildinfo
 
+# local smoke artifacts
+.smoke*
+cookies.txt
+dash.html
+hitl.json
+ap.json
+scripts/responsive-report.json
+
 # OS
 .DS_Store
 Thumbs.db
