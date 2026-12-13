@@ -19,6 +19,29 @@ npm run dev
 
 Buka `http://localhost:3000`.
 
+## Landing page publik
+
+Landing page sudah ter-deploy di GitHub Pages:
+
+**https://0xshalah.github.io/lapakkilat-agent/**
+
+Halaman ini adalah static export dari rute `/` dan `/demo/split`, karena GitHub Pages tidak bisa menjalankan API route, cookie, atau rendering server Next.js.
+Tombol "Upload Foto" dan "Demo Bazar Live" di build Pages diarahkan ke `/demo/split/` supaya tidak pernah 404.
+Aplikasi lengkap dengan HITL, storefront, dan API tetap dijalankan lokal lewat `npm run dev`.
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run pages:build` | Membuat `.pages-build/out`, export statis dengan `basePath /lapakkilat-agent` |
+| `npm run pages:deploy` | Build lalu push ke branch `gh-pages` dan memicu build Pages |
+| `npm run pages:check` | Menyajikan hasil build lokal dan memverifikasinya di Edge headless |
+
+Deploy ulang:
+
+```powershell
+npm run pages:deploy
+npm run pages:check
+```
+
 | Perintah | Fungsi |
 |---|---|
 | `npm install` | Memasang dependency |
@@ -40,7 +63,7 @@ Buka `http://localhost:3000`.
 | `/demo/split` | 3-Pane Live Judge Demo Harness | Hybrid | Dual polarity |
 
 Slug demo yang tersedia: `/s/bazar-kemang` dan alias `/s/demo-bazar-kemang`.
-Dashboard memakai id kampanye dari seed, contoh `/seller/dashboard/cmp_bazar_kemang_01`.
+Dashboard memakai slug kampanye dari seed: `/seller/dashboard/bazar-kemang`.
 
 Alias lama tetap diarahkan lewat rewrite di `next.config.ts`, sehingga tautan konten tidak berakhir 404.
 

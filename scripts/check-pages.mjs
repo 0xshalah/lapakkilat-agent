@@ -11,6 +11,7 @@ const REPO = process.env.PAGES_REPO ?? "lapakkilat-agent";
 const BASE = `/${REPO}`;
 const PORT = 3300;
 const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+const EXTERNAL = process.env.PAGES_URL ? process.env.PAGES_URL.replace(/\/$/, "") : null;
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -56,7 +57,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(target).pipe(res);
 });
 
-await new Promise((resolve) => server.listen(PORT, resolve));
+if (!EXTERNAL) await new Promise((resolve) => server.listen(PORT, resolve));
 
 const browser = await puppeteer.launch({
   executablePath: EDGE,
@@ -87,7 +88,7 @@ for (const route of routes) {
     });
     page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
 
-    const url = `http://localhost:${PORT}${BASE}${route}`;
+    const url = `${EXTERNAL ?? `http://localhost:${PORT}${BASE}`}${route}`;
     const response = await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
     const metrics = await page.evaluate(() => {
       const de = document.documentElement;
@@ -113,7 +114,7 @@ for (const route of routes) {
 }
 
 await browser.close();
-server.close();
+if (!EXTERNAL) server.close();
 
 fs.writeFileSync("scripts/pages-report.json", JSON.stringify(results, null, 2));
 
