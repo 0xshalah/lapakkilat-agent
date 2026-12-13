@@ -67,9 +67,27 @@ const browser = await puppeteer.launch({
 
 const routes = ["/", "/demo/split/"];
 const viewports = [
-  { name: "320", width: 320, height: 900 },
+  { name: "280", width: 280, height: 653 },
+  { name: "320", width: 320, height: 568 },
+  { name: "360", width: 360, height: 640 },
+  { name: "375", width: 375, height: 667 },
+  { name: "390", width: 390, height: 844 },
+  { name: "414", width: 414, height: 896 },
+  { name: "480", width: 480, height: 800 },
+  { name: "600", width: 600, height: 960 },
   { name: "768", width: 768, height: 1024 },
+  { name: "820", width: 820, height: 1180 },
+  { name: "912", width: 912, height: 1368 },
+  { name: "1024", width: 1024, height: 768 },
+  { name: "1180", width: 1180, height: 820 },
+  { name: "1280", width: 1280, height: 800 },
   { name: "1440", width: 1440, height: 900 },
+  { name: "1680", width: 1680, height: 1050 },
+  { name: "1920", width: 1920, height: 1080 },
+  { name: "2560", width: 2560, height: 1440 },
+  { name: "3440", width: 3440, height: 1440 },
+  { name: "568L", width: 568, height: 320 },
+  { name: "667L", width: 667, height: 375 },
 ];
 
 const results = [];

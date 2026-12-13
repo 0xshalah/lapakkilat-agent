@@ -1,19 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const display = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+/**
+ * Self-hosted latin subsets. Committed under src/fonts so builds stay
+ * deterministic and work offline (no Google Fonts fetch at build time).
+ */
+const display = localFont({
+  src: "./../fonts/PlusJakartaSans-latin.woff2",
   variable: "--font-plus-jakarta",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "200 800",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./../fonts/JetBrainsMono-latin.woff2",
   variable: "--font-jetbrains-mono",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 800",
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lapakkilat.id";

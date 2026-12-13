@@ -275,7 +275,7 @@ export function SceneIngestionStudio({
       <header className="border-b border-[#24282E] px-4 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <img
-            src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg"
+            src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg" width={600} height={120}
             alt="LapakKilat AGENT"
             className="h-7 w-auto"
           />
@@ -338,7 +338,7 @@ export function SceneIngestionStudio({
               />
             ) : (
               <img
-                src={previewUrl ?? sourceImageSrc}
+                src={previewUrl ?? sourceImageSrc} width={1600} height={900}
                 alt={
                   previewUrl
                     ? `Pratinjau lokal ${uploadName ?? "berkas terpilih"}`

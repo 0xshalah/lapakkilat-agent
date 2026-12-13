@@ -10,7 +10,9 @@
     "test": "vitest run",
     "pages:build": "node scripts/build-pages.mjs",
     "pages:deploy": "node scripts/deploy-pages.mjs",
-    "pages:check": "node scripts/check-pages.mjs"
+    "pages:check": "node scripts/check-pages.mjs",
+    "audit:responsive": "node scripts/audit-responsive.mjs",
+    "fonts:fetch": "node scripts/fetch-fonts.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",

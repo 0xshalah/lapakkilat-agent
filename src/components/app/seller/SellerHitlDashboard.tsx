@@ -401,7 +401,7 @@ export function SellerHitlDashboard({
       <header className="border-b border-[#24282E] px-4 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <img
-            src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg"
+            src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg" width={600} height={120}
             alt="LapakKilat AGENT"
             className="h-7 w-auto"
           />
@@ -514,17 +514,17 @@ export function SellerHitlDashboard({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
             {items.map((item) => (
-              <div key={item.id} className="border border-[#24282E] bg-[#0C0E10] px-2.5 py-2">
+              <div key={item.id} className="border border-[#24282E] bg-[#0C0E10] px-2.5 py-2 min-w-0">
                 <div className="text-[#F5F4EE] truncate">
                   {item.code} {item.name.split(" ")[0]}
                 </div>
                 <div
                   className={
-                    item.status === "SOLD"
+                    (item.status === "SOLD"
                       ? "text-[#8B929A]"
                       : item.status === "DEAL_PENDING_APPROVAL"
                         ? "text-[#F59E0B]"
-                        : "text-[#CCFF00]"
+                        : "text-[#CCFF00]") + " break-all"
                   }
                 >
                   [{item.status}

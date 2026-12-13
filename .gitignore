@@ -38,3 +38,6 @@ desktop.ini
 .pages-build/
 .pages-deploy/
 scripts/pages-report.json
+
+scripts/responsive-audit.json
+scripts/pages-report.json

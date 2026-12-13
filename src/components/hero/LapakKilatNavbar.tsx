@@ -67,7 +67,7 @@ export function LapakKilatNavbar({
           className="lk-focus-ring group inline-flex min-w-0 select-none items-center gap-2 sm:gap-2.5"
         >
           <LapakKilatMark size={28} />
-          <span className="font-display min-w-0 truncate text-[18px] font-bold tracking-[-0.03em] text-lk-chalk sm:text-[19px]">
+          <span className="hidden font-display min-w-0 truncate text-[18px] font-bold tracking-[-0.03em] text-lk-chalk min-[360px]:inline-block sm:text-[19px]">
             {brandName}
           </span>
           <span className="hidden shrink-0 border border-lk-volt px-1.5 py-[2px] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-lk-volt min-[400px]:inline-block">

@@ -54,6 +54,8 @@ Alias `/s/demo-bazar-kemang` dan `/app/storefront/*` di-rewrite ke rute kanonik.
 | `scripts/guardrail.ps1` | 0 pelanggaran (pill, dash, volt di light, floor di publik, grid, file wajib) |
 | `scripts/verify-assets.ps1` | 25 file, 641 KB, 0 hilang |
 | `scripts/responsive-check.mjs` | 18/18 (6 rute x 320/768/1440): overflow 0, h1 tunggal, target <24px 0, tombol tanpa label 0, error console 0 |
+| `scripts/audit-responsive.mjs` | **150/150** (6 rute x 25 viewport dari 280px sampai 3440px, termasuk landscape): overflow 0, elemen keluar 0, teks terpotong 0, target <24px 0, gambar tanpa dimensi 0, error console 0 |
+| `scripts/check-pages.mjs` (deployed) | **42/42** (2 rute x 21 viewport): semua 200, 0 request gagal, 0 error console |
 | Smoke API | negotiate ACCEPT -> deal, approve tanpa auth 401, stale 409, approve valid -> handoff, GET deal APPROVED, request ke-16 429 |
 
 ## Batasan yang masih berlaku

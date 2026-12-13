@@ -63,7 +63,7 @@ export function SystemArchitectureSection({ architecture }: SystemArchitectureSe
                 {architecture.safeTools.map((tool) => (
                   <code
                     key={tool}
-                    className="border border-[#363C44] bg-[#121519] px-2.5 py-1 font-mono text-[11px] text-[#A3AAB2]"
+                    className="border border-[#363C44] bg-[#121519] px-2.5 py-1 font-mono text-[11px] text-[#A3AAB2] break-all min-w-0 max-w-full"
                   >
                     {tool}
                   </code>
@@ -79,7 +79,7 @@ export function SystemArchitectureSection({ architecture }: SystemArchitectureSe
                 {architecture.sensitiveTools.map((tool) => (
                   <code
                     key={tool}
-                    className="border border-[#CCFF00]/70 bg-[#121519] px-2.5 py-1 font-mono text-[11px] text-[#F5F4EE]"
+                    className="border border-[#CCFF00]/70 bg-[#121519] px-2.5 py-1 font-mono text-[11px] text-[#F5F4EE] break-all min-w-0 max-w-full"
                   >
                     {tool}
                   </code>

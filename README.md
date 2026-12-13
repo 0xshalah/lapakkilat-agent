@@ -132,6 +132,20 @@ Aturan berikut mengikat semua komponen dan copy:
 
 Checklist uji manual lengkap ada di `scripts/smoke-checklist.md`.
 
+## Responsif
+
+Audit otomatis memakai Edge headless pada 25 viewport (280, 320, 360, 375, 390, 414, 480, 600, 640, 768, 820, 912, 1024, 1180, 1280, 1366, 1440, 1680, 1920, 2560, 3440, plus landscape 568x320, 667x375, 812x375, dan 1024x600) untuk 6 rute.
+
+```powershell
+npm run audit:responsive http://localhost:3000
+```
+
+Yang diuji per kombinasi: overflow halaman, elemen yang keluar viewport, teks terpotong, target sentuh di bawah 24 px, ukuran font di bawah 9 px, gambar tanpa dimensi, jumlah `h1`, dan error console. Hasil terakhir: 150 dari 150 kombinasi lulus tanpa overflow dan tanpa error.
+
+Situs Pages diuji terpisah oleh `npm run pages:check` pada 21 viewport untuk 2 rute (42 kombinasi, semua lulus).
+
+Font Plus Jakarta Sans dan JetBrains Mono di-self-host di `src/fonts` lewat `next/font/local`, jadi build tidak bergantung pada Google Fonts. Jalankan `npm run fonts:fetch` hanya bila ingin memperbarui berkas font.
+
 ## Batasan
 
 - Sinkronisasi realtime antar pembeli lewat SSE belum diimplementasikan.

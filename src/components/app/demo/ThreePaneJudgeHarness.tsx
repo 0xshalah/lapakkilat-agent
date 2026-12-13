@@ -272,7 +272,7 @@ export function ThreePaneJudgeHarness() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg"
+              src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg" width={600} height={120}
               alt="LapakKilat AGENT"
               className="h-6 w-auto"
             />
@@ -656,7 +656,7 @@ function IngestionWorkspace() {
 
         <div className="relative border border-[#DCDAD0] bg-[#E8E6DC]">
           <img
-            src="/assets/images/bazaar-table-clean-16x9.webp"
+            src="/assets/images/bazaar-table-clean-16x9.webp" width={1600} height={900}
             alt="Foto meja bazar dengan lima objek terdeteksi"
             className="block h-auto w-full"
           />
