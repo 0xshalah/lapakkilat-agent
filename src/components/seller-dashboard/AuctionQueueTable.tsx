@@ -27,7 +27,7 @@ export function AuctionQueueTable({
         <button
           type="button"
           onClick={onToggleUrgent}
-          className="lk-saas-focus inline-flex min-h-[44px] items-center border border-[#24282E] hover:border-[#CCFF00] bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] text-[#8B929A] hover:text-[#CCFF00] rounded-[2px]"
+          className="lk-saas-focus inline-flex min-h-[44px] items-center border border-[#24282E] hover:border-[#CCFF00] bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] text-[#8B929A] hover:text-[#CCFF00] rounded-[2px] lk-tabular"
         >
           Bobot: {urgentDeadline ? "Urgent <=24j (COD 40%)" : "Normal >24j (Harga 70%)"}
         </button>
@@ -37,12 +37,12 @@ export function AuctionQueueTable({
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-[#24282E] text-xs font-medium text-[#8B929A]">
-              <th className="py-2.5 pr-4">Rank</th>
-              <th className="py-2.5 pr-4">Pembeli</th>
-              <th className="py-2.5 pr-4">Penawaran</th>
-              <th className="py-2.5 pr-4">Jadwal</th>
-              <th className="py-2.5 pr-4">Skor Time-Value</th>
-              <th className="py-2.5 text-right">Status</th>
+              <th className="py-2.5 pr-4 font-medium">Rank</th>
+              <th className="py-2.5 pr-4 font-medium">Pembeli</th>
+              <th className="py-2.5 pr-4 font-medium">Penawaran</th>
+              <th className="py-2.5 pr-4 font-medium">Jadwal</th>
+              <th className="py-2.5 pr-4 font-medium">Skor Time-Value</th>
+              <th className="py-2.5 text-right font-medium">Status</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#24282E] lk-tabular">
@@ -53,23 +53,23 @@ export function AuctionQueueTable({
                   key={row.id}
                   className={
                     isLeader
-                      ? "bg-[#181C22]/80 border-l-[3px] border-l-[#CCFF00]"
+                      ? "bg-[#181C22] border-l-[3px] border-l-[#CCFF00]"
                       : "hover:bg-[#161A20]"
                   }
                 >
-                  <td className="py-3.5 pl-3 pr-4 font-mono text-xs text-[#8B929A]">
+                  <td className="py-4 pl-3 pr-4 font-mono text-xs text-[#8B929A]">
                     #{row.rank}
                   </td>
-                  <td className="py-3.5 pr-4 font-medium text-[#F5F4EE] whitespace-nowrap">
+                  <td className="py-4 pr-4 font-medium text-[#F5F4EE] whitespace-nowrap">
                     {row.buyerName}
                   </td>
-                  <td className="py-3.5 pr-4 font-mono text-xs text-[#F5F4EE] whitespace-nowrap">
+                  <td className="py-4 pr-4 font-mono text-xs text-[#F5F4EE] whitespace-nowrap">
                     {formatIdr(row.offerIdr)}
                   </td>
-                  <td className="py-3.5 pr-4 text-xs text-[#8B929A] whitespace-nowrap">
+                  <td className="py-4 pr-4 font-mono text-xs text-[#8B929A] whitespace-nowrap">
                     {row.scheduleLabel}
                   </td>
-                  <td className="py-3.5 pr-4">
+                  <td className="py-4 pr-4">
                     <div className="flex items-center gap-3 min-w-[130px]">
                       <span className="w-9 font-mono text-xs font-semibold text-[#F5F4EE]">
                         {row.activeScore.toFixed(1)}
@@ -82,9 +82,9 @@ export function AuctionQueueTable({
                       </div>
                     </div>
                   </td>
-                  <td className="py-3.5 text-right">
+                  <td className="py-4 text-right">
                     <span
-                      className={`inline-block border px-2 py-0.5 font-mono text-[11px] font-medium rounded-[2px] ${
+                      className={`inline-block border px-2 py-0.5 font-mono text-[11px] font-medium rounded-[2px] lk-tabular ${
                         row.computedStatus === "Prioritas"
                           ? "border-[#CCFF00]/60 bg-[#151D0E] text-[#CCFF00]"
                           : row.computedStatus === "Outbid"

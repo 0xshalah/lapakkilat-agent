@@ -77,6 +77,14 @@ Alias `/s/demo-bazar-kemang` dan `/app/storefront/*` di-rewrite ke rute kanonik.
 - Copy audit: landing 807 kata, dashboard 241, judge 392, storefront 116, item 94, demo 218. Semua 0 paragraf >140 karakter.
 - Responsif 150/150 dan Pages 63/63 setelah migrasi.
 
+## Font dan parity mockup
+
+- Body dan landing memakai Plus Jakarta Sans yang benar-benar dimuat (`--font-plus-jakarta`), mono memakai JetBrains Mono (`--font-jetbrains-mono`). Sebelumnya CSS memanggil nama keluarga yang tidak pernah dimuat, sehingga teks jatuh ke Segoe UI.
+- Berkas diperiksa dengan fontTools: Plus Jakarta Sans variable (`wght`) dan JetBrains Mono variable (`wght`).
+- Hero 6/6 (50/50), H1 2 baris di 1024 dan 1440, sidebar dashboard 240px `#111419`, topbar 74px, kartu HITL 216px.
+- Tint mockup dipulihkan: banner `#1B2116`, ladder `#252B22`, CTA `#0F1816`, frame terang `#E6E8E1`.
+- Radius tetap 2-4px sesuai guardrail brand; mockup 8-11px sengaja tidak diikuti.
+
 ## Struktur
 
 ```

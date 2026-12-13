@@ -33,7 +33,7 @@ export function HitlApprovalCard({
   return (
     <section
       aria-label="Persetujuan Deal HITL Gate"
-      className={`border border-[#24282E] border-l-[3px] bg-[#121519] p-5 rounded-[2px] ${
+      className={`border border-[#24282E] border-l-[3px] bg-[#121519] p-4 rounded-[2px] ${
         isPending ? "border-l-[#F59E0B]" : "border-l-[#CCFF00]"
       }`}
     >
@@ -43,13 +43,13 @@ export function HitlApprovalCard({
             Persetujuan Deal (HITL Gate)
           </h2>
           {demoMode && (
-            <span className="border border-[#363C44] bg-[#0C0E10] px-2 py-0.5 font-mono text-[10px] font-medium text-[#8B929A] rounded-[2px]">
+            <span className="border border-[#363C44] bg-[#0C0E10] px-2 py-0.5 font-mono text-[10px] font-medium text-[#8B929A] rounded-[2px] lk-tabular">
               MODE DEMO LOKAL
             </span>
           )}
         </div>
         <span
-          className={`px-2.5 py-1 font-mono text-[11px] font-medium border rounded-[2px] ${
+          className={`px-2.5 py-1 font-mono text-[11px] font-medium border rounded-[2px] lk-tabular ${
             isPending
               ? "border-[#F59E0B]/60 bg-[#1B1710] text-[#F59E0B]"
               : deal.status === "APPROVED"
@@ -65,7 +65,7 @@ export function HitlApprovalCard({
         </span>
       </div>
 
-      <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <div className="mt-3 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         {/* Left: Thumbnails + Deal Metadata */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex shrink-0 gap-2">

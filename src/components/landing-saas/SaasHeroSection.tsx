@@ -31,7 +31,7 @@ export function SaasHeroSection({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: natural Indonesian value proposition */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <div className="inline-block rounded-[2px] border border-[#24282E] bg-[#121519] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B929A]">
               {hero.eyebrow}
             </div>
@@ -69,7 +69,7 @@ export function SaasHeroSection({
           </div>
 
           {/* Right column: Interactive 5-item scene decomposition SaaS card */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <div className="lk-card overflow-hidden">
               <div className="flex items-center justify-between border-b border-[#24282E] px-4 py-2.5">
                 <span className="font-mono text-xs font-medium text-[#F5F4EE]">

@@ -42,8 +42,8 @@
   --lk-radius-none: 0px;
 
   /* Typography */
-  --lk-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --lk-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --lk-font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --lk-font-mono: var(--font-jetbrains-mono), "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
 
   /* ===== Merged: SaaS dashboard kit (lapakkilat-agent-saas-dashboard-kit) ===== */
   --lk-saas-canvas: #0c0e10;

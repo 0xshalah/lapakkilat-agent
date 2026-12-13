@@ -40,7 +40,7 @@ export function DashboardKpiRow({
       <article className="border border-[#24282E] bg-[#121519] p-5 rounded-[2px] flex flex-col justify-between gap-3">
         <div>
           <p className="text-xs font-medium text-[#8B929A]">Dana Terkumpul</p>
-          <p className="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#F5F4EE] lk-tabular">
+          <p className="mt-2 text-2xl font-sans font-bold tracking-[-0.02em] text-[#F5F4EE] lk-tabular">
             {formatIdr(collectedIdr)}
           </p>
           <p className="mt-1 font-mono text-xs text-[#8B929A] lk-tabular">
@@ -67,7 +67,7 @@ export function DashboardKpiRow({
         <div>
           <p className="text-xs font-medium text-[#8B929A]">Menunggu Persetujuan</p>
           <p
-            className={`mt-2 text-2xl font-bold tracking-[-0.02em] lk-tabular ${
+            className={`mt-2 text-2xl font-sans font-bold tracking-[-0.02em] lk-tabular ${
               pendingDealsCount > 0 ? "text-[#F59E0B]" : "text-[#CCFF00]"
             }`}
           >
@@ -85,11 +85,11 @@ export function DashboardKpiRow({
       <article className="border border-[#24282E] bg-[#121519] p-5 rounded-[2px] flex flex-col justify-between gap-3">
         <div>
           <p className="text-xs font-medium text-[#8B929A]">Penawar Aktif</p>
-          <p className="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#F5F4EE] lk-tabular">
+          <p className="mt-2 text-2xl font-sans font-bold tracking-[-0.02em] text-[#F5F4EE] lk-tabular">
             {activeBiddersCount} Pembeli
           </p>
         </div>
-        <p className="font-mono text-xs text-[#8B929A]">
+        <p className="font-mono text-xs text-[#8B929A] lk-tabular">
           {urgentDeadline ? "Bobot COD Urgent: 40%" : "Bobot COD Normal: 20%"}
         </p>
       </article>
@@ -98,12 +98,12 @@ export function DashboardKpiRow({
       <article className="border border-[#24282E] bg-[#121519] p-5 rounded-[2px] flex flex-col justify-between gap-3">
         <div>
           <p className="text-xs font-medium text-[#8B929A]">Stok &amp; Guardrail</p>
-          <p className="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#F5F4EE] lk-tabular">
+          <p className="mt-2 text-2xl font-sans font-bold tracking-[-0.02em] text-[#F5F4EE] lk-tabular">
             {availableItemsCount} / {totalItemsCount} Tersedia
           </p>
         </div>
         {/* Honest guardrail label: we do not claim a verified zero leak count. */}
-        <p className="font-mono text-xs text-[#8B929A]">
+        <p className="font-mono text-xs text-[#8B929A] lk-tabular">
           FLOOR PRIVAT | {blockedInjectionCount} Blocked
         </p>
       </article>

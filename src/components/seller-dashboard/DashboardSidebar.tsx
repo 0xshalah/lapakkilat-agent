@@ -55,11 +55,11 @@ export function DashboardSidebar({
       aria-label="Navigasi Seller Command Center"
       className={`${
         mobileOpen ? "fixed inset-y-0 left-0 z-50 flex" : "hidden lg:flex"
-      } w-60 shrink-0 flex-col justify-between border-r border-[#24282E] bg-[#0F1216] text-[#F5F4EE]`}
+      } w-60 shrink-0 flex-col justify-between border-r border-[#24282E] bg-[#111419] text-[#F5F4EE] lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto`}
     >
       <div>
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-[#24282E] px-5">
+        <div className="flex h-[74px] items-center justify-between border-b border-[#24282E] px-5">
           <Link
             href="/"
             className="lk-saas-focus inline-flex min-h-[44px] items-center gap-2"
@@ -142,13 +142,13 @@ export function DashboardSidebar({
 
       {/* Bottom Auth & Storefront Shortcut */}
       <div className="border-t border-[#24282E] p-4 space-y-2.5 text-xs">
-        <div className="flex items-center gap-2 text-[#8B929A]">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-[#8B929A] lk-tabular">
           <span className="h-2 w-2 shrink-0 bg-[#CCFF00]" aria-hidden="true" />
           <span>{authBadge}</span>
         </div>
         <Link
           href={`/s/${slug}`}
-          className="lk-saas-focus inline-flex min-h-[44px] items-center font-mono text-xs text-[#8B929A] hover:text-[#F5F4EE]"
+          className="lk-saas-focus flex min-h-[44px] items-center font-mono text-xs text-[#8B929A] hover:text-[#F5F4EE]"
         >
           Buka /s/{slug} -&gt;
         </Link>

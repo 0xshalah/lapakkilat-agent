@@ -13,6 +13,7 @@
 
   body {
     font-family: var(--lk-font-display);
+    font-synthesis-weight: none;
     min-height: 100vh;
     /* Guardrail: no horizontal page scroll at 320px. */
     overflow-x: hidden;

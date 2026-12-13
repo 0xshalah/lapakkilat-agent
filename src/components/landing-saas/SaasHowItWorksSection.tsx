@@ -36,7 +36,7 @@ export function SaasHowItWorksSection({ data }: SaasHowItWorksSectionProps) {
           ))}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-[4px] border border-[#CCFF00]/35 bg-[#121519] px-4 py-3 text-xs sm:text-sm">
+        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-[4px] border border-[#24282E] bg-[#1B2116] px-4 py-3 text-xs sm:text-sm">
           <span className="font-mono font-bold text-[#CCFF00]">{data.closedLoopBanner.label}</span>
           <span className="text-[#C2C7CE]">{data.closedLoopBanner.text}</span>
         </div>

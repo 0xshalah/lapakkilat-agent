@@ -44,12 +44,10 @@ export function SaasNegotiationSection({ data }: SaasNegotiationSectionProps) {
 
               <div className="mt-5 space-y-3">
                 {data.ladderCard.rounds.map((round) => {
-                  const borderClass =
-                    round.tone === "amber"
-                      ? "border-[#F59E0B]/60 bg-[#F59E0B]/[0.04]"
-                      : round.tone === "volt"
-                        ? "border-[#CCFF00]/70 bg-[#CCFF00]/[0.05]"
-                        : "border-[#24282E] bg-[#0C0E10]";
+                  const isActive = round.tone === "volt";
+                  const borderClass = isActive
+                    ? "border-[#24282E] border-l-2 border-l-[#CCFF00] bg-[#252B22]"
+                    : "border-[#24282E] bg-[#181C22]";
                   const badgeClass =
                     round.tone === "amber"
                       ? "border-[#F59E0B] text-[#F59E0B]"

@@ -221,7 +221,7 @@ ${wa.deepLink}`);
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col min-w-0">
         {/* Clean Top Utility Header */}
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#24282E] px-5 py-3.5 lg:px-8">
+        <header className="flex min-h-[74px] flex-wrap items-center justify-between gap-4 border-b border-[#24282E] px-5 py-3.5 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -247,7 +247,7 @@ ${wa.deepLink}`);
             <button
               type="button"
               onClick={() => setUrgentDeadline((v) => !v)}
-              className="lk-saas-focus inline-flex min-h-[44px] items-center border border-[#F59E0B]/50 bg-[#1B1710] px-3 py-1.5 font-mono text-xs text-[#F59E0B] rounded-[2px]"
+              className="lk-saas-focus inline-flex min-h-[44px] items-center border border-[#F59E0B]/50 bg-[#1B1710] px-3 py-1.5 font-mono text-xs text-[#F59E0B] rounded-[2px] lk-tabular"
             >
               {data.campaign.countdownLabel} ({urgentDeadline ? "Urgent <=24j" : "Normal >24j"})
             </button>
@@ -297,26 +297,28 @@ ${wa.deepLink}`);
                 <table className="w-full border-collapse text-left text-sm lk-tabular">
                   <thead>
                     <tr className="border-b border-[#24282E] text-xs text-[#8B929A]">
-                      <th className="py-2.5 pr-4">Item</th>
-                      <th className="py-2.5 pr-4">Velocity</th>
-                      <th className="py-2.5 pr-4">Kondisi</th>
-                      <th className="py-2.5 pr-4">Harga Pajang</th>
-                      <th className="py-2.5 pr-4 text-[#F59E0B]">Floor Price (DB Private)</th>
-                      <th className="py-2.5 text-right">Status</th>
+                      <th className="py-2.5 pr-4 font-medium">Item</th>
+                      <th className="py-2.5 pr-4 font-medium">Velocity</th>
+                      <th className="py-2.5 pr-4 font-medium">Kondisi</th>
+                      <th className="py-2.5 pr-4 font-medium">Harga Pajang</th>
+                      <th className="py-2.5 pr-4 font-medium text-[#F59E0B]">Floor Price (DB Private)</th>
+                      <th className="py-2.5 text-right font-medium">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#24282E]">
                     {items.map((item) => (
                       <tr key={item.id}>
-                        <td className="py-3 pr-4 font-medium text-[#F5F4EE] flex items-center gap-3">
-                          <img
-                            src={item.imageSrc}
-                            alt={item.name}
-                            width={640}
-                            height={640}
-                            className="h-10 w-10 border border-[#24282E] bg-[#ECEAE2] object-cover"
-                          />
-                          <span>{item.name}</span>
+                        <td className="py-3 pr-4 font-medium text-[#F5F4EE]">
+                          <div className="flex items-center gap-3">
+                            <img
+                              src={item.imageSrc}
+                              alt={item.name}
+                              width={640}
+                              height={640}
+                              className="h-10 w-10 border border-[#24282E] bg-[#ECEAE2] object-cover"
+                            />
+                            <span>{item.name}</span>
+                          </div>
                         </td>
                         <td className="py-3 pr-4 font-mono text-xs text-[#8B929A]">
                           {item.velocityTag}

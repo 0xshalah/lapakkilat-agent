@@ -53,9 +53,9 @@ ${activePitch.deepLink}`;
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       {/* Card A: Rekomendasi Bundle Re-Routing */}
-      <section className="border border-[#24282E] border-l-[3px] border-l-[#CCFF00] bg-[#121519] p-5 rounded-[2px] space-y-3">
+      <section className="border border-[#24282E] border-l-[3px] border-l-[#CCFF00] bg-[#121519] p-4 rounded-[2px] space-y-2.5">
         <h2 className="text-base font-semibold tracking-[-0.01em] text-[#F5F4EE]">
           Rekomendasi Bundle Re-Routing
         </h2>
@@ -67,7 +67,7 @@ ${activePitch.deepLink}`;
               <p className="font-mono text-xs text-[#8B929A] lk-tabular">
                 {formatIdr(recommendation.bundlePriceIdr)} (Hemat {formatIdr(recommendation.savingsIdr)})
               </p>
-              <p className="text-xs text-[#8B929A] lk-tabular">
+              <p className="font-mono text-xs text-[#8B929A] lk-tabular">
                 Tutup sisa gap {formatIdr(recommendation.remainingGapAfterDealIdr)} otomatis
               </p>
             </div>
@@ -87,7 +87,7 @@ ${activePitch.deepLink}`;
       </section>
 
       {/* Card B: Auto-Pitch Siap Sebar */}
-      <section className="border border-[#24282E] bg-[#121519] p-5 rounded-[2px] space-y-3.5">
+      <section className="border border-[#24282E] bg-[#121519] p-4 rounded-[2px] space-y-2.5">
         <h2 className="text-base font-semibold tracking-[-0.01em] text-[#F5F4EE]">
           Auto-Pitch Siap Sebar
         </h2>
@@ -101,7 +101,7 @@ ${activePitch.deepLink}`;
                 type="button"
                 onClick={() => setChannel(key)}
                 aria-pressed={isActive}
-                className={`lk-saas-focus inline-flex min-h-[44px] items-center justify-center pb-2.5 text-center transition-colors border-b-2 ${
+                className={`lk-saas-focus -mb-px inline-flex min-h-[44px] items-center justify-center pb-2.5 text-center transition-colors border-b-2 ${
                   isActive
                     ? "border-[#CCFF00] text-[#F5F4EE] font-semibold"
                     : "border-transparent text-[#8B929A] hover:text-[#F5F4EE]"
@@ -113,7 +113,7 @@ ${activePitch.deepLink}`;
           })}
         </div>
 
-        <p className="line-clamp-4 text-xs leading-relaxed text-[#D0D5DC]" title={activePitch.copy}>{activePitch.copy}</p>
+        <p className="line-clamp-4 text-xs leading-relaxed text-[#8B929A]" title={activePitch.copy}>{activePitch.copy}</p>
 
         <button
           type="button"
@@ -125,7 +125,7 @@ ${activePitch.deepLink}`;
       </section>
 
       {/* Card C: Log Keamanan Ringkas */}
-      <section className="border border-[#24282E] bg-[#121519] p-5 rounded-[2px] space-y-3">
+      <section className="border border-[#24282E] bg-[#121519] p-4 rounded-[2px] space-y-2.5">
         <h2 className="text-base font-semibold tracking-[-0.01em] text-[#F5F4EE]">
           Log Keamanan
         </h2>

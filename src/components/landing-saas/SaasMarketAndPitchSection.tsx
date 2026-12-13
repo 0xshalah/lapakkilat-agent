@@ -121,9 +121,9 @@ export function SaasMarketAndPitchSection({ data }: SaasMarketAndPitchSectionPro
           </div>
 
           {/* Light Archival Chalk Right Storefront Preview */}
-          <div className="flex items-center justify-center border-t border-[#24282E] bg-[#F5F4EE] p-6 lg:col-span-5 lg:border-l lg:border-t-0">
+          <div className="flex items-center justify-center border-t border-[#24282E] bg-[#E6E8E1] p-6 lg:col-span-5 lg:border-l lg:border-t-0">
             {channel && (
-              <div className="w-full max-w-sm rounded-[4px] border border-[#DCD9CE] bg-white p-5 text-[#0C0E10]">
+              <div className="w-full max-w-sm rounded-[4px] border border-[#DCD9CE] bg-white p-5 text-[#0C0E10] shadow-sm">
                 <p className="text-xs font-bold text-[#0C0E10]">Pratinjau sapaan pembeli</p>
                 <p className="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#087A42]">
                   [ {channel.previewBadge} ]
