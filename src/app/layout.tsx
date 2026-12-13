@@ -16,8 +16,11 @@ const mono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lapakkilat.id";
+const OG_IMAGE = `${SITE_URL}/assets/og/og-card-wa-link-preview-1200x630.png`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lapakkilat.id"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "LapakKilat-Agent | Autonomous Re-Commerce & Live-Bargaining Storefront",
     template: "%s | LapakKilat-Agent",
@@ -39,13 +42,13 @@ export const metadata: Metadata = {
       "Autonomous Re-Commerce & Live-Bargaining Storefront. 1 foto, katalog studio, negosiator otonom.",
     type: "website",
     locale: "id_ID",
-    images: [{ url: "/assets/og/og-card-wa-link-preview-1200x630.png", width: 1200, height: 630 }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "LapakKilat-Agent",
     description: "1 foto meja menjadi katalog studio dan negosiator otonom.",
-    images: ["/assets/og/og-card-wa-link-preview-1200x630.png"],
+    images: [OG_IMAGE],
   },
 };
 
