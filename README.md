@@ -1,45 +1,122 @@
 # LapakKilat-Agent
 
-LapakKilat-Agent mengubah satu foto meja bazar menjadi katalog studio, antrean tawar paralel, dan bundel dinamis dalam satu alur.
-Agen menegosiasi harga secara deterministik, tetapi tidak pernah menjual sendiri: setiap deal menunggu klik persetujuan penjual.
-Aplikasi demo ini dibangun dengan Next.js 15 App Router, TypeScript, dan Tailwind CSS untuk Tech League 2026.
+> Satu foto meja bazar jadi katalog studio, antrean tawar paralel, dan bundel dinamis. Agen menegosiasi, penjual yang memutuskan.
 
-## Prasyarat
+## 1. Header Proyek (Project Header)
 
-- Node.js 20 atau lebih baru
-- npm 10 atau lebih baru
-- Windows PowerShell 5.1 atau PowerShell 7 untuk menjalankan skrip guardrail
+| Item | Keterangan |
+|---|---|
+| Produk | LapakKilat-Agent, autonomous re-commerce dan live-bargaining storefront |
+| Event | Tech League 2026, Agentic AI Track |
+| Live landing | https://0xshalah.github.io/lapakkilat-agent/ |
+| Repositori | https://github.com/0xshalah/lapakkilat-agent |
+| Stack inti | Next.js 15 App Router, React 19, TypeScript, Tailwind CSS |
+| Lisensi | MIT 2026, LapakKilat-Agent Team |
 
-## Mulai cepat
+- **Masalah:** stok sisa bazar harus laku dalam 24-48 jam. Penjual tidak punya waktu memotret barang satu per satu, menulis listing, dan meladeni tawar lowball di chat.
+- **Solusi:** agen menyusun katalog, menawar dalam batas deterministik, dan merangking pembeli. Agen tidak pernah menjual sendiri; setiap deal menunggu klik persetujuan penjual (HITL).
+
+Live URL hanya berisi landing statis di GitHub Pages. Aplikasi penuh berjalan lokal lewat `npm run dev`.
+
+## 2. Fitur Utama (Key Features)
+
+| Fitur | Bukti di aplikasi |
+|---|---|
+| Studio ingest | `/seller/new` (ter-gate): overlay bbox, edit harga dan velocity, target kampanye, preview item dari seed |
+| Tawar R1-R3 deterministik | Engine server `src/domain/negotiation.ts`, endpoint `POST /api/negotiate/turn` |
+| Antrean pembeli paralel | Time-Value Score `rankCompetingOffers` di server dan `rankBids` di dashboard; simulasi antrean di `/demo/split` |
+| Bundel dinamis | Counter-bundle di engine dan `recalculateRemainingBundles`; penerapan reroute masih lokal |
+| HITL deal gate | `/seller/dashboard/bazar-kemang`: setujui atau tolak deal sebelum stok dikunci |
+| Storefront zero-login | `/s/bazar-kemang`, pembeli cukup nama panggilan dan nomor WA |
+| Receipt handoff | `/s/bazar-kemang/item/itm_01`, hanya muncul setelah server mengembalikan `APPROVED` |
+| Auto-pitch 3 kanal | Tab WA, IG, forum di dashboard dengan copy nyata dari seed |
+| Demo juri | `/demo/split`: 4 preset deterministik tanpa backend dan tanpa SSE |
+| Guardrail teknis | HMAC cookie, rate limit 15 tawar/menit (429), optimistic lock (409) |
+
+## 3. Tech Stack
+
+| Layer | Teknologi | Versi / lisensi |
+|---|---|---|
+| Framework | Next.js App Router (RSC + route handler) | 15.5.29 |
+| UI | React dan React DOM | 19.1.1 |
+| Bahasa | TypeScript | 5.8.3 |
+| Styling | Tailwind CSS, PostCSS, Autoprefixer | 3.4.17, 8.5.6, 10.4.21 |
+| Test | Vitest (30 unit test engine) | 3.2.4 |
+| Audit UI | puppeteer-core dengan Microsoft Edge headless | 23.11.1 |
+| Server | `server-only`, Node crypto (HMAC-SHA256) | 0.0.1 |
+| Font | Plus Jakarta Sans dan JetBrains Mono, self-host `next/font/local` | OFL 1.1 |
+
+### 3.1 Arsitektur singkat
+
+```text
+Browser (RSC + client islands)
+  |-- Next.js App Router, 6 halaman
+  |     |-- / dan /demo/split                     publik, cocok untuk static export
+  |     |-- /s/[slug] dan /s/[slug]/item/[id]     publik, zero login
+  |     `-- /seller/new dan /seller/dashboard/[id] HMAC cookie gate
+  |-- 8 route handler: negotiate, storefront, deals, seller session, seller hitl, health
+  |-- Domain engine server-only: ladder R1-R3, ranking, injection guard, price guardrail
+  `-- In-memory store + seed JSON; floor price terpisah dari payload publik
+```
+
+- Batas data: `toPublicItem()` membuang `floorPriceIdr` dari storefront dan API publik. Floor hanya ada di seed privat dan payload dashboard seller yang sudah terautentikasi.
+- Auth: satu magic token bersama, ditandatangani HMAC-SHA256, disimpan di cookie HttpOnly 8 jam. Missing atau tampered cookie gagal tertutup.
+- Engine: `src/domain/negotiation.ts` dipakai hanya di route handler server, bukan di bundle komponen klien.
+
+### 3.2 Tool agent: safe vs sensitive
+
+| Tool | Kelas | Status di repo |
+|---|---|---|
+| `decompose_scene_media()` | safe | Kontrak desain; studio masih memakai seed, belum Gemini |
+| `evaluate_offer()` | safe | Live di `evaluateOfferConcessionLadder()` |
+| `rank_competing_offers()` | safe | Live di `rankCompetingOffers()` |
+| `propose_counter_bundle()` | safe | Live sebagai `counterBundle` di engine tawar |
+| `generate_channel_pitches()` | safe | Copy pitch dari seed; belum memanggil LLM |
+| `submit_deal_for_hitl()` | sensitive | Live: tawaran diterima menjadi deal `DEAL_PENDING_APPROVAL` |
+| `recalculate_remaining_bundles()` | sensitive | Live di engine; penerapan bundel butuh aksi penjual |
+
+### 3.3 Alur HITL
+
+```text
+Pembeli tawar -> POST /api/negotiate/turn -> engine server (floor tidak keluar)
+  -> ACCEPT_TO_HITL -> deal PENDING, bukan SOLD
+  -> penjual klik Setujui -> POST /api/seller/hitl/:dealId/approve
+  -> 200 handoff (bookingCode, lockVersion, approvedAt) | 401 tanpa sesi | 409 versi stale
+  -> halaman item poll tiap 3 detik -> receipt hanya saat status APPROVED
+```
+
+Agen tidak bisa menghasilkan status `SOLD`. Receipt tidak bisa dirender dari state klien saja.
+
+## 4. Prasyarat Sistem (System Prerequisites)
+
+- Node.js 20 atau lebih baru (disarankan 20 LTS atau 22 LTS) dan npm 10 atau lebih baru.
+- Windows PowerShell 5.1 atau PowerShell 7 untuk `scripts/guardrail.ps1` dan `scripts/verify-assets.ps1`.
+- Microsoft Edge di `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` untuk audit responsif. Path ini konstanta di `scripts/audit-responsive.mjs`.
+- Git dan akses push ke repo untuk `pages:deploy`.
+
+## 5. Variabel Lingkungan (Environment Variables)
+
+Buat `.env.local` di root. Nilai default hanya untuk demo, jangan dipakai di produksi.
+
+| Variabel | Default demo | Fungsi |
+|---|---|---|
+| `SELLER_MAGIC_TOKEN` | `lapakkilat-demo` | Token gerbang seller untuk studio dan dashboard |
+| `SELLER_SECRET` | `lapakkilat-dev-secret` | Kunci HMAC untuk cookie sesi seller |
+| `PAGES_REPO` | `lapakkilat-agent` | Nama repo saat `pages:build` menentukan basePath |
+| `PAGES_REPO_SLUG` | `0xshalah/lapakkilat-agent` | Target push `gh-pages` saat `pages:deploy` |
+
+```dotenv
+SELLER_MAGIC_TOKEN=lapakkilat-demo
+SELLER_SECRET=ganti-dengan-string-acak-minimal-32-byte
+```
+
+`SELLER_SECRET` harus acak dan minimal 32 byte sebelum deploy.
+
+## 6. Menjalankan Proyek (Getting Started)
 
 ```powershell
 npm install
-npm run dev
-```
-
-Buka `http://localhost:3000`.
-
-## Landing page publik
-
-Landing page sudah ter-deploy di GitHub Pages:
-
-**https://0xshalah.github.io/lapakkilat-agent/**
-
-Halaman ini adalah static export dari rute `/` dan `/demo/split`, karena GitHub Pages tidak bisa menjalankan API route, cookie, atau rendering server Next.js.
-Tombol "Upload Foto" dan "Demo Bazar Live" di build Pages diarahkan ke `/demo/split/` supaya tidak pernah 404.
-Aplikasi lengkap dengan HITL, storefront, dan API tetap dijalankan lokal lewat `npm run dev`.
-
-| Perintah | Fungsi |
-|---|---|
-| `npm run pages:build` | Membuat `.pages-build/out`, export statis dengan `basePath /lapakkilat-agent` |
-| `npm run pages:deploy` | Build lalu push ke branch `gh-pages` dan memicu build Pages |
-| `npm run pages:check` | Menyajikan hasil build lokal dan memverifikasinya di Edge headless |
-
-Deploy ulang:
-
-```powershell
-npm run pages:deploy
-npm run pages:check
+npm run dev          # http://localhost:3000
 ```
 
 | Perintah | Fungsi |
@@ -50,107 +127,90 @@ npm run pages:check
 | `npm start` | Menjalankan hasil build |
 | `npm run typecheck` | `tsc --noEmit`, harus 0 error |
 | `npm test` | Unit test Vitest sekali jalan |
+| `npm run audit:responsive http://localhost:3000` | Audit 6 rute x 25 viewport, butuh server hidup |
+| `npm run copy:audit http://localhost:3000` | Hitung kata terlihat dan paragraf panjang per halaman |
+| `npm run pages:build` | Static export landing ke `.pages-build/out` |
+| `npm run pages:check` | Menyajikan dan memverifikasi hasil build Pages di Edge headless |
+| `npm run pages:deploy` | Build lalu push ke branch `gh-pages` |
 
-## Peta rute dan polaritas
+`audit:responsive` memakai Edge headless dan memeriksa overflow, elemen keluar viewport, teks terpotong, target sentuh di bawah 24 px, ukuran font di bawah 9 px, gambar tanpa dimensi, jumlah `h1`, dan error console.
 
-| Rute | Halaman | Polaritas | Aksen |
-|---|---|---|---|
-| `/` | Landing 6 seksi | Dark Carbon `#0C0E10` | Signal Volt `#CCFF00` |
-| `/seller/new` | Scene Ingestion Studio | Dark Carbon | Signal Volt + Amber `#F59E0B` |
-| `/seller/dashboard/[id]` | Seller HITL Command Center | Dark Carbon | Signal Volt + Amber |
-| `/s/[slug]` | Buyer Micro-Storefront | Light Archival Chalk `#F5F4EE` | Bazaar Emerald AA `#087A42` |
-| `/s/[slug]/item/[id]` | Live Bargaining Stage dan Approved Handoff Receipt | Light Archival Chalk | Emerald AA + Outbid Red `#C92A2A` |
-| `/demo/split` | 3-Pane Live Judge Demo Harness | Hybrid | Dual polarity |
+## 7. Contoh Penggunaan (Usage Example)
 
-Slug demo yang tersedia: `/s/bazar-kemang` dan alias `/s/demo-bazar-kemang`.
-Dashboard memakai slug kampanye dari seed: `/seller/dashboard/bazar-kemang`.
+### 7.1 Alur demo 5 menit
 
-Alias lama tetap diarahkan lewat rewrite di `next.config.ts`, sehingga tautan konten tidak berakhir 404.
+1. Jalankan `npm install`, lalu `npm run dev`, buka `http://localhost:3000`. Gulir ke `#cara-kerja`, `#mesin-tawar`, dan `#arsitektur`.
+2. Buka `/judge` untuk panduan 3 menit, lalu `/demo/split`. Jalankan preset 03 untuk antrean tawar paralel dan preset 04 untuk HITL plus reroute. Demo ini deterministik, bukan SSE.
+3. Buka `/s/bazar-kemang`, pilih `itm_01`, lalu tawar `Rp 60.000` dengan nama dan nomor WA. Agen menjawab dengan counter R1.
+4. Naikkan tawaran sampai R2 atau R3. Bila diterima, deal berstatus PENDING dan stok belum terjual.
+5. Buka `/seller/dashboard/bazar-kemang`, masukkan token `lapakkilat-demo`, lalu klik "Setujui Deal & Kunci Stok".
+6. Balik ke halaman item, tunggu poll 3 detik, receipt muncul. Buka dua tab dan setujui bersamaan untuk melihat respons `409`.
 
-## Variabel lingkungan
+### 7.2 Contoh API
 
-Buat `.env.local` di root. Nilai di bawah adalah default demo, jangan dipakai di produksi.
+```bash
+curl http://localhost:3000/api/health
 
-| Variabel | Default demo | Fungsi |
-|---|---|---|
-| `SELLER_MAGIC_TOKEN` | `lapakkilat-demo` | Token pembuka akses seller pada alur dashboard |
-| `SELLER_SECRET` | `lapakkilat-dev-secret` | Kunci HMAC untuk cookie sesi seller |
-
-Contoh:
-
-```dotenv
-SELLER_MAGIC_TOKEN=lapakkilat-demo
-SELLER_SECRET=lapakkilat-dev-secret
+curl -X POST http://localhost:3000/api/negotiate/turn \
+  -H "Content-Type: application/json" \
+  -d '{"itemId":"itm_01","round":2,"buyerOfferIdr":315000,"buyerName":"Raka","buyerPhone":"08123456789","pickupSpeed":"COD_1_HOUR","paymentMethod":"COD_CASH"}'
 ```
 
-Ganti kedua nilai sebelum deploy. `SELLER_SECRET` harus acak dan minimal 32 byte.
+### 7.3 Peta rubrik penilaian ke bukti
 
-## Data demo
+| Rubrik | Bukti konkret |
+|---|---|
+| Implementasi Agen AI dan Kolaborasi Manusia (25%) | HITL di `/seller/dashboard/bazar-kemang`, preset 04 di `/demo/split`, gate receipt di `LiveBargainingStage.tsx`, endpoint `approve/route.ts` |
+| Fungsionalitas dan Kualitas Teknis (20%) | `npm test` 30/30, `npm run build` 15 rute, lab `/#mesin-tawar`, 429 di `negotiate/turn`, 409 di approve, `scripts/guardrail.ps1` |
+| Identifikasi Masalah dan Nilai Solusi (20%) | Hero `/`, seksi `/#cara-kerja`, bagian 1 dan 2 README ini |
+| Arsitektur Sistem (15%) | `/#arsitektur`, `public/assets/svg/system-topology-architecture.svg`, tabel boundary di bagian 3.1 sampai 3.3 |
+| UI/UX (10%) | Hero `/`, storefront terang `/s/bazar-kemang`, `npm run audit:responsive` 150/150 |
+| Dampak dan Keberlanjutan (10%) | `/#distribusi` auto-pitch, storefront zero-login, HITL safety, batasan di bagian 7.4 |
 
-Backend demo berjalan in-memory. Tidak ada database eksternal dan tidak ada migrasi.
-Semua perubahan, termasuk deal yang sudah disetujui, hilang saat server dev di-restart dan data kembali ke seed.
+### 7.4 Batasan yang diketahui
 
-- `src/content/storefront.id.json`: katalog publik, tanpa harga floor
-- `src/server/seed/seller-private.id.json`: seed privat penjual, termasuk peta harga floor
-- `src/server/data.ts`: pemuat server-only yang menggabungkan keduanya
+- Backend in-memory (`src/server/store.ts`). Restart server mengembalikan data ke seed; approve tidak mengubah seed.
+- SSE belum live. Halaman item memakai polling 3 detik dan demo memakai label simulasi.
+- Gemini 2.5 Flash, `rembg`, dan FFmpeg belum tersambung. Studio memakai seed dan preview lokal.
+- QRIS hanya simulasi. Tidak ada settlement, transfer, atau verifikasi pembayaran nyata.
+- Aplikasi penuh belum di-deploy ke host ber-server. Hanya landing statis `/` dan `/demo/split` yang ada di GitHub Pages.
+- Upload bukti bayar hanya divalidasi di klien dan tidak diunggah.
+- Reroute bundel belum punya endpoint; tombol diberi label simulasi.
+- Login seller memakai satu magic token bersama, bukan akun per penjual.
+- Dashboard membaca seed, jadi deal pending bisa muncul lagi setelah reload. Ini demo optimistic lock, bukan persistensi.
+- Notifikasi WhatsApp hanya teks dan tautan, belum terkirim otomatis.
 
-Jangan menambahkan field harga floor ke JSON publik atau ke payload storefront.
+## 8. Kredensial Demo (Demo Credentials)
 
-## Guardrail otomatis
+| Kebutuhan | Nilai |
+|---|---|
+| Token seller | `lapakkilat-demo` |
+| Dashboard penjual | `/seller/dashboard/bazar-kemang` |
+| Studio ingest | `/seller/new` dengan token yang sama |
+| Storefront pembeli | `/s/bazar-kemang` |
+| Halaman tawar | `/s/bazar-kemang/item/itm_01` |
+| Demo juri | `/demo/split` |
+| Override token | `SELLER_MAGIC_TOKEN` di `.env.local` |
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\guardrail.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-assets.ps1
-```
+Kredensial ini hanya untuk demo dan penjurian. Ganti token dan secret sebelum deploy.
 
-`scripts/guardrail.ps1` memindai kode dan mencetak PASS/FAIL per aturan. Exit code 1 bila ada pelanggaran, 0 bila bersih.
-Yang diperiksa:
+## 9. Lisensi & Ucapan Terima Kasih (License & Acknowledgments)
 
-1. Tidak ada `rounded-full` di `src`.
-2. Tidak ada em dash U+2014 atau en dash U+2013 di `src`.
-3. Tidak ada `#CCFF00` atau `#ccff00` di `src/components/app/storefront` dan `src/app/s`.
-4. Tidak ada `floorPriceIdr` atau `floor_price` di komponen storefront, rute `/s`, `storefront.id.json`, API storefront, dan API deals.
-5. Pemakaian `grid-cols-20` dan `grid-cols-24` di `src/components/app` dilaporkan sebagai INFO bila kolomnya terdaftar di `tailwind.config.ts`, dan sebagai FAIL bila tidak.
-6. File wajib tersedia: `package.json`, `src/app/layout.tsx`, `src/app/page.tsx`, `public/assets/images/bazaar-table-clean-16x9.webp`, `public/site.webmanifest`.
+Kode di repositori ini dilisensikan MIT 2026, pemegang hak **LapakKilat-Agent Team**. Teks lengkap ada di `LICENSE`.
 
-`scripts/verify-assets.ps1` memeriksa keberadaan dan dimensi aset yang dirujuk halaman.
+Deklarasi library dan aset pihak ketiga:
 
-## Guardrail visual
+| Komponen | Lisensi |
+|---|---|
+| Next.js | MIT |
+| React dan React DOM | MIT |
+| Tailwind CSS, PostCSS, Autoprefixer | MIT |
+| Vitest dan `server-only` | MIT |
+| puppeteer-core | Apache-2.0 |
+| Font Plus Jakarta Sans | SIL Open Font License 1.1 |
+| Font JetBrains Mono | SIL Open Font License 1.1 |
 
-Aturan berikut mengikat semua komponen dan copy:
-
-- 0 `rounded-full`, pil, atau kapsul. Radius sudut maksimal 2 px.
-- 0 em dash dan 0 en dash. Gunakan `//`, `|`, `:`, atau tanda hubung biasa.
-- 0 gradien ungu biru, 0 neon glow, 0 ikon sparkles, 0 drop shadow berat.
-- `#CCFF00` hanya untuk latar gelap. Di latar terang `#F5F4EE` atau putih, aksen wajib `#087A42`.
-- Harga floor tidak boleh muncul di UI publik, payload API publik, JSON publik, maupun prompt LLM.
-- Receipt hanya boleh tampil setelah penjual menekan "Setujui Deal & Kunci Stok".
-- Pembeli tidak boleh diwajibkan login. Cukup nama panggilan dan nomor WA saat menawar.
-- Tidak ada horizontal page scroll pada 320 px, 768 px, dan 1440 px.
-- Navigasi harus tetap bisa dipakai pada 640 sampai 1023 px.
-- Tab dan menu harus bisa dioperasikan penuh dengan keyboard.
-
-Checklist uji manual lengkap ada di `scripts/smoke-checklist.md`.
-
-## Responsif
-
-Audit otomatis memakai Edge headless pada 25 viewport (280, 320, 360, 375, 390, 414, 480, 600, 640, 768, 820, 912, 1024, 1180, 1280, 1366, 1440, 1680, 1920, 2560, 3440, plus landscape 568x320, 667x375, 812x375, dan 1024x600) untuk 6 rute.
-
-```powershell
-npm run audit:responsive http://localhost:3000
-```
-
-Yang diuji per kombinasi: overflow halaman, elemen yang keluar viewport, teks terpotong, target sentuh di bawah 24 px, ukuran font di bawah 9 px, gambar tanpa dimensi, jumlah `h1`, dan error console. Hasil terakhir: 150 dari 150 kombinasi lulus tanpa overflow dan tanpa error.
-
-Situs Pages diuji terpisah oleh `npm run pages:check` pada 21 viewport untuk 2 rute (42 kombinasi, semua lulus).
-
-Font Plus Jakarta Sans dan JetBrains Mono di-self-host di `src/fonts` lewat `next/font/local`, jadi build tidak bergantung pada Google Fonts. Jalankan `npm run fonts:fetch` hanya bila ingin memperbarui berkas font.
-
-## Batasan
-
-- Sinkronisasi realtime antar pembeli lewat SSE belum diimplementasikan.
-- Pembayaran nyata, termasuk settlement QRIS dan transfer, belum diimplementasikan. Kode QRIS di aplikasi hanya simulasi.
-- Panggilan LLM live, termasuk Gemini 2.5 Flash, belum diimplementasikan.
-- Pipeline `rembg` dan crop otomatis belum diimplementasikan. Data item demo berasal dari seed.
-- Rate limit, gerbang akses seller, dan persistensi data masih tahap demo, belum siap produksi.
-- Notifikasi WhatsApp hanya berupa teks dan tautan, belum terkirim otomatis.
+- Seluruh diagram SVG dan logo berada di repo ini dan tidak memakai aset berlisensi tertutup.
+- Font di-self-host di `src/fonts` lewat `next/font/local`, tanpa dependensi Google Fonts saat build.
+- Deklarasi AI: kode, copy, dan dokumentasi disusun dengan bantuan AI coding agent. Keputusan desain, verifikasi perilaku, dan tanggung jawab akhir tetap pada tim.
+- Terima kasih kepada penyelenggara Tech League 2026 dan para penguji yang menjalankan `npm test`, `npm run build`, serta audit responsif.

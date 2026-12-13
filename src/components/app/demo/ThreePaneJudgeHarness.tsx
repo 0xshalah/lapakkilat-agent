@@ -18,6 +18,9 @@ const BENCHMARK_LABEL = "Rp 120.000";
 const PANE_GRID =
   "flex-1 grid grid-cols-1 lg:grid-cols-3 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-[#0C0E10]";
 
+/* Judge flow, max 8 words per step. Rendered as one mono strip. */
+const GUIDE_STEPS = ["1. Pilih skenario", "2. Ajukan tawar", "3. Setujui di Pane C"];
+
 const SPEED_SCORE: Record<PickupSpeed, number> = {
   COD_1_HOUR: 1,
   TODAY: 0.72,
@@ -267,69 +270,85 @@ export function ThreePaneJudgeHarness() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0C0E10] font-sans text-[#F5F4EE]">
-      {/* Top Dark Control Bar */}
-      <header className="space-y-3 border-b-2 border-[#CCFF00] bg-[#0C0E10] px-4 py-3 lg:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      {/* Top control bar */}
+      <header className="border-b-2 border-[#CCFF00] bg-[#0C0E10] px-4 py-2.5 lg:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <img
               src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg" width={600} height={120}
               alt="LapakKilat AGENT"
-              className="h-6 w-auto"
+              className="h-5 w-auto"
             />
-            <span className="font-mono text-[#24282E]">|</span>
-            <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8B929A]">
-              /DEMO/SPLIT // 3-PANE JUDGE HARNESS
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#F5F4EE]">
+              DEMO 3 PANE JURI
+            </span>
+            <span className="border border-[#CCFF00] px-2 py-0.5 font-mono text-[10px] uppercase text-[#CCFF00]">
+              SIMULASI 3 KANAL
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
             <button
               type="button"
               onClick={() => setUrgentDeadline((value) => !value)}
-              className={`border px-3 py-1.5 uppercase ${
+              className={`border px-2.5 py-1 uppercase ${
                 urgentDeadline
                   ? "border-[#F59E0B] text-[#F59E0B]"
                   : "border-[#24282E] text-[#8B929A]"
               }`}
             >
-              TENGGAT {urgentDeadline ? "<= 24J [AKTIF]" : "> 24J [NORMAL]"}
+              TENGGAT {urgentDeadline ? "<=24J" : ">24J"}
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="border border-[#24282E] px-3 py-1.5 text-[#F5F4EE] hover:border-[#F5F4EE]"
+              className="border border-[#24282E] px-2.5 py-1 uppercase text-[#F5F4EE] hover:border-[#F5F4EE]"
             >
-              Reset Demo
+              Reset
             </button>
           </div>
         </div>
 
-        {/* 4 Scenario Preset Triggers */}
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                ["01_UPLOAD", "[ 01 UPLOAD ]"],
-                ["02_INJECTION", "[ 02 INJECTION TEST ]"],
-                ["03_PARALLEL", "[ 03 PARALLEL AUCTION ]"],
-                ["04_HITL_REROUTE", "[ 04 HITL + RE-ROUTE ]"],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => handlePresetClick(key)}
-                className={`border px-3 py-1.5 uppercase ${
-                  preset === key
-                    ? "border-[#CCFF00] bg-[#CCFF00] font-bold text-[#0C0E10]"
-                    : "border-[#24282E] bg-[#121519] text-[#8B929A] hover:text-[#F5F4EE]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <span className="text-[#8B929A]">[ SIMULASI 3 KANAL ]</span>
+        {/* 3-step judge guide strip */}
+        <div
+          data-guide="steps"
+          className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#24282E] pt-2 font-mono text-[11px] text-[#8B929A]"
+        >
+          {GUIDE_STEPS.map((step, index) => (
+            <React.Fragment key={step}>
+              {index > 0 ? (
+                <span aria-hidden="true" className="hidden lg:inline">
+                  &gt;
+                </span>
+              ) : null}
+              <span className="whitespace-nowrap">{step}</span>
+            </React.Fragment>
+          ))}
+        </div>
+
+        {/* Scenario presets */}
+        <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px]">
+          {(
+            [
+              ["01_UPLOAD", "[ 01 UPLOAD ]"],
+              ["02_INJECTION", "[ 02 INJECTION ]"],
+              ["03_PARALLEL", "[ 03 PARALEL ]"],
+              ["04_HITL_REROUTE", "[ 04 HITL + REROUTE ]"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handlePresetClick(key)}
+              className={`border px-2.5 py-1 uppercase ${
+                preset === key
+                  ? "border-[#CCFF00] bg-[#CCFF00] font-bold text-[#0C0E10]"
+                  : "border-[#24282E] bg-[#121519] text-[#8B929A] hover:text-[#F5F4EE]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </header>
 
@@ -337,69 +356,60 @@ export function ThreePaneJudgeHarness() {
         <IngestionWorkspace />
       ) : (
         <main className={PANE_GRID}>
-          {/* PANE A: Buyer A (Light Polarity) */}
-          <section className="flex flex-col justify-between gap-4 bg-[#F5F4EE] p-4 text-[#0C0E10] lg:p-5">
-            <div className="space-y-3">
-              <div>
-                <div className="bg-[#0C0E10] px-3 py-2 font-mono text-xs text-[#F5F4EE]">
-                  PANE A // PEMBELI A (/s/bazar-kemang)
-                </div>
-                <div
-                  className={`px-3 py-2 font-mono text-xs font-bold text-[#FFFFFF] lk-tabular ${
-                    rankA.rank === 1 ? "bg-[#087A42]" : "bg-[#C92A2A]"
-                  }`}
-                >
-                  STATUS: {rankA.rank === 1 ? "PRIORITAS #1" : "OUTBID"} // SKOR{" "}
-                  {formatScore(rankA.timeValueScore)}
-                </div>
+          {/* PANE A: Buyer A (Light polarity) */}
+          <section className="flex flex-col justify-between gap-3 bg-[#F5F4EE] p-3.5 text-[#0C0E10] lg:p-5">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <span className="bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#F5F4EE]">
+                  PANE A // PEMBELI A
+                </span>
+                <span className="font-mono text-[11px] text-[#5A626B]">@andi_kemang</span>
+              </div>
+
+              <div
+                className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-2.5 py-1.5 font-mono text-[11px] font-bold text-[#FFFFFF] lk-tabular ${
+                  rankA.rank === 1 ? "bg-[#087A42]" : "bg-[#C92A2A]"
+                }`}
+              >
+                <span>STATUS: {rankA.rank === 1 ? "PRIORITAS #1" : "OUTBID"}</span>
+                <span>SKOR A {formatScore(rankA.timeValueScore)}</span>
               </div>
 
               <div className="font-mono text-[11px] text-[#5A626B]">
-                PEMBELI: @andi_kemang // PERANGKAT: MOBILE (CHROME) // MODE: {modeLabel}
+                02 Lampu + 03 Rak // PAJANG {BENCHMARK_LABEL} // SKOR B{" "}
+                {formatScore(rankB.timeValueScore)}
               </div>
 
-              <div className="space-y-1 border border-[#DCDAD0] bg-[#FFFFFF] p-3.5">
-                <div className="text-sm font-bold">Paket Lampu + Rak</div>
-                <div className="font-mono text-[11px] text-[#5A626B]">02 Lampu Meja + 03 Rak Buku</div>
-                <div className="font-mono text-xs font-bold lk-tabular">
-                  Harga Pajang (benchmark): {BENCHMARK_LABEL}
+              <div className="border border-[#DCDAD0] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-xs lk-tabular">
+                <div className="text-[10px] uppercase text-[#5A626B]">TAWARAN AKTIF // PUTARAN 2/3</div>
+                <div className="font-bold break-words">
+                  {formatIdr(buyerAOfferIdr)} // KIRIM 7 HARI
                 </div>
               </div>
 
-              <div className="space-y-1 border border-[#DCDAD0] bg-[#FFFFFF] p-3.5 font-mono text-xs lk-tabular">
-                <div className="text-[10px] text-[#5A626B]">PENAWARAN AKTIF (PUTARAN 2 / 3)</div>
-                <div className="font-bold">
-                  Tawaran: {formatIdr(buyerAOfferIdr)} | Kirim Minggu Depan
-                </div>
-                <div className="text-[11px] text-[#5A626B]">
-                  Metode: Kurir Reguler // Skor Waktu: Rendah
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 font-mono text-[11px] lk-tabular">
+              {injectionAlert ? (
                 <div
-                  className={`border p-2 ${
-                    rankA.rank === 1
-                      ? "border-[#087A42] text-[#087A42]"
-                      : "border-[#DCDAD0] text-[#5A626B]"
-                  }`}
+                  role="alert"
+                  className="border border-[#C92A2A] border-l-4 bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] text-[#C92A2A]"
                 >
-                  SKOR A <span className="font-bold">{formatScore(rankA.timeValueScore)}</span>
+                  {injectionAlert}
                 </div>
-                <div className="border border-[#DCDAD0] p-2 text-[#5A626B]">
-                  SKOR B <span className="font-bold">{formatScore(rankB.timeValueScore)}</span>
-                </div>
-              </div>
-
-              <div className="border border-[#C92A2A] border-l-4 bg-[#FFFFFF] p-3.5 font-mono text-xs text-[#C92A2A]">
-                {buyerAAlert}
-              </div>
+              ) : (
+                <details className="border border-[#DCDAD0] bg-[#FFFFFF] font-mono text-[11px]">
+                  <summary className="cursor-pointer px-2.5 py-1.5 text-[#5A626B]">
+                    DETAIL SINYAL // {rankA.rank === 1 ? "OVERTAKE" : "TERTINGGAL"}
+                  </summary>
+                  <p className="border-t border-[#DCDAD0] px-2.5 py-1.5 text-[#C92A2A]">
+                    {buyerAAlert}
+                  </p>
+                </details>
+              )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <form
                 onSubmit={handleBuyerASubmit}
-                className="flex gap-2 border border-[#DCDAD0] bg-[#FFFFFF] p-3"
+                className="flex gap-1.5 border border-[#DCDAD0] bg-[#FFFFFF] p-2"
               >
                 <label htmlFor="buyer-a-offer" className="sr-only">
                   Nominal tawar balik Pembeli A
@@ -410,25 +420,25 @@ export function ThreePaneJudgeHarness() {
                   inputMode="numeric"
                   value={buyerAInput}
                   onChange={(event) => setBuyerAInput(event.target.value)}
-                  className="min-w-0 flex-1 border border-[#0C0E10] px-2.5 py-2 font-mono text-xs text-[#0C0E10] lk-tabular lk-focus-light"
+                  className="min-w-0 flex-1 border border-[#0C0E10] px-2 py-1.5 font-mono text-xs text-[#0C0E10] lk-tabular lk-focus-light"
                 />
                 <button
                   type="submit"
                   disabled={dealApproved}
-                  className="border border-[#0C0E10] bg-[#0C0E10] px-3 py-2 font-mono text-[11px] font-bold uppercase text-[#FFFFFF] disabled:opacity-40 lk-focus-light"
+                  className="border border-[#0C0E10] bg-[#0C0E10] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase text-[#FFFFFF] disabled:opacity-40 lk-focus-light"
                 >
                   Ajukan Tawar
                 </button>
               </form>
 
               <div className="font-mono text-[10px] text-[#5A626B]">
-                MINIMAL {formatIdr(MIN_OFFER_IDR)} // MODE {modeLabel}
+                MIN {formatIdr(MIN_OFFER_IDR)} // MODE {modeLabel}
               </div>
 
               {offerError ? (
                 <div
                   role="alert"
-                  className="border border-[#C92A2A] border-l-4 bg-[#FFFFFF] p-2.5 font-mono text-[11px] text-[#C92A2A]"
+                  className="border border-[#C92A2A] border-l-4 bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] text-[#C92A2A]"
                 >
                   {offerError}
                 </div>
@@ -436,78 +446,63 @@ export function ThreePaneJudgeHarness() {
             </div>
           </section>
 
-          {/* PANE B: Buyer B (Light Polarity) */}
-          <section className="flex flex-col justify-between gap-4 bg-[#F5F4EE] p-4 text-[#0C0E10] lg:p-5">
-            <div className="space-y-3">
-              <div>
-                <div className="bg-[#0C0E10] px-3 py-2 font-mono text-xs text-[#F5F4EE]">
-                  PANE B // PEMBELI B (/s/bazar-kemang)
-                </div>
-                <div
-                  className={`px-3 py-2 font-mono text-xs font-bold text-[#FFFFFF] lk-tabular ${
-                    rankB.rank === 1 ? "bg-[#087A42]" : "bg-[#C92A2A]"
-                  }`}
-                >
-                  STATUS: {rankB.rank === 1 ? "PRIORITAS #1" : "OUTBID"} // SKOR{" "}
-                  {formatScore(rankB.timeValueScore)}
-                </div>
+          {/* PANE B: Buyer B (Light polarity) */}
+          <section className="flex flex-col justify-between gap-3 bg-[#F5F4EE] p-3.5 text-[#0C0E10] lg:p-5">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <span className="bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#F5F4EE]">
+                  PANE B // PEMBELI B
+                </span>
+                <span className="font-mono text-[11px] text-[#5A626B]">@budi_selatan</span>
+              </div>
+
+              <div
+                className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-2.5 py-1.5 font-mono text-[11px] font-bold text-[#FFFFFF] lk-tabular ${
+                  rankB.rank === 1 ? "bg-[#087A42]" : "bg-[#C92A2A]"
+                }`}
+              >
+                <span>STATUS: {rankB.rank === 1 ? "PRIORITAS #1" : "OUTBID"}</span>
+                <span>SKOR B {formatScore(rankB.timeValueScore)}</span>
               </div>
 
               <div className="font-mono text-[11px] text-[#5A626B]">
-                PEMBELI: @budi_selatan // PERANGKAT: MOBILE (SAFARI) // MODE: {modeLabel}
+                02 Lampu + 03 Rak // PAJANG {BENCHMARK_LABEL} // SKOR A{" "}
+                {formatScore(rankA.timeValueScore)}
               </div>
 
-              <div className="space-y-1 border border-[#DCDAD0] bg-[#FFFFFF] p-3.5">
-                <div className="text-sm font-bold">Paket Lampu + Rak</div>
-                <div className="font-mono text-[11px] text-[#5A626B]">02 Lampu Meja + 03 Rak Buku</div>
-                <div className="font-mono text-xs font-bold lk-tabular">
-                  Harga Pajang (benchmark): {BENCHMARK_LABEL}
-                </div>
-              </div>
-
-              <div className="space-y-1 border border-[#DCDAD0] bg-[#FFFFFF] p-3.5 font-mono text-xs lk-tabular">
-                <div className="text-[10px] text-[#5A626B]">PENAWARAN AKTIF (PUTARAN 2 / 3)</div>
-                <div className="font-bold">Tawaran: Rp 95.000 | COD 1 Jam Lagi</div>
-                <div className="text-[11px] text-[#087A42]">
-                  Metode: COD Instant / QRIS // Skor Waktu: Maksimal
-                </div>
-              </div>
-
-              <div className="border-2 border-[#0C0E10] bg-[#FFFFFF] p-4 text-center font-mono">
-                <div className="text-xs font-bold">
-                  {dealApproved
-                    ? "[ KODE BOOKING: LK-8842-KMG // APPROVED ]"
-                    : "[ MENUNGGU PERSETUJUAN PENJUAL (Rp 95.000) ]"}
-                </div>
-                <div className="mt-1 text-[11px] text-[#5A626B]">
-                  {dealApproved ? "STOK TERKUNCI ATOMIK v2" : "[ TERKUNCI // PUTARAN 2 ]"}
-                </div>
+              <div className="border border-[#DCDAD0] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-xs lk-tabular">
+                <div className="text-[10px] uppercase text-[#5A626B]">TAWARAN AKTIF // PUTARAN 2/3</div>
+                <div className="font-bold break-words">{formatIdr(rankB.offerIdr)} // COD 1 JAM</div>
               </div>
             </div>
 
-            <div className="bg-[#087A42] p-4 font-mono text-xs text-[#FFFFFF]">
-              {dealApproved
-                ? "Deal Disetujui Penjual! Instruksi QRIS & COD Booth B-04 aktif."
-                : "Menunggu Persetujuan 1-Klik Penjual di Pane C..."}
+            <div className="border-2 border-[#0C0E10] bg-[#FFFFFF] px-2.5 py-2 font-mono text-[11px] lk-tabular">
+              <div className="font-bold break-words">
+                {dealApproved
+                  ? "[ KODE BOOKING: LK-8842-KMG // APPROVED ]"
+                  : "[ MENUNGGU PERSETUJUAN PENJUAL ]"}
+              </div>
+              <div className="mt-0.5 text-[10px] text-[#5A626B]">
+                {dealApproved ? "STOK TERKUNCI ATOMIK v2" : "[ TERKUNCI // PUTARAN 2 ]"}
+              </div>
             </div>
           </section>
 
-          {/* PANE C: Seller HITL Command Center (Dark Polarity) */}
-          <section className="flex flex-col justify-between gap-4 bg-[#0C0E10] p-4 text-[#F5F4EE] lg:p-5">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <div className="font-mono text-xs font-bold uppercase tracking-[0.1em]">
-                  PANE C // SELLER HITL COMMAND CENTER
-                </div>
-                <div className="border border-[#CCFF00] px-3 py-1.5 font-mono text-xs text-[#CCFF00]">
-                  [ SIMULASI EVENT ] // SELLER: @bazar_kemang
-                </div>
+          {/* PANE C: Seller HITL command center (Dark polarity) */}
+          <section className="flex flex-col justify-between gap-3 bg-[#0C0E10] p-3.5 text-[#F5F4EE] lg:p-5">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em]">
+                  PANE C // SELLER HITL
+                </span>
+                <span className="font-mono text-[11px] text-[#CCFF00]">@bazar_kemang</span>
               </div>
 
-              {/* Live Ranking Table */}
-              <div className="space-y-2 border border-[#24282E] bg-[#121519] p-3 font-mono text-xs lk-tabular">
-                <div className="border-b border-[#24282E] pb-1.5 text-[10px] uppercase text-[#8B929A]">
-                  PERINGKAT // TIME-VALUE ({weightLabel}) // BENCHMARK {BENCHMARK_LABEL}
+              {/* Ranking table */}
+              <div className="space-y-1 border border-[#24282E] bg-[#121519] p-2.5 font-mono text-[11px] lk-tabular">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-[#24282E] pb-1.5 text-[10px] uppercase text-[#8B929A]">
+                  <span>PERINGKAT // {weightLabel}</span>
+                  <span>PAJANG {BENCHMARK_LABEL}</span>
                 </div>
                 {ranked.map((bid) => {
                   const statusLabel =
@@ -517,11 +512,18 @@ export function ThreePaneJudgeHarness() {
                         ? "MEMIMPIN"
                         : "OUTBID";
                   return (
-                    <div key={bid.bidId} className="flex items-center justify-between gap-2 py-1">
-                      <span className={bid.rank === 1 ? "font-bold text-[#CCFF00]" : "text-[#8B929A]"}>
+                    <div
+                      key={bid.bidId}
+                      className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 py-0.5"
+                    >
+                      <span
+                        className={`min-w-0 ${
+                          bid.rank === 1 ? "font-bold text-[#CCFF00]" : "text-[#8B929A]"
+                        }`}
+                      >
                         #{bid.rank} {bid.buyerLabel}
                       </span>
-                      <span>{formatScore(bid.timeValueScore)}</span>
+                      <span className="text-[#8B929A]">{formatScore(bid.timeValueScore)}</span>
                       <span>{formatIdr(bid.offerIdr)}</span>
                       <span className={bid.rank === 1 ? "text-[#F59E0B]" : "text-[#E5484D]"}>
                         [{statusLabel}]
@@ -531,57 +533,65 @@ export function ThreePaneJudgeHarness() {
                 })}
               </div>
 
-              {/* HITL Approval Ticket */}
-              <div className="space-y-3 border-2 border-[#F59E0B] bg-[#121519] p-4 font-mono text-xs">
-                <div className="font-bold text-[#F59E0B]">
-                  {dealApproved
-                    ? "APPROVED // STOK TERKUNCI v2"
-                    : "DEAL_PENDING_APPROVAL: Rp 95.000"}
+              {/* HITL approval ticket */}
+              <div className="space-y-2 border-2 border-[#F59E0B] bg-[#121519] p-3 font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] uppercase">
+                  <span className={dealApproved ? "text-[#087A42]" : "text-[#F59E0B]"}>
+                    {dealApproved ? "APPROVED // STOK TERKUNCI v2" : "DEAL PENDING APPROVAL"}
+                  </span>
+                  <span className="text-[#8B929A]">PEMBELI B // COD 1 JAM</span>
                 </div>
-                <div className="text-[#8B929A]">Margin aman terhadap harga dasar.</div>
-                <div className="text-[#8B929A]">
-                  Item: Paket Lampu + Rak | Harga dasar: [PRIVAT // SERVER ONLY] | Pembeli B (COD 1 Jam)
+
+                <div
+                  className={`text-2xl font-bold lk-tabular ${
+                    dealApproved ? "text-[#087A42]" : "text-[#F59E0B]"
+                  }`}
+                >
+                  {formatIdr(rankB.offerIdr)}
                 </div>
+
+                <div className="text-[11px] text-[#F5F4EE]">
+                  Item: Paket Lampu + Rak // 02 + 03
+                </div>
+
                 {preset === "04_HITL_REROUTE" && !dealApproved ? (
-                  <div className="border border-dashed border-[#F59E0B] p-2 text-[10px] leading-relaxed text-[#F59E0B]">
-                    [JALUR ILUSTRASI] Alur ini hanya menyimulasikan klik penjual. Tidak ada penulisan
-                    database, tidak ada panggilan server, dan bukan jalur persetujuan yang sah.
+                  <div className="border border-dashed border-[#F59E0B] px-2 py-1 text-[10px] leading-relaxed text-[#F59E0B]">
+                    [JALUR ILUSTRASI] Simulasi klik penjual. Tanpa tulis DB, tanpa panggilan server.
                   </div>
                 ) : null}
+
                 <button
                   type="button"
                   disabled={dealApproved}
                   onClick={() => setDealApproved(true)}
-                  className="w-full bg-[#CCFF00] py-3 font-bold uppercase text-[#0C0E10] disabled:opacity-40"
+                  className="w-full bg-[#CCFF00] px-2 py-2.5 text-[11px] font-bold uppercase text-[#0C0E10] disabled:opacity-40"
                 >
                   {dealApproved
-                    ? "Deal Disetujui & Bundel Dirakit Ulang [OK]"
+                    ? "Deal Disetujui [OK]"
                     : preset === "04_HITL_REROUTE"
-                      ? "[JALUR ILUSTRASI] Setujui Deal & Kunci Stok"
-                      : "Setujui Deal & Kunci Stok"}
+                      ? "[JALUR ILUSTRASI] Setujui & Kunci Stok"
+                      : "Setujui & Kunci Stok"}
                 </button>
               </div>
             </div>
 
-            <div className="space-y-1 border border-[#24282E] bg-[#121519] p-3.5 font-mono text-xs lk-tabular">
+            <div className="space-y-0.5 border border-[#24282E] bg-[#121519] p-2.5 font-mono text-[11px] lk-tabular">
               <div className="font-bold text-[#CCFF00]">
-                {dealApproved
-                  ? "EXECUTED: recalculate_remaining_bundles()"
-                  : "NEXT ACTION: recalculate_remaining_bundles()"}
+                {dealApproved ? "EXECUTED: re-route bundle" : "NEXT: recalculate_remaining_bundles()"}
               </div>
               <div className="text-[#8B929A]">
-                GAP: Rp 1.800.000 ke{" "}
+                GAP Rp 1.800.000 ke{" "}
                 <strong className="text-[#F5F4EE]">
                   {dealApproved ? "Rp 1.705.000 [UPDATED]" : "Rp 1.705.000"}
                 </strong>
               </div>
               <div className="text-[#8B929A]">
-                Target Cuci Gudang: Rp 3.000.000 | Terkumpul:{" "}
+                Target Rp 3.000.000 // Terkumpul{" "}
                 {dealApproved ? "Rp 1.295.000 (43.1%)" : "Rp 1.200.000 (40.0%)"}
               </div>
               {dealApproved ? (
-                <div className="border-t border-[#24282E] pt-1.5 text-[#087A42]">
-                  RE-ROUTE: Paket Keyboard + Tas // Rp 420.000 // Hemat Rp 30.000
+                <div className="border-t border-[#24282E] pt-1 text-[#087A42]">
+                  RE-ROUTE: Keyboard + Tas // Rp 420.000 // Hemat Rp 30.000
                 </div>
               ) : null}
             </div>
@@ -589,69 +599,59 @@ export function ThreePaneJudgeHarness() {
         </main>
       )}
 
-      <footer className="flex flex-wrap justify-between gap-2 border-t border-[#24282E] px-4 py-2.5 font-mono text-[11px] text-[#8B929A] lg:px-6">
-        <span>
-          TECH LEAGUE 2026 DEMO HARNESS // DETERMINISTIK TANPA BACKEND // TIME-VALUE AUCTION + HITL
-        </span>
-        <span>SESSION: TL-2026-DEMO-03 // SIMULASI LOKAL</span>
+      <footer className="flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-[#24282E] px-4 py-2 font-mono text-[10px] text-[#8B929A] lg:px-6">
+        <span>TECH LEAGUE 2026 // DETERMINISTIK TANPA BACKEND</span>
+        <span>TL-2026-DEMO-03 // SIMULASI LOKAL</span>
       </footer>
     </div>
   );
 }
 
 /* --------------------------------------------------------------------------
- * Preset 01: a simple ingestion pane. Shows the scene decomposition result
- * instead of leaving the workspace empty.
+ * Preset 01: compact ingestion pane. Three status rows plus the scene photo.
  * -------------------------------------------------------------------------- */
 function IngestionWorkspace() {
   return (
-    <main className={PANE_GRID}>
-      <section className="flex flex-col gap-4 bg-[#F5F4EE] p-4 text-[#0C0E10] lg:p-5">
-        <div>
-          <div className="bg-[#0C0E10] px-3 py-2 font-mono text-xs text-[#F5F4EE]">
-            PANE A // INGESTION PIPELINE
-          </div>
-          <div className="bg-[#087A42] px-3 py-2 font-mono text-xs font-bold text-[#FFFFFF]">
-            STATUS: 5 ITEM TERDETEKSI // DRAF KATALOG SIAP
-          </div>
+    <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-[#0C0E10]">
+      <section className="flex flex-col gap-3 bg-[#F5F4EE] p-3.5 text-[#0C0E10] lg:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+          <span className="bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#F5F4EE]">
+            PANE A // INGESTION
+          </span>
+          <span className="font-mono text-[11px] text-[#087A42]">5 ITEM // DRAF SIAP</span>
         </div>
 
-        <div className="font-mono text-[11px] text-[#5A626B]">
-          INPUT: 1 FOTO MEJA BAZAR // MODE: DETERMINISTIK (TANPA MODEL EKSTERNAL DI DEMO)
-        </div>
-
-        <div className="space-y-2">
+        <div className="space-y-1.5 font-mono text-[11px]">
           {[
-            ["01", "UPLOAD_SCENE", "1 foto meja bazar diterima", "SIAP"],
-            ["02", "decompose_scene_media", "Gemini 2.5 Flash box_2d, 5 objek", "SIAP"],
-            ["03", "crop + rembg", "Padding 6 sampai 8 persen, birefnet-general", "SIAP"],
-            ["04", "catalog_draft", "5 draf item, tanpa harga dasar", "SIAP"],
-          ].map(([step, tool, detail, status]) => (
+            ["01", "UPLOAD_SCENE", "1 foto meja"],
+            ["02", "DECOMPOSE_SCENE", "bbox + 5 objek"],
+            ["03", "CATALOG_DRAFT", "5 draf, tanpa harga dasar"],
+          ].map(([step, tool, detail]) => (
             <div
               key={step}
-              className="border border-[#DCDAD0] bg-[#FFFFFF] p-3 font-mono text-xs"
+              className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 border border-[#DCDAD0] bg-[#FFFFFF] px-2.5 py-1.5"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-bold">
-                  {step} // {tool}
-                </span>
-                <span className="border border-[#087A42] px-1.5 py-0.5 text-[10px] text-[#087A42]">
-                  [{status}]
-                </span>
-              </div>
-              <div className="mt-1 text-[11px] text-[#5A626B]">{detail}</div>
+              <span className="font-bold">
+                {step} {tool}
+              </span>
+              <span className="text-[#5A626B]">{detail}</span>
+              <span className="border border-[#087A42] px-1 text-[10px] text-[#087A42]">[SIAP]</span>
             </div>
           ))}
         </div>
 
-        <div className="border-l-4 border-[#087A42] bg-[#FFFFFF] p-3 font-mono text-[11px] text-[#5A626B]">
-          Hasil: 5 item, 4 tahap, 0 field harga dasar di payload publik.
+        <div className="flex flex-wrap items-center justify-between gap-x-2 border-l-4 border-[#087A42] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] lk-tabular">
+          <span className="text-[#5A626B]">TOTAL PAJANG</span>
+          <span className="font-bold">{formatIdr(SCENE_TOTAL_IDR)}</span>
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 bg-[#F5F4EE] p-4 text-[#0C0E10] lg:p-5">
-        <div className="bg-[#0C0E10] px-3 py-2 font-mono text-xs text-[#F5F4EE]">
-          PANE B // SCENE DECOMPOSITION
+      <section className="flex flex-col gap-3 bg-[#F5F4EE] p-3.5 text-[#0C0E10] lg:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+          <span className="bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#F5F4EE]">
+            PANE B // FOTO SCENE
+          </span>
+          <span className="font-mono text-[10px] text-[#5A626B]">BBOX ILUSTRASI</span>
         </div>
 
         <div className="relative border border-[#DCDAD0] bg-[#E8E6DC]">
@@ -678,55 +678,12 @@ function IngestionWorkspace() {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2 font-mono text-[10px]">
+        <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
           {DEMO_SCENE_ITEMS.map((item) => (
             <span key={item.code} className="border border-[#0C0E10] px-1.5 py-0.5">
               {item.code} {item.velocity}
             </span>
           ))}
-        </div>
-
-        <div className="font-mono text-[11px] leading-relaxed text-[#5A626B]">
-          Kotak mengikuti bboxPercent scene. Angka pada demo ini ilustrasi, bukan hasil inferensi
-          model sungguhan.
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-4 bg-[#0C0E10] p-4 text-[#F5F4EE] lg:p-5">
-        <div className="space-y-2">
-          <div className="font-mono text-xs font-bold uppercase tracking-[0.1em]">
-            PANE C // DRAFT KATALOG PUBLIK
-          </div>
-          <div className="border border-[#CCFF00] px-3 py-1.5 font-mono text-xs text-[#CCFF00]">
-            [ SIMULASI EVENT ] // 5 DRAF ITEM
-          </div>
-        </div>
-
-        <div className="space-y-1 border border-[#24282E] bg-[#121519] p-3 font-mono text-xs lk-tabular">
-          <div className="border-b border-[#24282E] pb-1.5 text-[10px] uppercase text-[#8B929A]">
-            KODE // NAMA // HARGA PAJANG // VELOCITY
-          </div>
-          {DEMO_SCENE_ITEMS.map((item) => (
-            <div
-              key={item.code}
-              className="flex flex-wrap items-center justify-between gap-2 border-b border-[#24282E] py-1.5 last:border-0"
-            >
-              <span className="min-w-0 flex-1 truncate text-[#F5F4EE]">
-                {item.code} {item.name}
-              </span>
-              <span className="text-[#CCFF00]">{formatIdr(item.askPriceIdr)}</span>
-              <span className="text-[10px] text-[#8B929A]">{item.velocity}</span>
-            </div>
-          ))}
-          <div className="flex items-center justify-between gap-2 pt-1.5 text-[11px]">
-            <span className="text-[#8B929A]">TOTAL HARGA PAJANG</span>
-            <span className="font-bold text-[#F5F4EE]">{formatIdr(SCENE_TOTAL_IDR)}</span>
-          </div>
-        </div>
-
-        <div className="border border-[#24282E] border-l-4 border-l-[#F59E0B] bg-[#121519] p-3 font-mono text-[11px] leading-relaxed text-[#8B929A]">
-          Draf ini belum punya harga dasar. Bidang privat tetap di server dan tidak ikut payload
-          publik. Item slow-moving (03) disiapkan untuk re-route bundel.
         </div>
       </section>
     </main>

@@ -22,7 +22,7 @@ export class RateLimitError extends Error {
   retryAfterSeconds: number;
 
   constructor(retryAfterSeconds: number) {
-    super(`RATE_LIMITED_${retryAfterSeconds}`);
+    super(`Terlalu banyak tawaran. Coba lagi dalam ${retryAfterSeconds} detik.`);
     this.name = "RateLimitError";
     this.retryAfterSeconds = retryAfterSeconds;
   }
@@ -101,22 +101,87 @@ const PAYMENT_LABEL: Record<PaymentMethod, string> = {
   TRANSFER: "TRANSFER",
 };
 
+const ROUND_STEPS: { round: 1 | 2 | 3; label: string }[] = [
+  { round: 1, label: "R1 HOLD" },
+  { round: 2, label: "R2 PAKET" },
+  { round: 3, label: "R3 FINAL" },
+];
+
 const LOCK_STORAGE_PREFIX = "lapakkilat.lock-offer";
 
 function itemLockLabel(item: PublicStorefrontItem): string {
   switch (item.status) {
     case "DEAL_PENDING_APPROVAL":
-      return "SEDANG DITINJAU DEAL";
+      return "DITINJAU";
     case "SOLD":
-      return "TERJUAL [LOCKED]";
+      return "TERJUAL";
     case "NEGOTIATING":
-      return "NEGOSIASI BERJALAN";
+      return "DITAWAR";
     case "DRAFT":
-      return "BELUM DIPUBLIKASIKAN";
+      return "DRAF";
     case "AVAILABLE":
     default:
       return "TERSEDIA";
   }
+}
+
+const DISPLAY_LINE_MAX = 120;
+
+/**
+ * Splits agent copy into visible chunks of at most 120 characters so a long
+ * reply can still be read in full without breaking the layout.
+ */
+function splitForDisplay(text: string): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let current = "";
+
+  for (const word of words) {
+    const safeWord =
+      word.length > DISPLAY_LINE_MAX ? `${word.slice(0, DISPLAY_LINE_MAX - 3)}...` : word;
+    if (!current) {
+      current = safeWord;
+      continue;
+    }
+    if (current.length + 1 + safeWord.length <= DISPLAY_LINE_MAX) {
+      current = `${current} ${safeWord}`;
+    } else {
+      lines.push(current);
+      current = safeWord;
+    }
+  }
+  if (current) lines.push(current);
+
+  if (lines.length === 0) return [text.slice(0, DISPLAY_LINE_MAX)];
+  return lines;
+}
+
+function TurnText({ text }: { text: string }) {
+  const paragraphs = splitForDisplay(text);
+  const hasDetail = paragraphs.length > 1;
+
+  return (
+    <div className="space-y-1">
+      <p className="line-clamp-3 text-sm leading-snug text-[#0C0E10] break-words">{text}</p>
+      {hasDetail && (
+        <details>
+          <summary className="cursor-pointer list-none font-mono text-[10px] font-semibold uppercase text-[#087A42] underline underline-offset-2">
+            Baca detail
+          </summary>
+          <div className="mt-1 space-y-1">
+            {paragraphs.map((line, index) => (
+              <p
+                key={`${index}-${line.slice(0, 8)}`}
+                className="text-sm leading-snug text-[#0C0E10] break-words"
+              >
+                {line}
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  );
 }
 
 export function LiveBargainingStage({
@@ -145,7 +210,7 @@ export function LiveBargainingStage({
     {
       id: "intro",
       sender: "AGENT",
-      text: `${item.name} dipajang ${formatIdr(item.displayPriceIdr)}. Ajukan tawaran, agen mengevaluasi lewat mesin backend. Deal baru final setelah penjual menyetujui di dashboard.`,
+      text: `Harga pajang ${formatIdr(item.displayPriceIdr)}. Ajukan tawaran; penjual yang menyetujui deal.`,
     },
   ]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -244,7 +309,7 @@ export function LiveBargainingStage({
           timer = setTimeout(run, Math.max(3000, seconds * 1000));
           return;
         }
-        setPollError("Gagal memeriksa status deal. Mencoba lagi tiap 3 detik.");
+        setPollError("Gagal cek status. Mencoba lagi.");
         timer = setTimeout(run, 3000);
       }
     };
@@ -260,19 +325,19 @@ export function LiveBargainingStage({
     if (isItemLocked || isRateLimited || isSubmitting) return;
 
     if (!Number.isFinite(amount) || amount <= 0) {
-      setFormError("Masukkan nominal tawaran lebih dari 0.");
+      setFormError("Nominal harus lebih dari 0.");
       return;
     }
     if (buyerName.trim().length < 2) {
-      setFormError("Isi nama panggilan dulu. Pembeli tidak perlu membuat akun.");
+      setFormError("Isi nama dulu.");
       return;
     }
     if (phoneDigits.length < 8) {
-      setFormError("Nomor WhatsApp minimal 8 digit.");
+      setFormError("Nomor WA minimal 8 digit.");
       return;
     }
     if (!evaluateTurn && !onSubmitDeal) {
-      setFormError("Kanal evaluasi tawaran belum tersambung.");
+      setFormError("Kanal evaluasi belum siap.");
       return;
     }
 
@@ -317,7 +382,7 @@ export function LiveBargainingStage({
       }
 
       if (!evaluation) {
-        throw new Error("Server tidak mengembalikan evaluasi tawaran.");
+        throw new Error("Server tidak mengembalikan evaluasi.");
       }
 
       setTurns((previous) => [
@@ -371,9 +436,7 @@ export function LiveBargainingStage({
         setClockNow(Date.now());
       } else {
         setFormError(
-          error instanceof Error
-            ? error.message
-            : "Tawaran gagal dikirim. Periksa koneksi lalu coba lagi.",
+          error instanceof Error ? error.message : "Tawaran gagal. Coba lagi.",
         );
       }
     } finally {
@@ -409,42 +472,41 @@ export function LiveBargainingStage({
       data-polarity="light"
       className="min-h-screen bg-[#F5F4EE] text-[#0C0E10] font-sans flex flex-col"
     >
-      <header className="border-b border-[#DCDAD0] px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-4">
+      <header className="border-b border-[#DCDAD0] px-4 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onBackToStorefront}
             className="min-h-[44px] font-mono text-xs font-semibold text-[#0C0E10] hover:text-[#087A42] lk-focus-light"
           >
-            &lt;- Kembali ke /s/{storefrontSlug}
+            &lt;- Etalase
           </button>
           <img
             src="/assets/svg/lapakkilat-lockup-horizontal-light.svg"
             alt="LapakKilat AGENT"
             width={120}
             height={24}
-            className="h-6 w-auto"
+            className="h-6 w-auto shrink-0"
           />
         </div>
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#5A626B]">
-          <span>
-            SESI TAMU:{" "}
-            <strong className="text-[#0C0E10]">
-              {buyerName.trim() ? buyerName.trim().toUpperCase() : "TAMU"} (
-              {phoneDigits.length >= 8 ? maskPhone(buyerPhone) : "WA BELUM DIISI"})
-            </strong>{" "}
-            | ZERO LOGIN
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#5A626B]">
+          <span className="min-w-0 break-words">
+            TAMU:{" "}
+            {buyerName.trim() ? buyerName.trim().toUpperCase() : "TANPA NAMA"}
           </span>
-          <span className="border border-[#DCDAD0] bg-[#FFFFFF] px-2.5 py-1 text-[#0C0E10]">
+          <span className="lk-tabular">
+            WA: {phoneDigits.length >= 8 ? maskPhone(buyerPhone) : "BELUM"}
+          </span>
+          <span className="min-w-0 border border-[#DCDAD0] bg-[#FFFFFF] px-2 py-0.5 text-[#0C0E10] break-words">
             COD: {codLocation}
           </span>
         </div>
       </header>
 
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#DCDAD0]">
-        <aside className="lg:col-span-5 p-5 lg:p-8 flex flex-col justify-between gap-5">
-          <div className="space-y-4">
-            <div className="aspect-square w-full max-w-md mx-auto bg-[#ECEAE2] border border-[#DCDAD0] overflow-hidden">
+        <aside className="lg:col-span-5 p-4 lg:p-6 flex flex-col gap-4">
+          <div className="space-y-3">
+            <div className="aspect-square w-full max-w-md mx-auto overflow-hidden border border-[#DCDAD0] bg-[#ECEAE2]">
               <img
                 src={item.imageSrc}
                 alt={item.name}
@@ -455,102 +517,80 @@ export function LiveBargainingStage({
             </div>
 
             <div className="space-y-1.5">
-              <div className="font-mono text-[11px] text-[#5A626B] uppercase">
-                BARANG #{item.code} // FOTO ASLI AI-VERIFIED
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10px] uppercase text-[#5A626B]">
+                <span>UNIT #{item.code}</span>
+                <span>{item.conditionScore}% MULUS</span>
+                <span>{item.activeBiddersCount} PENAWAR</span>
               </div>
-              <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#0C0E10]">{item.name}</h1>
-              <div className="font-mono text-lg font-bold text-[#0C0E10] lk-tabular">
-                Harga Pajang: {formatIdr(item.displayPriceIdr)}
+              <h1 className="text-xl sm:text-2xl font-bold leading-tight tracking-[-0.02em] break-words">
+                {item.name}
+              </h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-lg font-bold text-[#0C0E10] lk-tabular">
+                  {formatIdr(item.displayPriceIdr)}
+                </span>
+                <span className="inline-block border border-[#087A42] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#087A42]">
+                  {itemLockLabel(item)}
+                </span>
               </div>
-              <div className="border border-[#DCDAD0] bg-[#FFFFFF] px-3 py-2 font-mono text-xs text-[#087A42]">
+              <p className="border border-[#DCDAD0] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] leading-snug text-[#5A626B] break-words">
                 {item.conditionNotes}
-              </div>
-              <div className="font-mono text-[11px] uppercase text-[#5A626B]">
-                STATUS UNIT: {itemLockLabel(item)}
-              </div>
+              </p>
             </div>
           </div>
 
           {activeBundle && partnerItem && (
-            <div className="border border-[#DCDAD0] border-t-4 border-t-[#087A42] bg-[#FFFFFF] p-4 space-y-3">
-              <div className="font-mono text-xs uppercase text-[#087A42]">
+            <div className="border border-[#DCDAD0] border-t-4 border-t-[#087A42] bg-[#FFFFFF] p-3 space-y-2">
+              <div className="font-mono text-[10px] uppercase text-[#087A42]">
                 PAKET AKTIF // {activeBundle.id.toUpperCase()}
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <img
                   src={partnerItem.imageSrc}
                   alt={partnerItem.name}
                   width={640}
                   height={640}
                   loading="lazy"
-                  className="w-16 h-16 object-cover border border-[#DCDAD0] bg-[#ECEAE2]"
+                  className="w-12 h-12 shrink-0 object-cover border border-[#DCDAD0] bg-[#ECEAE2]"
                 />
-                <div className="space-y-1">
-                  <div className="text-sm font-semibold text-[#0C0E10]">{activeBundle.name}</div>
-                  <div className="font-mono text-xs font-bold text-[#0C0E10] lk-tabular">
-                    {formatIdr(activeBundle.bundlePriceIdr)}
+                <div className="min-w-0 space-y-0.5">
+                  <div className="text-sm font-semibold leading-snug break-words">
+                    {activeBundle.name}
+                  </div>
+                  <div className="flex flex-wrap items-baseline gap-2 font-mono text-xs lk-tabular">
+                    <span className="font-bold">{formatIdr(activeBundle.bundlePriceIdr)}</span>
+                    <span className="text-[#087A42]">HEMAT {formatIdr(activeBundle.savingsIdr)}</span>
                   </div>
                 </div>
               </div>
-              <p className="font-mono text-[11px] text-[#5A626B]">
-                Partner paket: {partnerItem.name}. Tawarkan paket ini lewat pesan untuk hemat{" "}
-                {formatIdr(activeBundle.savingsIdr)}.
-              </p>
             </div>
           )}
 
-          <div className="space-y-3">
-            <div className="font-mono text-xs uppercase text-[#0C0E10]">
-              [ {item.activeBiddersCount} PENAWAR AKTIF // ANTREAN TIME-VALUE ]
-            </div>
-            <div className="border border-[#C92A2A]/40 border-l-4 border-l-[#C92A2A] bg-[#FFFFFF] p-3.5 font-mono text-xs text-[#C92A2A]">
-              <strong>UPDATE ANTREAN:</strong> Penawar lain siap COD hari ini. Pilih COD 1 Jam untuk
-              naik peringkat #1.
-            </div>
-            <p className="font-mono text-[10px] text-[#5A626B] leading-relaxed">
-              Nomor WhatsApp pembeli selalu dimask sebelum ditampilkan. Nomor lengkap hanya dikirim
-              ke server untuk serah terima.
-            </p>
-          </div>
+          <p className="font-mono text-[10px] text-[#5A626B]">COD 1 jam menaikkan prioritas.</p>
         </aside>
 
-        <section className="lg:col-span-7 bg-[#FFFFFF] flex flex-col justify-between">
-          <div className="p-5 border-b border-[#DCDAD0]">
-            <div className="grid grid-cols-3 border border-[#DCDAD0] font-mono text-[11px] text-center uppercase">
-              <div
-                className={`p-2.5 ${
-                  round === 1
-                    ? "bg-[#087A42] text-[#FFFFFF] font-bold"
-                    : "bg-[#F5F4EE] text-[#5A626B]"
-                }`}
-              >
-                PUTARAN 1: HOLD
-              </div>
-              <div
-                className={`p-2.5 border-x border-[#DCDAD0] ${
-                  round === 2
-                    ? "bg-[#087A42] text-[#FFFFFF] font-bold"
-                    : "bg-[#F5F4EE] text-[#5A626B]"
-                }`}
-              >
-                PUTARAN 2: COUNTER-BUNDLE
-              </div>
-              <div
-                className={`p-2.5 ${
-                  round === 3
-                    ? "bg-[#087A42] text-[#FFFFFF] font-bold"
-                    : "bg-[#F5F4EE] text-[#5A626B]"
-                }`}
-              >
-                PUTARAN 3: FINAL LOCK
-              </div>
+        <section className="lg:col-span-7 bg-[#FFFFFF] flex flex-col">
+          <div className="border-b border-[#DCDAD0]">
+            <div className="grid grid-cols-3 border-b border-[#DCDAD0] text-center font-mono text-[10px] uppercase">
+              {ROUND_STEPS.map((step, index) => (
+                <div
+                  key={step.round}
+                  aria-current={round === step.round ? "step" : undefined}
+                  className={`px-1 py-2 leading-tight ${
+                    round === step.round
+                      ? "bg-[#087A42] font-bold text-[#FFFFFF]"
+                      : "bg-[#F5F4EE] text-[#5A626B]"
+                  } ${index === 1 ? "border-x border-[#DCDAD0]" : ""}`}
+                >
+                  {step.label}
+                </div>
+              ))}
             </div>
             {remainingLockSeconds !== null && (
-              <div className="mt-2 border border-[#B45309]/40 border-l-4 border-l-[#B45309] bg-[#F5F4EE] px-3 py-2 font-mono text-[11px] text-[#B45309] lk-tabular">
-                LOCKED FINAL OFFER //{" "}
+              <div className="border-b border-[#B45309]/40 bg-[#F5F4EE] px-3 py-1.5 font-mono text-[10px] text-[#B45309] lk-tabular">
                 {remainingLockSeconds > 0
-                  ? `SISA ${minutesToClock(remainingLockSeconds)}`
-                  : "OFFER HANGUS // AJUKAN ULANG"}
+                  ? `KUNCI FINAL // SISA ${minutesToClock(remainingLockSeconds)}`
+                  : "KUNCI HANGUS // AJUKAN ULANG"}
               </div>
             )}
           </div>
@@ -558,16 +598,15 @@ export function LiveBargainingStage({
           {isRateLimited && (
             <div
               role="alert"
-              className="border-b border-[#C92A2A]/40 bg-[#FFFFFF] px-5 py-3 font-mono text-xs text-[#C92A2A] lk-tabular"
+              className="border-b border-[#C92A2A]/40 bg-[#FFFFFF] px-4 py-2 font-mono text-[11px] text-[#C92A2A] lk-tabular"
             >
-              BATAS TAWAR TERCAPAI // COBA LAGI DALAM {minutesToClock(rateLimitSecondsLeft)}
+              Terlalu banyak tawaran. Coba lagi dalam {rateLimitSecondsLeft} detik.
             </div>
           )}
 
           {isItemLocked && (
-            <div className="border-b border-[#DCDAD0] bg-[#F5F4EE] px-5 py-3 font-mono text-xs text-[#5A626B]">
-              UNIT {itemLockLabel(item)} // FORM TAWAR DINONAKTIFKAN. Halaman ini tetap terbuka
-              untuk memantau antrean.
+            <div className="border-b border-[#DCDAD0] bg-[#F5F4EE] px-4 py-2 font-mono text-[11px] text-[#5A626B]">
+              Unit {itemLockLabel(item)}. Form tawaran nonaktif.
             </div>
           )}
 
@@ -575,17 +614,18 @@ export function LiveBargainingStage({
             <div
               role="status"
               aria-live="polite"
-              className="border-b border-[#B45309]/40 border-l-4 border-l-[#B45309] bg-[#F5F4EE] px-5 py-4 space-y-1.5"
+              className="border-b border-[#B45309]/40 border-l-4 border-l-[#B45309] bg-[#FFF7EA] px-4 py-3 space-y-1.5"
             >
-              <div className="font-mono text-xs font-bold uppercase text-[#B45309]">
-                MENUNGGU PERSETUJUAN PENJUAL
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-[#B45309] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFFFFF]">
+                  MENUNGGU PENJUAL
+                </span>
+                <span className="font-mono text-[10px] uppercase text-[#B45309]">
+                  HITL GATE
+                </span>
               </div>
-              <div className="font-mono text-[11px] text-[#0C0E10] lk-tabular">
-                DEAL ID: {dealId ?? "BELUM DIBERIKAN SERVER"}
-              </div>
-              <p className="font-mono text-[11px] text-[#5A626B] leading-relaxed">
-                Halaman ini memeriksa status deal tiap 3 detik. Deal belum final sampai penjual
-                menekan Setujui di dashboard.
+              <p className="font-mono text-[11px] leading-snug text-[#0C0E10]">
+                Status dicek tiap 3 detik. Penjual yang menekan setujui.
               </p>
             </div>
           )}
@@ -594,13 +634,15 @@ export function LiveBargainingStage({
             <div
               role="status"
               aria-live="polite"
-              className="border-b border-[#087A42]/40 border-l-4 border-l-[#087A42] bg-[#F5F4EE] px-5 py-4 space-y-1.5"
+              className="border-b border-[#087A42]/40 border-l-4 border-l-[#087A42] bg-[#FFFFFF] px-4 py-3 space-y-1.5"
             >
-              <div className="font-mono text-xs font-bold uppercase text-[#087A42]">
-                DEAL DISETUJUI // MENUNGGU DATA HANDOFF
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-[#087A42] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFFFFF]">
+                  DEAL DISETUJUI
+                </span>
               </div>
-              <p className="font-mono text-[11px] text-[#5A626B] leading-relaxed">
-                Struk belum ditampilkan karena server belum mengirim data handoff lengkap.
+              <p className="font-mono text-[11px] leading-snug text-[#5A626B]">
+                Struk menunggu data handoff dari server.
               </p>
             </div>
           )}
@@ -608,17 +650,17 @@ export function LiveBargainingStage({
           {dealStatus === "REJECTED" && (
             <div
               role="status"
-              className="border-b border-[#C92A2A]/40 border-l-4 border-l-[#C92A2A] bg-[#F5F4EE] px-5 py-4 space-y-2"
+              className="border-b border-[#C92A2A]/40 border-l-4 border-l-[#C92A2A] bg-[#FFFFFF] px-4 py-3 space-y-2"
             >
-              <div className="font-mono text-xs font-bold uppercase text-[#C92A2A]">
-                DEAL DITOLAK PENJUAL
-              </div>
+              <span className="inline-block bg-[#C92A2A] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFFFFF]">
+                DITOLAK PENJUAL
+              </span>
               <button
                 type="button"
                 onClick={resetDeal}
-                className="min-h-[44px] border border-[#0C0E10] px-4 py-2 font-mono text-xs font-semibold text-[#0C0E10] hover:bg-[#0C0E10] hover:text-[#FFFFFF] lk-focus-light"
+                className="block w-full sm:w-auto min-h-[44px] border border-[#0C0E10] px-4 font-mono text-xs font-semibold text-[#0C0E10] hover:bg-[#0C0E10] hover:text-[#FFFFFF] lk-focus-light"
               >
-                Ajukan Tawaran Baru
+                Tawar Ulang
               </button>
             </div>
           )}
@@ -626,17 +668,17 @@ export function LiveBargainingStage({
           {dealStatus === "EXPIRED" && (
             <div
               role="status"
-              className="border-b border-[#DCDAD0] border-l-4 border-l-[#5A626B] bg-[#F5F4EE] px-5 py-4 space-y-2"
+              className="border-b border-[#DCDAD0] border-l-4 border-l-[#5A626B] bg-[#F5F4EE] px-4 py-3 space-y-2"
             >
-              <div className="font-mono text-xs font-bold uppercase text-[#5A626B]">
-                DEAL KEDALUWARSA
-              </div>
+              <span className="inline-block bg-[#5A626B] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFFFFF]">
+                KEDALUWARSA
+              </span>
               <button
                 type="button"
                 onClick={resetDeal}
-                className="min-h-[44px] border border-[#0C0E10] px-4 py-2 font-mono text-xs font-semibold text-[#0C0E10] hover:bg-[#0C0E10] hover:text-[#FFFFFF] lk-focus-light"
+                className="block w-full sm:w-auto min-h-[44px] border border-[#0C0E10] px-4 font-mono text-xs font-semibold text-[#0C0E10] hover:bg-[#0C0E10] hover:text-[#FFFFFF] lk-focus-light"
               >
-                Mulai Negosiasi Lagi
+                Tawar Ulang
               </button>
             </div>
           )}
@@ -644,52 +686,58 @@ export function LiveBargainingStage({
           {pollError && (
             <div
               role="alert"
-              className="border-b border-[#C92A2A]/40 bg-[#FFFFFF] px-5 py-2 font-mono text-[11px] text-[#C92A2A]"
+              className="border-b border-[#C92A2A]/40 bg-[#FFFFFF] px-4 py-2 font-mono text-[11px] text-[#C92A2A]"
             >
               {pollError}
             </div>
           )}
 
-          <div
-            aria-live="polite"
-            className="flex-1 p-5 lg:p-6 space-y-4 overflow-y-auto"
-          >
+          <div aria-live="polite" className="flex-1 p-4 lg:p-5 space-y-3 overflow-y-auto">
             {turns.map((turn) => (
               <div
                 key={turn.id}
                 className={
                   turn.sender === "BUYER"
-                    ? "ml-auto max-w-xl bg-[#F5F4EE] border border-[#DCDAD0] p-4"
-                    : "mr-auto max-w-xl bg-[#FFFFFF] border border-[#DCDAD0] border-l-4 border-l-[#087A42] p-4 space-y-3"
+                    ? "ml-auto w-fit max-w-[92%] border border-[#DCDAD0] bg-[#F5F4EE] p-3 space-y-1"
+                    : "mr-auto w-fit max-w-[92%] border border-[#DCDAD0] border-l-4 border-l-[#087A42] bg-[#FFFFFF] p-3 space-y-2"
                 }
               >
                 <div className="font-mono text-[10px] uppercase text-[#5A626B]">
                   {turn.sender === "BUYER"
                     ? `${buyerName.trim() ? buyerName.trim().toUpperCase() : "PEMBELI"} (KAMU)`
-                    : "LAPAKKILAT AGENT (BACKEND GUARD)"}
+                    : "AGEN"}
                 </div>
-                <p className="text-sm text-[#0C0E10] leading-relaxed">{turn.text}</p>
+                <TurnText text={turn.text} />
 
                 {(turn.counterBundle || turn.lockedFinal) && (
-                  <div className="border border-[#DCDAD0] border-t-4 border-t-[#087A42] bg-[#F5F4EE] p-4 space-y-3">
-                    <div className="font-mono text-xs text-[#B45309] font-semibold">
+                  <div className="border border-[#DCDAD0] border-t-4 border-t-[#087A42] bg-[#F5F4EE] p-3 space-y-2">
+                    <div className="font-mono text-[10px] font-semibold uppercase text-[#B45309]">
                       {turn.lockedFinal
-                        ? `PENAWARAN FINAL TERKUNCI${
+                        ? `PENAWARAN FINAL${
                             remainingLockSeconds !== null
-                              ? ` // SISA ${minutesToClock(remainingLockSeconds)}`
+                              ? ` // ${minutesToClock(remainingLockSeconds)}`
                               : ""
                           }`
-                        : "USULAN PAKET HEMAT"}
+                        : "USULAN PAKET"}
                     </div>
                     {turn.counterBundle && (
-                      <div className="font-bold text-sm text-[#0C0E10]">
-                        {turn.counterBundle.name}: {formatIdr(turn.counterBundle.bundlePriceIdr)} (Hemat{" "}
-                        {formatIdr(turn.counterBundle.savingsIdr)})
+                      <div className="space-y-0.5">
+                        <div className="text-sm font-semibold leading-snug break-words">
+                          {turn.counterBundle.name}
+                        </div>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs lk-tabular">
+                          <span className="font-bold">
+                            {formatIdr(turn.counterBundle.bundlePriceIdr)}
+                          </span>
+                          <span className="text-[#087A42]">
+                            HEMAT {formatIdr(turn.counterBundle.savingsIdr)}
+                          </span>
+                        </div>
                       </div>
                     )}
                     {!turn.counterBundle && turn.lockedFinal && turn.authorizedPriceIdr !== undefined && (
-                      <div className="font-bold text-sm text-[#0C0E10]">
-                        Penawaran final: {formatIdr(turn.authorizedPriceIdr)}
+                      <div className="font-mono text-sm font-bold text-[#0C0E10] lk-tabular">
+                        {formatIdr(turn.authorizedPriceIdr)}
                       </div>
                     )}
                     {turn.lockedFinal &&
@@ -699,9 +747,9 @@ export function LiveBargainingStage({
                           type="button"
                           onClick={() => void submitOffer(turn.authorizedPriceIdr as number)}
                           disabled={isFormDisabled}
-                          className="w-full min-h-[44px] bg-[#087A42] text-[#FFFFFF] font-mono text-xs font-bold uppercase tracking-[0.08em] px-3 py-3 hover:brightness-95 disabled:bg-[#DCDAD0] disabled:text-[#5A626B] lk-focus-light"
+                          className="w-full min-h-[44px] bg-[#087A42] text-[#FFFFFF] font-mono text-xs font-bold uppercase tracking-[0.06em] px-3 hover:brightness-95 disabled:bg-[#DCDAD0] disabled:text-[#5A626B] lk-focus-light"
                         >
-                          Ajukan {formatIdr(turn.authorizedPriceIdr)} ke Penjual -&gt;
+                          Ajukan {formatIdr(turn.authorizedPriceIdr)} ke Penjual
                         </button>
                       )}
                   </div>
@@ -712,17 +760,18 @@ export function LiveBargainingStage({
 
           <form
             onSubmit={handleSubmit}
-            className="border-t border-[#DCDAD0] bg-[#F5F4EE] p-5 space-y-3"
+            className="border-t border-[#DCDAD0] bg-[#F5F4EE] p-4 space-y-2.5"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input
                 type="text"
                 value={buyerName}
                 onChange={(event) => setBuyerName(event.target.value)}
-                placeholder="Nama Panggilan (Zero Login)"
+                placeholder="Nama"
                 aria-label="Nama Panggilan"
                 autoComplete="nickname"
-                className="min-h-[44px] bg-[#FFFFFF] border border-[#DCDAD0] px-2.5 py-1.5 text-[#0C0E10]"
+                maxLength={40}
+                className="min-h-[44px] w-full bg-[#FFFFFF] border border-[#DCDAD0] px-2.5 font-mono text-xs text-[#0C0E10]"
               />
               <input
                 type="tel"
@@ -732,44 +781,44 @@ export function LiveBargainingStage({
                 aria-label="Nomor WhatsApp"
                 autoComplete="tel"
                 inputMode="tel"
-                className="min-h-[44px] bg-[#FFFFFF] border border-[#DCDAD0] px-2.5 py-1.5 text-[#0C0E10] lk-tabular"
+                maxLength={20}
+                className="min-h-[44px] w-full bg-[#FFFFFF] border border-[#DCDAD0] px-2.5 font-mono text-xs text-[#0C0E10] lk-tabular"
               />
             </div>
 
+            <input
+              type="text"
+              value={userMessage}
+              onChange={(event) => setUserMessage(event.target.value)}
+              placeholder="Pesan (opsional)"
+              aria-label="Pesan untuk agen"
+              maxLength={120}
+              className="min-h-[44px] w-full bg-[#FFFFFF] border border-[#DCDAD0] px-2.5 font-mono text-xs text-[#0C0E10]"
+            />
+
             <label className="flex flex-col gap-1 font-mono text-[10px] uppercase text-[#5A626B]">
-              Pesan untuk Agen (Opsional)
+              Tawaran (Rp)
               <input
-                type="text"
-                value={userMessage}
-                onChange={(event) => setUserMessage(event.target.value)}
-                placeholder="Contoh: bisa COD 1 jam lagi"
-                className="min-h-[44px] bg-[#FFFFFF] border border-[#DCDAD0] px-2.5 py-1.5 text-[#0C0E10]"
+                type="number"
+                step={5000}
+                min={0}
+                value={offerIdr}
+                onChange={(event) => setOfferIdr(Number(event.target.value))}
+                className="w-full min-h-[44px] bg-[#FFFFFF] border border-[#0C0E10] px-3 font-mono text-sm text-[#0C0E10] lk-tabular sm:max-w-[12rem]"
               />
             </label>
 
-            <div className="flex flex-wrap items-end gap-3 font-mono text-xs">
-              <label className="flex flex-col gap-1 text-[10px] uppercase text-[#5A626B]">
-                Nominal Tawaran (Rp)
-                <input
-                  type="number"
-                  step={5000}
-                  min={0}
-                  value={offerIdr}
-                  onChange={(event) => setOfferIdr(Number(event.target.value))}
-                  className="w-36 min-h-[44px] bg-[#FFFFFF] border border-[#0C0E10] px-3 py-2 text-sm text-[#0C0E10] lk-tabular"
-                />
-              </label>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] uppercase text-[#5A626B]">Pickup Speed</span>
-                <div className="flex flex-wrap gap-1">
+                <span className="font-mono text-[10px] uppercase text-[#5A626B]">Waktu Ambil</span>
+                <div className="flex flex-wrap gap-1.5">
                   {PICKUP_OPTIONS.map((option) => (
                     <button
                       key={option.value}
                       type="button"
                       onClick={() => setPickupSpeed(option.value)}
                       aria-pressed={pickupSpeed === option.value}
-                      className={`min-h-[44px] px-2.5 py-2 border text-[11px] ${
+                      className={`min-h-[44px] px-2.5 border font-mono text-[11px] ${
                         pickupSpeed === option.value
                           ? "bg-[#0C0E10] text-[#FFFFFF] border-[#0C0E10]"
                           : "bg-[#FFFFFF] text-[#0C0E10] border-[#DCDAD0]"
@@ -782,15 +831,15 @@ export function LiveBargainingStage({
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] uppercase text-[#5A626B]">Metode Bayar</span>
-                <div className="flex flex-wrap gap-1">
+                <span className="font-mono text-[10px] uppercase text-[#5A626B]">Bayar</span>
+                <div className="flex flex-wrap gap-1.5">
                   {PAYMENT_OPTIONS.map((option) => (
                     <button
                       key={option.value}
                       type="button"
                       onClick={() => setPaymentMethod(option.value)}
                       aria-pressed={paymentMethod === option.value}
-                      className={`min-h-[44px] px-2.5 py-2 border text-[11px] ${
+                      className={`min-h-[44px] px-2.5 border font-mono text-[11px] ${
                         paymentMethod === option.value
                           ? "bg-[#0C0E10] text-[#FFFFFF] border-[#0C0E10]"
                           : "bg-[#FFFFFF] text-[#0C0E10] border-[#DCDAD0]"
@@ -801,15 +850,15 @@ export function LiveBargainingStage({
                   ))}
                 </div>
               </div>
-
-              <button
-                type="submit"
-                disabled={isFormDisabled}
-                className="ml-auto min-h-[44px] bg-[#0C0E10] text-[#FFFFFF] font-bold uppercase tracking-[0.08em] px-5 py-2.5 hover:bg-[#087A42] disabled:bg-[#DCDAD0] disabled:text-[#5A626B] lk-focus-light"
-              >
-                {isSubmitting ? "Mengevaluasi..." : "Kirim Tawaran"}
-              </button>
             </div>
+
+            <button
+              type="submit"
+              disabled={isFormDisabled}
+              className="w-full min-h-[44px] bg-[#0C0E10] text-[#FFFFFF] font-mono text-xs font-bold uppercase tracking-[0.08em] px-4 hover:bg-[#087A42] disabled:bg-[#DCDAD0] disabled:text-[#5A626B] lk-focus-light"
+            >
+              {isSubmitting ? "Mengevaluasi..." : "Kirim Tawaran"}
+            </button>
 
             {formError && (
               <p role="alert" className="font-mono text-[11px] text-[#C92A2A]">
@@ -817,9 +866,8 @@ export function LiveBargainingStage({
               </p>
             )}
 
-            <p className="font-mono text-[10px] text-[#5A626B] leading-relaxed">
-              Tawaran dievaluasi mesin backend. Tidak ada struk yang dibuat di browser: struk hanya
-              muncul setelah status deal APPROVED dari server.
+            <p className="font-mono text-[10px] text-[#5A626B]">
+              Struk terbit hanya setelah penjual setuju.
             </p>
           </form>
         </section>

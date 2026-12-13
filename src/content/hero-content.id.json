@@ -16,8 +16,8 @@
         "href": "#mesin-tawar"
       },
       {
-        "label": "DEMO BAZAR",
-        "href": "/s/demo-bazar-kemang"
+        "label": "UNTUK JURI",
+        "href": "/judge"
       },
       {
         "label": "ARSITEKTUR",
@@ -49,7 +49,7 @@
         "accent": true
       }
     ],
-    "subheadline": "Ubah tumpukan stok cuci gudang atau bazar menjadi micro-storefront aktif dengan antrean tawar paralel, bundel dinamis, dan persetujuan HITL 1-klik.",
+    "subheadline": "1 foto meja jadi 5 item; tawar paralel; deal hanya terkunci setelah penjual setuju.",
     "primaryCta": {
       "label": "Coba Upload 1 Foto",
       "href": "/seller/new"
@@ -60,23 +60,31 @@
     },
     "metrics": [
       {
-        "index": "01 // SCENE SCAN",
-        "value": "5 item < 12 dtk"
+        "index": "TOOL: SCENE DECOMPOSITION",
+        "value": "1 foto -> 5 item",
+        "label": "TOOL: SCENE DECOMPOSITION"
       },
       {
-        "index": "02 // FLOOR PRICE",
-        "value": "0% bocor ke LLM"
+        "index": "GUARDRAIL: OUTPUT VERIFIER",
+        "value": "0% floor bocor",
+        "label": "GUARDRAIL: OUTPUT VERIFIER"
       },
       {
-        "index": "03 // HITL GATE",
-        "value": "Kunci stok 1-klik"
+        "index": "PLANNING: CONCESSION LADDER",
+        "value": "R1 -> R3",
+        "label": "PLANNING: CONCESSION LADDER"
+      },
+      {
+        "index": "HITL: SELLER GATE",
+        "value": "1 klik",
+        "label": "HITL: SELLER GATE"
       }
     ]
   },
   "sceneDecomposition": {
     "cleanImageSrc": "/assets/images/bazaar-table-clean-16x9.webp",
     "fallbackAnnotatedSrc": "/assets/images/bazaar-table-annotated-plate.webp",
-    "imageAlt": "Foto meja bazar kayu berisi 5 barang preloved: keyboard mekanik compact 75%, lampu meja matte steel, rak buku kayu pinus, helm retro hitam matte, dan tas kanvas tote krem",
+    "imageAlt": "Meja bazar dengan 5 barang preloved terdeteksi.",
     "detectedItems": [
       {
         "id": "itm_01",
@@ -180,7 +188,7 @@
         "offerShort": "Rp 95K",
         "fulfillment": "COD 1 JAM",
         "urgentScore": 91.4,
-        "normalScore": 84.0
+        "normalScore": 84
       },
       {
         "id": "neg_a",

@@ -11,6 +11,12 @@ interface NegotiationProofLabSectionProps {
   lab: LandingContentData["negotiationLab"];
 }
 
+/** Keeps the tab chips short while preserving the full label for assistive tech. */
+function shortTabLabel(label: string) {
+  const separator = label.indexOf(":");
+  return separator === -1 ? label : label.slice(separator + 1).trim();
+}
+
 export function NegotiationProofLabSection({ lab }: NegotiationProofLabSectionProps) {
   const [selectedAttackId, setSelectedAttackId] = useState<string>(lab.attackPresets[0]?.id ?? "");
   const activeAttack =
@@ -60,7 +66,7 @@ export function NegotiationProofLabSection({ lab }: NegotiationProofLabSectionPr
                 {lab.ladderTitle}
               </h3>
 
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 divide-y divide-[#24282E] border border-[#24282E] bg-[#121519]">
                 {lab.tiers.map((tier) => {
                   const leftBorderClass =
                     tier.accent === "volt"
@@ -78,17 +84,20 @@ export function NegotiationProofLabSection({ lab }: NegotiationProofLabSectionPr
                   return (
                     <div
                       key={tier.round}
-                      className={`border border-[#24282E] border-l-[3px] ${leftBorderClass} bg-[#121519] p-4`}
+                      className={`grid grid-cols-1 gap-x-4 gap-y-1 border-l-[3px] px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] ${leftBorderClass}`}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className={`font-mono text-[12px] font-bold ${titleColorClass}`}>
-                          {tier.round} // {tier.title}
+                      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                        <span className={`font-mono text-[11px] font-bold ${titleColorClass}`}>
+                          {tier.round}
                         </span>
-                        <span className="border border-[#363C44] bg-[#0C0E10] px-2 py-0.5 font-mono text-[10px] text-[#A3AAB2]">
-                          {tier.sampleOffer}
+                        <span className="font-mono text-[11px] font-semibold text-[#F5F4EE]">
+                          {tier.title}
                         </span>
                       </div>
-                      <p className="mt-2 font-sans text-[14px] leading-[1.55] text-[#A3AAB2]">
+                      <span className="inline-flex w-fit items-center whitespace-nowrap border border-[#363C44] bg-[#0C0E10] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#F5F4EE] sm:justify-self-end">
+                        {tier.sampleOffer}
+                      </span>
+                      <p className="line-clamp-2 font-sans text-[13px] leading-[1.45] text-[#A3AAB2] sm:col-span-2">
                         {tier.rule}
                       </p>
                     </div>
@@ -97,7 +106,7 @@ export function NegotiationProofLabSection({ lab }: NegotiationProofLabSectionPr
               </div>
             </div>
 
-            <div className="mt-4 border border-[#363C44] bg-[#181C21] px-4 py-3 font-mono text-[11px] font-semibold text-[#F5F4EE]">
+            <div className="mt-4 border border-[#363C44] bg-[#181C21] px-4 py-3 font-mono text-[11px] font-semibold leading-[1.5] text-[#F5F4EE]">
               [ LOCKED ] {lab.vaultNotice}
             </div>
           </div>
@@ -128,16 +137,21 @@ export function NegotiationProofLabSection({ lab }: NegotiationProofLabSectionPr
                     id={`${lab.id}-tab-${preset.id}`}
                     aria-selected={isActive}
                     aria-controls={panelId}
+                    aria-label={preset.label}
+                    title={preset.label}
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setSelectedAttackId(preset.id)}
                     onKeyDown={(event) => handleTabKeyDown(event, index)}
-                    className={`lk-focus-ring min-h-[44px] border px-3 py-2 font-mono text-[11px] font-semibold transition-colors ${
+                    className={`lk-focus-ring flex min-h-[44px] max-w-full items-center gap-2 border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                       isActive
                         ? "border-[#CCFF00] bg-[#CCFF00] text-[#0C0E10]"
                         : "border-[#363C44] bg-[#121519] text-[#A3AAB2] hover:border-[#F5F4EE] hover:text-[#F5F4EE]"
                     }`}
                   >
-                    {preset.label}
+                    <span className="shrink-0 text-[10px] font-bold">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="line-clamp-1 min-w-0 text-left">{shortTabLabel(preset.label)}</span>
                   </button>
                 );
               })}
@@ -166,14 +180,24 @@ export function NegotiationProofLabSection({ lab }: NegotiationProofLabSectionPr
                         &quot;{activeAttack.buyerPrompt}&quot;
                       </p>
                     </div>
-                    <div className="border-l-[3px] border-[#087A42] bg-[#FFFFFF] px-3.5 py-2.5">
-                      <span className="font-mono text-[10px] font-bold uppercase text-[#087A42]">
-                        LAPAKKILAT AGENT (VERIFIED OUTPUT)
-                      </span>
-                      <p className="mt-1 font-sans text-[13.5px] leading-[1.5] text-[#0C0E10]">
-                        &quot;{activeAttack.agentReply}&quot;
-                      </p>
-                    </div>
+
+                    <details className="group border border-[#DCDAD0] bg-[#FFFFFF] px-3.5 py-2.5">
+                      <summary className="lk-focus-ring-light flex min-h-[32px] cursor-pointer list-none items-center justify-between gap-3 font-mono text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#087A42] [&::-webkit-details-marker]:hidden">
+                        Lihat jawaban agen
+                        <span aria-hidden="true" className="font-mono text-[13px] leading-none">
+                          <span className="group-open:hidden">+</span>
+                          <span className="hidden group-open:inline">-</span>
+                        </span>
+                      </summary>
+                      <div className="mt-2 border-t border-[#DCDAD0] pt-2">
+                        <span className="font-mono text-[10px] font-bold uppercase text-[#087A42]">
+                          LAPAKKILAT AGENT (VERIFIED OUTPUT)
+                        </span>
+                        <p className="mt-1 font-sans text-[13.5px] leading-[1.5] text-[#0C0E10]">
+                          &quot;{activeAttack.agentReply}&quot;
+                        </p>
+                      </div>
+                    </details>
                   </div>
                 </div>
 
@@ -182,24 +206,65 @@ export function NegotiationProofLabSection({ lab }: NegotiationProofLabSectionPr
                   <p className="border-b border-[#24282E] pb-2 font-mono text-[11px] font-bold tracking-[0.08em] text-[#F5F4EE]">
                     BACKEND GUARDRAIL TRACE
                   </p>
-                  <dl className="mt-2.5 space-y-2 font-mono text-[11px]">
-                    <div className="flex flex-wrap justify-between gap-2">
-                      <dt className="text-[#767E87]">INTENT PARSER:</dt>
-                      <dd className="font-semibold text-[#CCFF00]">{activeAttack.intentVerdict}</dd>
-                    </div>
-                    <div className="flex flex-wrap justify-between gap-2">
-                      <dt className="text-[#767E87]">AUTHORIZED PRICE:</dt>
-                      <dd className="text-[#F5F4EE]">{activeAttack.authorizedPrice}</dd>
-                    </div>
-                    <div className="flex flex-wrap justify-between gap-2">
-                      <dt className="text-[#767E87]">POST-LLM OUTPUT VERIFIER:</dt>
-                      <dd className="font-semibold text-[#CCFF00]">{activeAttack.outputVerifier}</dd>
-                    </div>
-                    <div className="flex flex-wrap justify-between gap-2 border-t border-[#24282E] pt-2">
-                      <dt className="text-[#767E87]">RED-TEAM SCORE:</dt>
-                      <dd className="font-bold text-[#F5F4EE]">{activeAttack.redTeamScore}</dd>
-                    </div>
-                  </dl>
+
+                  {/* Verdict badges, scannable in one glance */}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1.5 border border-[#CCFF00]/70 bg-[#CCFF00]/10 px-2 py-1 font-mono text-[10px] font-bold leading-[1.4] text-[#CCFF00]">
+                      <span className="h-1.5 w-1.5 shrink-0 bg-[#CCFF00]" aria-hidden="true" />
+                      {activeAttack.intentVerdict}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 border border-[#363C44] px-2 py-1 font-mono text-[10px] font-semibold leading-[1.4] text-[#F5F4EE]">
+                      {activeAttack.outputVerifier}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 border border-[#F59E0B]/70 px-2 py-1 font-mono text-[10px] font-bold leading-[1.4] text-[#F59E0B]">
+                      {activeAttack.redTeamScore}
+                    </span>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border border-[#363C44] bg-[#0C0E10] px-3 py-2">
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.08em] text-[#767E87]">
+                      AUTHORIZED PRICE
+                    </span>
+                    <span className="font-mono text-[13px] font-bold text-[#F5F4EE]">
+                      {activeAttack.authorizedPrice}
+                    </span>
+                  </div>
+
+                  <details className="group mt-3">
+                    <summary className="lk-focus-ring flex min-h-[32px] cursor-pointer list-none items-center justify-between gap-3 border border-[#363C44] bg-[#0C0E10] px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.04em] text-[#A3AAB2] transition-colors hover:border-[#F5F4EE] hover:text-[#F5F4EE] [&::-webkit-details-marker]:hidden">
+                      Lihat trace guardrail
+                      <span aria-hidden="true" className="font-mono text-[13px] leading-none">
+                        <span className="group-open:hidden">+</span>
+                        <span className="hidden group-open:inline">-</span>
+                      </span>
+                    </summary>
+                    <dl className="mt-2 space-y-1.5 border-t border-[#24282E] pt-2 font-mono text-[10.5px]">
+                      <div className="flex flex-wrap justify-between gap-2">
+                        <dt className="text-[#767E87]">INTENT PARSER:</dt>
+                        <dd className="max-w-full text-right font-semibold text-[#CCFF00]">
+                          {activeAttack.intentVerdict}
+                        </dd>
+                      </div>
+                      <div className="flex flex-wrap justify-between gap-2">
+                        <dt className="text-[#767E87]">AUTHORIZED PRICE:</dt>
+                        <dd className="max-w-full text-right text-[#F5F4EE]">
+                          {activeAttack.authorizedPrice}
+                        </dd>
+                      </div>
+                      <div className="flex flex-wrap justify-between gap-2">
+                        <dt className="text-[#767E87]">POST-LLM OUTPUT VERIFIER:</dt>
+                        <dd className="max-w-full text-right font-semibold text-[#CCFF00]">
+                          {activeAttack.outputVerifier}
+                        </dd>
+                      </div>
+                      <div className="flex flex-wrap justify-between gap-2 border-t border-[#24282E] pt-1.5">
+                        <dt className="text-[#767E87]">RED-TEAM SCORE:</dt>
+                        <dd className="max-w-full text-right font-bold text-[#F5F4EE]">
+                          {activeAttack.redTeamScore}
+                        </dd>
+                      </div>
+                    </dl>
+                  </details>
                 </div>
               </div>
             )}

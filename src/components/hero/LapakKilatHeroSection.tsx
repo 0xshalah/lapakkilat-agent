@@ -26,8 +26,8 @@ export function LapakKilatHeroSection({ data }: LapakKilatHeroSectionProps) {
     >
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 lg:grid-cols-12">
         {/* Left column: value proposition, CTA pair, hairline metric strip */}
-        <div className="flex min-w-0 flex-col justify-between border-b border-lk-hairline lg:col-span-6 lg:border-b-0 lg:border-r">
-          <div className="flex flex-1 flex-col justify-center px-5 py-12 sm:px-8 lg:px-10 lg:py-14 xl:py-16">
+        <div className="flex min-w-0 flex-col gap-8 border-b border-lk-hairline lg:col-span-6 lg:gap-10 lg:border-b-0 lg:border-r">
+          <div className="flex flex-col px-5 pt-12 sm:px-8 lg:px-10 lg:pt-14 xl:pt-16">
             <div className="mb-6 flex items-center gap-2.5">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-lk-volt" />
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-lk-slate-light">
@@ -37,7 +37,7 @@ export function LapakKilatHeroSection({ data }: LapakKilatHeroSectionProps) {
 
             <h1
               id="hero-heading"
-              className="font-display text-[36px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[50px] lg:text-[54px] xl:text-[64px]"
+              className="font-display text-[36px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[50px] lg:text-[44px] xl:text-[54px] 2xl:text-[64px]"
             >
               {data.hero.headlineLines.map((line, index) => (
                 <span
@@ -49,50 +49,62 @@ export function LapakKilatHeroSection({ data }: LapakKilatHeroSectionProps) {
               ))}
             </h1>
 
-            <p className="mt-6 max-w-[560px] font-display text-[15px] leading-[1.6] text-lk-slate-light sm:text-[17px]">
+            <p className="mt-6 max-w-[520px] font-display text-[15px] leading-[1.6] text-lk-slate-light sm:text-[17px]">
               {data.hero.subheadline}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={data.hero.primaryCta.href}
-                className="lk-focus-ring inline-flex min-h-[48px] items-center justify-center gap-2.5 bg-lk-volt px-6 font-display text-[14px] font-bold text-lk-carbon transition-colors hover:bg-lk-volt-hover"
+                className="lk-focus-ring inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap bg-lk-volt px-6 font-display text-[14px] font-bold text-lk-carbon transition-colors hover:bg-lk-volt-hover"
               >
                 <span>{data.hero.primaryCta.label}</span>
                 <span aria-hidden="true">-&gt;</span>
               </Link>
               <Link
                 href={data.hero.secondaryCta.href}
-                className="lk-focus-ring inline-flex min-h-[48px] items-center justify-center border border-lk-hairline-strong bg-transparent px-6 font-display text-[14px] font-medium text-lk-chalk transition-colors hover:border-lk-chalk"
+                className="lk-focus-ring inline-flex min-h-[48px] items-center justify-center whitespace-nowrap border border-lk-hairline-strong bg-transparent px-6 font-display text-[14px] font-medium text-lk-chalk transition-colors hover:border-lk-chalk"
               >
                 {data.hero.secondaryCta.label}
               </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 border-t border-lk-hairline sm:grid-cols-3">
-            {data.hero.metrics.map((metric, index) => (
-              <div
-                key={metric.index}
-                className={`min-w-0 px-5 py-4 sm:px-5 lg:px-6 ${
-                  index < data.hero.metrics.length - 1
-                    ? "border-b border-lk-hairline sm:border-b-0 sm:border-r"
-                    : ""
-                }`}
-              >
-                <div className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-lk-slate">
-                  {metric.index}
-                </div>
-                <div className="mt-1.5 font-mono text-[14px] font-semibold tabular-nums text-lk-chalk">
-                  {metric.value}
-                </div>
-              </div>
-            ))}
+          <div className="border-t border-lk-hairline">
+            <p className="px-5 pt-3.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-lk-slate">
+              4/4 KRITERIA TEMA TERPENUHI
+            </p>
+
+            <div className="mt-1.5 grid grid-cols-2 lg:grid-cols-4">
+              {data.hero.metrics.map((metric, index) => {
+                const cellDividers = [
+                  index >= 2 ? "border-t lg:border-t-0" : "",
+                  index % 2 === 1 ? "border-l" : "",
+                  index % 4 === 0 ? "lg:border-l-0" : "lg:border-l",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+
+                return (
+                  <div
+                    key={metric.index}
+                    className={`min-w-0 border-lk-hairline px-5 py-4 ${cellDividers}`}
+                  >
+                    <div className="break-words font-mono text-[9.5px] uppercase leading-[1.4] tracking-[0.08em] text-lk-slate sm:text-[10px]">
+                      {metric.index}
+                    </div>
+                    <div className="mt-1.5 break-words font-mono text-[18px] font-semibold leading-[1.15] tabular-nums text-lk-chalk sm:text-[20px]">
+                      {metric.value}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {/* Right column: scene decomposition stage above the live proof panels */}
-        <div className="flex min-w-0 flex-col justify-between lg:col-span-6">
+        <div className="flex min-w-0 flex-col lg:col-span-6">
           <SceneDecompositionStage data={data.sceneDecomposition} />
           <LiveBargainingProofPanels
             data={data.liveProof}

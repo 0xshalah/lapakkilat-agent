@@ -111,19 +111,19 @@ export function SceneIngestionStudio({
     if (!target) return;
 
     if (trimmed === "") {
-      setRowError(itemId, "HARGA TIDAK BOLEH KOSONG. NILAI SEBELUMNYA DIPERTAHANKAN.");
+      setRowError(itemId, "HARGA KOSONG // NILAI LAMA DIPAKAI");
       return;
     }
 
     const parsed = Number(trimmed);
     if (!Number.isFinite(parsed)) {
-      setRowError(itemId, "HARGA HARUS BERUPA ANGKA VALID. NILAI SEBELUMNYA DIPERTAHANKAN.");
+      setRowError(itemId, "HARGA BUKAN ANGKA // NILAI LAMA DIPAKAI");
       return;
     }
 
     const value = Math.round(parsed);
     if (value < MIN_PRICE_IDR) {
-      setRowError(itemId, `HARGA MINIMAL ${formatIdr(MIN_PRICE_IDR)}. NILAI SEBELUMNYA DIPERTAHANKAN.`);
+      setRowError(itemId, `MIN ${formatIdr(MIN_PRICE_IDR)}`);
       return;
     }
 
@@ -131,7 +131,7 @@ export function SceneIngestionStudio({
       if (value > target.displayPriceIdr) {
         setRowError(
           itemId,
-          `FLOOR ${formatIdr(value)} DI ATAS HARGA PAJANG ${formatIdr(target.displayPriceIdr)}. NAIKKAN HARGA PAJANG DULU.`,
+          `FLOOR ${formatIdr(value)} > PAJANG ${formatIdr(target.displayPriceIdr)}`,
         );
         return;
       }
@@ -145,7 +145,7 @@ export function SceneIngestionStudio({
     if (value < target.floorPriceIdr) {
       setRowError(
         itemId,
-        `HARGA PAJANG ${formatIdr(value)} DI BAWAH FLOOR ${formatIdr(target.floorPriceIdr)}. TURUNKAN FLOOR DULU.`,
+        `PAJANG ${formatIdr(value)} < FLOOR ${formatIdr(target.floorPriceIdr)}`,
       );
       return;
     }
@@ -160,7 +160,7 @@ export function SceneIngestionStudio({
     setRevenueDraft(null);
     const parsed = Number(rawValue.trim());
     if (!Number.isFinite(parsed) || parsed <= 0) {
-      setTargetError("TARGET DANA HARUS ANGKA POSITIF. NILAI SEBELUMNYA DIPERTAHANKAN.");
+      setTargetError("TARGET HARUS LEBIH DARI 0");
       return;
     }
     setTargetError(null);
@@ -171,7 +171,7 @@ export function SceneIngestionStudio({
     setDeadlineDraft(null);
     const parsed = Number(rawValue.trim());
     if (!Number.isFinite(parsed) || parsed < 1 || parsed > MAX_DEADLINE_HOURS) {
-      setDeadlineError(`TENGGAT HARUS ANGKA 1 SAMPAI ${MAX_DEADLINE_HOURS} JAM.`);
+      setDeadlineError(`TENGGAT 1-${MAX_DEADLINE_HOURS} JAM`);
       return;
     }
     setDeadlineError(null);
@@ -202,7 +202,7 @@ export function SceneIngestionStudio({
 
     if (items.length === 0) {
       setPublishState("error");
-      setPublishError("TIDAK ADA ITEM UNTUK DITERBITKAN. PERTAHANKAN MINIMAL SATU DETEKSI.");
+      setPublishError("TIDAK ADA ITEM UNTUK DITERBITKAN");
       return;
     }
 
@@ -216,21 +216,19 @@ export function SceneIngestionStudio({
     );
     if (invalid.length > 0) {
       setPublishState("error");
-      setPublishError(
-        `TOTAL ${invalid.length} ITEM BELUM VALID: PASTIKAN HARGA PAJANG ANGKA POSITIF DAN FLOOR TIDAK MELEBIHI HARGA PAJANG.`,
-      );
+      setPublishError(`${invalid.length} ITEM BELUM VALID // CEK PAJANG & FLOOR`);
       return;
     }
 
     if (!Number.isFinite(revenueTargetIdr) || revenueTargetIdr <= 0) {
       setPublishState("error");
-      setPublishError("TARGET DANA HARUS ANGKA POSITIF.");
+      setPublishError("TARGET HARUS LEBIH DARI 0");
       return;
     }
 
     if (!Number.isFinite(deadlineHours) || deadlineHours < 1 || deadlineHours > MAX_DEADLINE_HOURS) {
       setPublishState("error");
-      setPublishError(`TENGGAT HARUS 1 SAMPAI ${MAX_DEADLINE_HOURS} JAM.`);
+      setPublishError(`TENGGAT 1-${MAX_DEADLINE_HOURS} JAM`);
       return;
     }
 
@@ -259,12 +257,17 @@ export function SceneIngestionStudio({
       setPublishError(
         error instanceof Error && error.message
           ? `GAGAL MENERBITKAN: ${error.message}`
-          : "GAGAL MENERBITKAN ETALASE. COBA LAGI.",
+          : "GAGAL MENERBITKAN",
       );
     }
   };
 
-  const mediaStatus = uploadName ? "PREVIEW LOKAL" : "MENUNGGU UPLOAD";
+  const mediaStatus = uploadName ? "PREVIEW LOKAL" : "SEED";
+  const pipelineStatus: "SEED" | "PREVIEW LOKAL" | "SIAP TERBIT" = uploadName
+    ? "PREVIEW LOKAL"
+    : publishState === "done"
+      ? "SIAP TERBIT"
+      : "SEED";
   const isVideoPreview = Boolean(previewUrl && uploadType && uploadType.startsWith("video/"));
   const publishDisabled = publishState === "loading";
   const totalDisplay = items.reduce((sum, item) => sum + item.displayPriceIdr, 0);
@@ -273,7 +276,7 @@ export function SceneIngestionStudio({
     <div className="min-h-screen bg-[#0C0E10] text-[#F5F4EE] font-sans flex flex-col">
       {/* Top Architectural Bar */}
       <header className="border-b border-[#24282E] px-4 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 min-w-0">
           <img
             src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg" width={600} height={120}
             alt="LapakKilat AGENT"
@@ -282,48 +285,43 @@ export function SceneIngestionStudio({
           <span className="text-[#24282E] font-mono" aria-hidden="true">
             |
           </span>
-          <span className="font-mono text-xs tracking-[0.12em] uppercase text-[#8B929A]">
+          <span className="font-mono text-xs tracking-[0.12em] uppercase text-[#8B929A] min-w-0 break-all">
             / SELLER STUDIO // SCENE INGESTION
           </span>
         </div>
 
-        {/* 4-Step Pipeline Tracker: seed data, not a live run claim */}
-        <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em]">
-          <li className="border border-[#24282E] bg-[#121519] px-2.5 py-1 text-[#8B929A]">
-            01 DETECT BOX_2D [SEED]
-          </li>
-          <li className="text-[#8B929A]" aria-hidden="true">
-            -&gt;
-          </li>
-          <li className="border border-[#24282E] bg-[#121519] px-2.5 py-1 text-[#8B929A]">
-            02 CROP 8% PAD [SEED]
-          </li>
-          <li className="text-[#8B929A]" aria-hidden="true">
-            -&gt;
-          </li>
-          <li className="border border-[#24282E] bg-[#121519] px-2.5 py-1 text-[#8B929A]">
-            03 REMBG CUTOUT [SEED]
-          </li>
-          <li className="text-[#CCFF00]" aria-hidden="true">
-            -&gt;
-          </li>
-          <li className="border border-[#CCFF00] bg-[#171B21] px-2.5 py-1 text-[#CCFF00] font-semibold">
-            04 PRICING [AKTIF]
-          </li>
-        </ol>
+        {/* Pipeline status: seed data, local preview, or published */}
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em]">
+          <span className="text-[#8B929A]">PIPELINE</span>
+          <span
+            className={`border px-2.5 py-1 ${
+              pipelineStatus === "SEED"
+                ? "border-[#24282E] bg-[#121519] text-[#8B929A]"
+                : "border-[#CCFF00] bg-[#171B21] text-[#CCFF00] font-semibold"
+            }`}
+          >
+            {pipelineStatus}
+          </span>
+        </div>
       </header>
 
       {/* Main 50/50 Split Workspace */}
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#24282E]">
         {/* Left Column: Bounding Box Verification */}
         <section className="p-5 lg:p-8 flex flex-col gap-5">
-          <div>
-            <h1 className="font-mono text-sm uppercase tracking-[0.12em] text-[#F5F4EE]">
-              01 // VERIFIKASI BOUNDING BOX (1 FOTO -&gt; {items.length} ITEM)
-            </h1>
-            <p className="font-mono text-xs text-[#8B929A] mt-1">
-              [STATUS: {items.length} OBJEK TERDETEKSI // KLIK KOTAK UNTUK INSPEKSI ATAU HAPUS DETEKSI KELIRU]
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <div className="min-w-0">
+              <h1 className="font-mono text-sm uppercase tracking-[0.12em] text-[#F5F4EE]">
+                01 BOUNDING BOX
+              </h1>
+              <p className="font-mono text-[11px] text-[#8B929A] mt-1">
+                KLIK KOTAK UNTUK PILIH
+              </p>
+            </div>
+            <div className="font-mono lk-tabular">
+              <span className="text-2xl font-bold text-[#F5F4EE]">{items.length}</span>
+              <span className="ml-1.5 text-[10px] uppercase text-[#8B929A]">ITEM</span>
+            </div>
           </div>
 
           <div className="relative w-full aspect-video border border-[#24282E] bg-[#121519] overflow-hidden">
@@ -350,7 +348,7 @@ export function SceneIngestionStudio({
 
             {previewUrl && (
               <span className="absolute left-0 top-0 z-10 bg-[#CCFF00] text-[#0C0E10] font-mono text-[10px] font-bold px-2 py-1 uppercase">
-                PREVIEW LOKAL // BELUM DIUNGGAH
+                PREVIEW LOKAL
               </span>
             )}
 
@@ -386,19 +384,18 @@ export function SceneIngestionStudio({
 
           {/* Media Telemetry & Re-upload Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border border-[#24282E] bg-[#121519] px-4 py-3">
-            <div className="font-mono text-[11px] text-[#8B929A] space-y-1 break-all">
+            <div className="font-mono text-[11px] text-[#8B929A] space-y-1 break-all min-w-0">
               <div>
                 MEDIA:{" "}
-                <span className="text-[#F5F4EE]">{uploadName ?? "BELUM ADA FILE TERPILIH"}</span> |
-                GEMINI 2.5 FLASH + REMBG |{" "}
+                <span className="text-[#F5F4EE]">{uploadName ?? "TANPA FILE"}</span> |{" "}
                 <span className={uploadName ? "text-[#CCFF00]" : "text-[#F59E0B]"}>
                   {mediaStatus}
                 </span>
               </div>
-              <div>
+              <div className="text-[10px]">
                 {uploadName
-                  ? "BERKAS HANYA TERSIMPAN DI PERAMBAN. PIPA DETEKSI BELUM DIJALANKAN ULANG."
-                  : "UNGGAH FOTO BARU UNTUK MENJALANKAN PIPA DETEKSI. DATA DI BAWAH MASIH SEED."}
+                  ? "FILE LOKAL // PIPA DETEKSI BELUM DIJALANKAN ULANG"
+                  : "UNGGAH FOTO UNTUK PIPA BARU // DATA MASIH SEED"}
               </div>
             </div>
             <button
@@ -425,10 +422,10 @@ export function SceneIngestionStudio({
           <div className="p-5 lg:p-8 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="font-mono text-sm uppercase tracking-[0.12em] text-[#F5F4EE]">
-                02 // TABEL INVENTARIS &amp; ISOLASI FLOOR PRICE
+                02 INVENTARIS
               </h2>
               <span className="font-mono text-[11px] text-[#F59E0B] border border-[#F59E0B]/50 px-2 py-0.5">
-                DB PRIVATE COLUMN
+                FLOOR // PRIVATE
               </span>
             </div>
 
@@ -449,10 +446,10 @@ export function SceneIngestionStudio({
                       VELOCITY
                     </th>
                     <th scope="col" className="p-2.5">
-                      PAJANG (PUBLIK)
+                      PAJANG
                     </th>
                     <th scope="col" className="p-2.5 bg-[#1B1710] text-[#F59E0B]">
-                      FLOOR PRICE (DB PRIVATE)
+                      FLOOR
                     </th>
                     <th scope="col" className="p-2.5 text-right">
                       AKSI
@@ -573,7 +570,7 @@ export function SceneIngestionStudio({
                         {rowError && (
                           <tr className="bg-[#1B1710]">
                             <td colSpan={6} className="px-2.5 py-2 font-mono text-[10px] text-[#F59E0B]" role="alert">
-                              [VALIDASI] {rowError}
+                              {rowError}
                             </td>
                           </tr>
                         )}
@@ -586,7 +583,7 @@ export function SceneIngestionStudio({
 
             {items.length === 0 && (
               <p className="mt-3 font-mono text-[11px] text-[#8B929A]">
-                SEMUA DETEKSI DIHAPUS. MUAT ULANG HALAMAN UNTUK KEMBALI KE DATA SEED.
+                SEMUA ITEM DIHAPUS // MUAT ULANG UNTUK SEED
               </p>
             )}
           </div>
@@ -594,12 +591,12 @@ export function SceneIngestionStudio({
           {/* Panel 03: Campaign Target & Publish CTA */}
           <div className="p-5 lg:p-8 bg-[#121519]">
             <h2 className="font-mono text-sm uppercase tracking-[0.12em] text-[#F5F4EE] mb-4">
-              03 // TARGET KAMPANYE &amp; ATURAN CUCI GUDANG
+              03 TARGET
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5 font-mono">
               <label className="flex flex-col gap-1.5 text-[11px] uppercase text-[#8B929A]">
-                TARGET DANA (IDR)
+                TARGET DANA
                 <input
                   type="number"
                   min={100000}
@@ -637,7 +634,7 @@ export function SceneIngestionStudio({
                 />
               </label>
               <label className="flex flex-col gap-1.5 text-[11px] uppercase text-[#8B929A]">
-                PRIORITAS PENGAMBILAN
+                PENGAMBILAN
                 <select
                   value={pickupPreference}
                   onChange={(event) => setPickupPreference(event.target.value)}
@@ -661,15 +658,17 @@ export function SceneIngestionStudio({
 
             {(targetError || deadlineError) && (
               <div className="mb-4 space-y-1 font-mono text-[10px] text-[#F59E0B]" role="alert">
-                {targetError && <p>[VALIDASI] {targetError}</p>}
-                {deadlineError && <p>[VALIDASI] {deadlineError}</p>}
+                {targetError && <p>{targetError}</p>}
+                {deadlineError && <p>{deadlineError}</p>}
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="font-mono text-xs text-[#8B929A]">
-                TOTAL PAJANG:{" "}
-                <span className="text-[#F5F4EE]">{formatIdr(totalDisplay)}</span>
+              <div className="font-mono text-[10px] uppercase text-[#8B929A]">
+                TOTAL PAJANG
+                <span className="ml-2 text-base font-bold text-[#F5F4EE] lk-tabular">
+                  {formatIdr(totalDisplay)}
+                </span>
               </div>
               <button
                 type="button"
@@ -683,7 +682,7 @@ export function SceneIngestionStudio({
 
             {publishState === "loading" && (
               <p className="mt-4 border border-[#24282E] bg-[#0C0E10] p-3 font-mono text-xs text-[#8B929A]" role="status">
-                MENUNGGU KONFIRMASI ETALASE DARI BACKEND. JANGAN TUTUP HALAMAN.
+                MENERBITKAN // JANGAN TUTUP HALAMAN
               </p>
             )}
 
@@ -693,20 +692,18 @@ export function SceneIngestionStudio({
                 aria-live="polite"
                 className="mt-4 border border-[#CCFF00] bg-[#0C0E10] p-3 font-mono text-xs text-[#CCFF00] space-y-1"
               >
-                <div>
+                <div className="break-all">
                   {publishedSlug
-                    ? `ETALASE TERBIT: /s/${publishedSlug} | DASHBOARD HITL: /seller/dashboard/${publishedSlug}`
-                    : "MODE DEMO LOKAL: PAYLOAD HANYA DITAMPILKAN DI LAYAR, BELUM ADA BACKEND YANG MENERIMA."}
+                    ? `TERBIT /s/${publishedSlug} | HITL /seller/dashboard/${publishedSlug}`
+                    : "DEMO LOKAL // PAYLOAD BELUM DIKIRIM KE BACKEND"}
                 </div>
-                <div className="text-[#8B929A]">
-                  FLOOR PRICE TETAP DI DB PRIVATE DAN TIDAK DIKIRIM KE PAYLOAD PUBLIK.
-                </div>
+                <div className="text-[#8B929A]">FLOOR TETAP PRIVATE // TIDAK MASUK PAYLOAD PUBLIK</div>
               </div>
             )}
 
             {publishState === "error" && publishError && (
               <p role="alert" className="mt-4 border border-[#E5484D] bg-[#121519] p-3 font-mono text-xs text-[#E5484D]">
-                [PUBLISH DITOLAK] {publishError}
+                [DITOLAK] {publishError}
               </p>
             )}
           </div>
@@ -716,7 +713,7 @@ export function SceneIngestionStudio({
       {/* Flush Bottom Status Rail */}
       <footer className="border-t border-[#24282E] px-4 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#8B929A]">
         <span>
-          ZERO-TRUST ISOLATION: KOLOM FLOOR PRICE TIDAK PERNAH MASUK PROMPT LLM ATAU API PUBLIK
+          FLOOR PRICE TIDAK PERNAH MASUK PROMPT LLM ATAU API PUBLIK
         </span>
         <span>PIPELINE: GEMINI 2.5 FLASH + REMBG</span>
       </footer>

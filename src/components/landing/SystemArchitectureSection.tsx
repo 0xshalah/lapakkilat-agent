@@ -26,14 +26,14 @@ export function SystemArchitectureSection({ architecture }: SystemArchitectureSe
 
         {/* 01 // System Topology Diagram */}
         <div className="mt-8 border border-[#24282E] bg-[#121519] p-4 sm:p-5">
-          <p className="mb-3 font-mono text-[12px] font-bold tracking-[0.08em] text-[#F5F4EE]">
+          <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.08em] text-[#F5F4EE]">
             01 // SYSTEM TOPOLOGY &amp; DATA FLOW
           </p>
           <div
             role="region"
             aria-label="Diagram topologi sistem, gulir horizontal bila layar sempit"
             tabIndex={0}
-            className="lk-focus-ring w-full overflow-x-auto"
+            className="lk-focus-ring w-full overflow-x-auto overscroll-x-contain"
           >
             <img
               src={architecture.topologySvgSrc}
@@ -42,7 +42,7 @@ export function SystemArchitectureSection({ architecture }: SystemArchitectureSe
               height={320}
               loading="lazy"
               decoding="async"
-              className="h-auto w-full min-w-[780px]"
+              className="h-auto w-full min-w-[720px] max-w-none"
             />
           </div>
         </div>
@@ -51,19 +51,19 @@ export function SystemArchitectureSection({ architecture }: SystemArchitectureSe
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Tool Boundary Matrix */}
           <div className="border border-[#24282E] bg-[#121519] p-5">
-            <h3 className="font-mono text-[12px] font-bold tracking-[0.08em] text-[#F5F4EE]">
-              02 // AGENT TOOL BOUNDARY MATRIX (ZOD VERIFIED)
+            <h3 className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#F5F4EE]">
+              02 // AGENT TOOL BOUNDARY
             </h3>
 
             <div className="mt-4 border border-[#24282E] bg-[#0C0E10] p-4">
-              <p className="font-mono text-[11px] font-bold text-[#F5F4EE]">
-                SAFE TOOLS (OTOMATIS)
+              <p className="font-mono text-[10px] font-bold tracking-[0.1em] text-[#A3AAB2]">
+                AMAN // OTOMATIS
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-2.5 flex flex-wrap gap-2">
                 {architecture.safeTools.map((tool) => (
                   <code
                     key={tool}
-                    className="border border-[#363C44] bg-[#121519] px-2.5 py-1 font-mono text-[11px] text-[#A3AAB2] break-all min-w-0 max-w-full"
+                    className="max-w-full min-w-0 break-all border border-[#363C44] bg-[#121519] px-2 py-0.5 font-mono text-[10.5px] text-[#A3AAB2]"
                   >
                     {tool}
                   </code>
@@ -72,41 +72,60 @@ export function SystemArchitectureSection({ architecture }: SystemArchitectureSe
             </div>
 
             <div className="mt-4 border border-[#CCFF00] border-l-[3px] bg-[#0C0E10] p-4">
-              <p className="font-mono text-[11px] font-bold text-[#CCFF00]">
-                SENSITIVE TOOLS (WAJIB HITL 1-KLIK)
+              <p className="font-mono text-[10px] font-bold tracking-[0.1em] text-[#CCFF00]">
+                SENSITIF // HITL 1-KLIK
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-2.5 flex flex-wrap gap-2">
                 {architecture.sensitiveTools.map((tool) => (
                   <code
                     key={tool}
-                    className="border border-[#CCFF00]/70 bg-[#121519] px-2.5 py-1 font-mono text-[11px] text-[#F5F4EE] break-all min-w-0 max-w-full"
+                    className="max-w-full min-w-0 break-all border border-[#CCFF00]/70 bg-[#121519] px-2 py-0.5 font-mono text-[10.5px] text-[#F5F4EE]"
                   >
                     {tool}
                   </code>
                 ))}
               </div>
-              <p className="mt-3 font-mono text-[10px] text-[#767E87]">
-                [ REQUIRES SELLER CONFIRMATION + ATOMIC DB LOCK ]
+              <p className="mt-2.5 font-mono text-[10px] text-[#767E87]">
+                [ KONFIRMASI PENJUAL + DB LOCK ]
               </p>
             </div>
           </div>
 
           {/* Concurrency, Security & SLA */}
           <div className="border border-[#24282E] bg-[#121519] p-5">
-            <h3 className="font-mono text-[12px] font-bold tracking-[0.08em] text-[#F5F4EE]">
-              03 // CONCURRENCY, SECURITY &amp; PERFORMANCE SLA
+            <h3 className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#F5F4EE]">
+              03 // CONCURRENCY, SECURITY &amp; SLA
             </h3>
-            <dl className="mt-4 divide-y divide-[#24282E] border border-[#24282E] bg-[#0C0E10]">
-              {architecture.slaRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 font-mono text-[11px]"
-                >
-                  <dt className="font-bold text-[#F5F4EE]">{row.label}</dt>
-                  <dd className="text-right text-[#CCFF00]">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-4 overflow-x-auto border border-[#24282E] bg-[#0C0E10]">
+              <table className="w-full border-collapse text-left font-mono text-[10.5px]">
+                <caption className="sr-only">
+                  Tabel SLA performa, keamanan, dan isolasi data
+                </caption>
+                <thead>
+                  <tr className="border-b border-[#24282E] bg-[#181C21] text-[9.5px] uppercase tracking-[0.1em] text-[#767E87]">
+                    <th scope="col" className="px-3 py-1.5 font-bold">
+                      METRIK
+                    </th>
+                    <th scope="col" className="px-3 py-1.5 font-bold">
+                      TARGET
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#24282E]">
+                  {architecture.slaRows.map((row) => (
+                    <tr key={row.label} className="align-top">
+                      <th
+                        scope="row"
+                        className="w-[34%] px-3 py-2 font-bold leading-[1.4] text-[#F5F4EE]"
+                      >
+                        {row.label}
+                      </th>
+                      <td className="px-3 py-2 leading-[1.4] text-[#CCFF00]">{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>

@@ -10,7 +10,7 @@
       "source": "wa_group",
       "bundleId": "bnd_02",
       "eyebrow": "[ DARI GRUP WA // PAKET BND_02 AUTO-OPEN ]",
-      "greeting": "Halo! Baru mampir dari grup WA untuk Paket Lampu Meja + Rak Buku ya? Langsung kunci paket hemat Rp 25.000 atau tawar satuan di bawah ini."
+      "greeting": "Halo! Dari grup WA, ini Paket Lampu + Rak Rp 95.000, hemat Rp 25.000."
     }
   },
   "bundles": [
@@ -48,7 +48,7 @@
       "name": "Keyboard Mekanik Compact 75%",
       "category": "Elektronik",
       "conditionScore": 92,
-      "conditionNotes": "92% MULUS // KEYCAPS BERSIH // SWITCH RESPONSIF",
+      "conditionNotes": "92% mulus, keycaps bersih, switch responsif.",
       "velocityTag": "FAST_MOVING",
       "displayPriceIdr": 340000,
       "status": "AVAILABLE",
@@ -68,7 +68,7 @@
       "name": "Lampu Meja Minimalist Matte Steel",
       "category": "Pencahayaan",
       "conditionScore": 90,
-      "conditionNotes": "90% MULUS // ENGSEL KOKOH // KABEL UTUH",
+      "conditionNotes": "90% mulus, engsel kokoh, kabel utuh.",
       "velocityTag": "NORMAL",
       "displayPriceIdr": 65000,
       "status": "DEAL_PENDING_APPROVAL",
@@ -88,7 +88,7 @@
       "name": "Rak Buku Meja Kayu Pinus",
       "category": "Furnitur Kecil",
       "conditionScore": 88,
-      "conditionNotes": "88% MULUS // SERAT KAYU UTUH // BUNDLE READY",
+      "conditionNotes": "88% mulus, serat kayu utuh, bundle ready.",
       "velocityTag": "SLOW_MOVING",
       "displayPriceIdr": 55000,
       "status": "DEAL_PENDING_APPROVAL",
@@ -108,7 +108,7 @@
       "name": "Helm Retro Half-Face Matte Black",
       "category": "Otomotif",
       "conditionScore": 91,
-      "conditionNotes": "91% MULUS // BUSA BERSIH // KLIP KUAT",
+      "conditionNotes": "91% mulus, busa bersih, klip kuat.",
       "velocityTag": "FAST_MOVING",
       "displayPriceIdr": 180000,
       "status": "AVAILABLE",
@@ -128,7 +128,7 @@
       "name": "Tas Kanvas Tote Bag Krem",
       "category": "Aksesori",
       "conditionScore": 94,
-      "conditionNotes": "94% MULUS // JAHITAN RAPI // TANPA NODA",
+      "conditionNotes": "94% mulus, jahitan rapi, tanpa noda.",
       "velocityTag": "NORMAL",
       "displayPriceIdr": 110000,
       "status": "AVAILABLE",

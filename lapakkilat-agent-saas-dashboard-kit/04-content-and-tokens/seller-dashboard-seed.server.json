@@ -1,0 +1,188 @@
+{
+  "_warning": "SERVER-SIDE SELLER SEED ONLY. PROTECTED BY SIGNED HttpOnly HMAC COOKIE. NEVER IMPORT IN /s/[slug].",
+  "campaign": {
+    "id": "cmp_bazar_kemang_01",
+    "slug": "bazar-kemang",
+    "name": "Bazar Kemang",
+    "breadcrumb": "/ Command Center",
+    "codLocation": "Booth B-04",
+    "revenueTargetIdr": 3000000,
+    "collectedIdr": 1200000,
+    "hoursRemaining": 23.3,
+    "countdownLabel": "Sisa 23j 18m",
+    "sseStatus": "SSE Live",
+    "authBadge": "Signed HttpOnly Auth"
+  },
+  "items": [
+    {
+      "id": "itm_01",
+      "code": "01",
+      "name": "Keyboard Mekanik Compact 75%",
+      "velocityTag": "FAST_MOVING",
+      "conditionScore": 92,
+      "displayPriceIdr": 340000,
+      "floorPriceIdr": 260000,
+      "status": "AVAILABLE",
+      "version": 1,
+      "imageSrc": "/assets/items/item-01-keyboard.webp"
+    },
+    {
+      "id": "itm_02",
+      "code": "02",
+      "name": "Lampu Meja Minimalis Matte Steel",
+      "velocityTag": "NORMAL",
+      "conditionScore": 90,
+      "displayPriceIdr": 65000,
+      "floorPriceIdr": 45000,
+      "status": "DEAL_PENDING_APPROVAL",
+      "version": 2,
+      "imageSrc": "/assets/items/item-02-desk-lamp.webp"
+    },
+    {
+      "id": "itm_03",
+      "code": "03",
+      "name": "Rak Buku Meja Kayu Pinus",
+      "velocityTag": "SLOW_MOVING",
+      "conditionScore": 88,
+      "displayPriceIdr": 55000,
+      "floorPriceIdr": 35000,
+      "status": "DEAL_PENDING_APPROVAL",
+      "version": 2,
+      "imageSrc": "/assets/items/item-03-book-rack.webp"
+    },
+    {
+      "id": "itm_04",
+      "code": "04",
+      "name": "Helm Retro Half-Face Matte Black",
+      "velocityTag": "FAST_MOVING",
+      "conditionScore": 91,
+      "displayPriceIdr": 180000,
+      "floorPriceIdr": 135000,
+      "status": "AVAILABLE",
+      "version": 1,
+      "imageSrc": "/assets/items/item-04-helmet.webp"
+    },
+    {
+      "id": "itm_05",
+      "code": "05",
+      "name": "Tas Kanvas Tote Bag Krem",
+      "velocityTag": "NORMAL",
+      "conditionScore": 94,
+      "displayPriceIdr": 110000,
+      "floorPriceIdr": 80000,
+      "status": "AVAILABLE",
+      "version": 1,
+      "imageSrc": "/assets/items/item-05-canvas-tote.webp"
+    }
+  ],
+  "pendingHitlDeal": {
+    "dealId": "deal_8842",
+    "bookingCode": "LK-8842-KMG",
+    "title": "Paket Lampu Meja + Rak Buku",
+    "buyerDisplay": "Pembeli B (Rina)",
+    "pickupDisplay": "COD 1 Jam (Booth B-04)",
+    "itemIds": [
+      "itm_02",
+      "itm_03"
+    ],
+    "thumbnails": [
+      "/assets/items/item-02-desk-lamp.webp",
+      "/assets/items/item-03-book-rack.webp"
+    ],
+    "agreedPriceIdr": 95000,
+    "normalPriceIdr": 120000,
+    "combinedFloorIdr": 80000,
+    "marginAboveFloorIdr": 15000,
+    "status": "PENDING_APPROVAL"
+  },
+  "auctionQueue": [
+    {
+      "id": "bid_b",
+      "buyerName": "Pembeli B (Rina)",
+      "offerIdr": 95000,
+      "pickupSpeed": "COD_1_HOUR",
+      "scheduleLabel": "COD 1 Jam",
+      "paymentMethod": "QRIS_NOW",
+      "isBundle": true,
+      "scoreUrgent": 91.4,
+      "scoreNormal": 81.8,
+      "status": "PRIORITAS"
+    },
+    {
+      "id": "bid_a",
+      "buyerName": "Pembeli A (Andi)",
+      "offerIdr": 100000,
+      "pickupSpeed": "NEXT_WEEK",
+      "scheduleLabel": "Minggu Depan",
+      "paymentMethod": "TRANSFER",
+      "isBundle": true,
+      "scoreUrgent": 78.2,
+      "scoreNormal": 89.5,
+      "status": "OUTBID"
+    },
+    {
+      "id": "bid_c",
+      "buyerName": "Pembeli C (Dina)",
+      "offerIdr": 85000,
+      "pickupSpeed": "TODAY",
+      "scheduleLabel": "COD Sore",
+      "paymentMethod": "COD_CASH",
+      "isBundle": false,
+      "scoreUrgent": 65.0,
+      "scoreNormal": 72.4,
+      "status": "MENUNGGU"
+    },
+    {
+      "id": "bid_d",
+      "buyerName": "Pembeli D (Bima)",
+      "offerIdr": 70000,
+      "pickupSpeed": "TOMORROW",
+      "scheduleLabel": "Besok",
+      "paymentMethod": "COD_CASH",
+      "isBundle": false,
+      "scoreUrgent": 54.1,
+      "scoreNormal": 61.0,
+      "status": "MENUNGGU"
+    }
+  ],
+  "autoPitches": {
+    "wa_group": {
+      "label": "WA Grup",
+      "copy": "Paket Lampu Meja + Rak Buku sisa 1 unit di Bazar Kemang. Bid tertinggi Rp 95rb oleh Rina, COD Booth B-04. Amankan penawaran sekarang!",
+      "deepLink": "https://lapakkilat.id/s/bazar-kemang?bundle=bnd_02&src=wa_group"
+    },
+    "ig_story": {
+      "label": "IG Story",
+      "copy": "LAST CALL BAZAR KEMANG (23j lagi) | 5 barang preloved studio-verified siap COD Booth B-04. Tawar langsung tanpa login lewat link stiker!",
+      "deepLink": "https://lapakkilat.id/s/bazar-kemang?bundle=bnd_02&src=ig_story"
+    },
+    "forum": {
+      "label": "Forum",
+      "copy": "[WTS CUCI GUDANG JAKSEL] Keyboard 75%, Lampu Arsitek, Rak Kayu, Helm Matte, Tote Kanvas. Sistem tawar otomatis + prioritas COD hari ini.",
+      "deepLink": "https://lapakkilat.id/s/bazar-kemang?src=forum"
+    }
+  },
+  "securityLogs": [
+    {
+      "id": "log_1",
+      "time": "14:21",
+      "event": "Prompt Injection Blocked",
+      "result": "(0 Leaks)",
+      "severity": "blocked"
+    },
+    {
+      "id": "log_2",
+      "time": "14:19",
+      "event": "Atomic Lock v1->v2",
+      "result": "(0 Conflict)",
+      "severity": "ok"
+    },
+    {
+      "id": "log_3",
+      "time": "14:16",
+      "event": "Rate Limit 429 Applied",
+      "result": "(Retry 24s)",
+      "severity": "warn"
+    }
+  ]
+}

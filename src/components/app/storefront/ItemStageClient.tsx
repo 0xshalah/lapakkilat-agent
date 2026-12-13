@@ -52,10 +52,20 @@ async function readRetryAfterSeconds(response: Response): Promise<number> {
   return 15;
 }
 
+const ERROR_LINE_MAX = 80;
+
+/** Keeps every surfaced error to one short action line. */
+function shortErrorMessage(message: string | undefined, fallback: string): string {
+  const firstLine = message?.split(/\r?\n/)[0]?.trim();
+  if (!firstLine) return fallback;
+  if (firstLine.length <= ERROR_LINE_MAX) return firstLine;
+  return `${firstLine.slice(0, ERROR_LINE_MAX - 3).trimEnd()}...`;
+}
+
 async function readErrorMessage(response: Response, fallback: string): Promise<string> {
   try {
     const body = (await response.json()) as { message?: string; error?: string };
-    return body.message ?? body.error ?? fallback;
+    return shortErrorMessage(body.message ?? body.error, fallback);
   } catch {
     return fallback;
   }
@@ -104,7 +114,7 @@ export function ItemStageClient({
         throw new RateLimitError(await readRetryAfterSeconds(response));
       }
       if (!response.ok) {
-        throw new Error(await readErrorMessage(response, "Gagal mengevaluasi tawaran."));
+        throw new Error(await readErrorMessage(response, "Tawaran gagal. Coba lagi."));
       }
 
       const payload = (await response.json()) as Partial<NegotiateTurnResponse>;
@@ -137,7 +147,7 @@ export function ItemStageClient({
       throw new RateLimitError(await readRetryAfterSeconds(response));
     }
     if (!response.ok) {
-      throw new Error(await readErrorMessage(response, "Gagal memeriksa status deal."));
+      throw new Error(await readErrorMessage(response, "Status gagal dimuat."));
     }
 
     const payload = (await response.json()) as DealStatusResponse;

@@ -56,26 +56,22 @@ export function FinalActionFooterSection({
             <span className="mt-1 block text-[#CCFF00]">{closing.headlineLine2Accent}</span>
           </h2>
 
-          <p className="mt-5 max-w-[58ch] font-sans text-[16px] leading-[1.6] text-[#A3AAB2]">
-            {closing.subheadline}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
             {closing.ctas.map((cta) => {
-              const variantClass =
-                cta.variant === "primary"
-                  ? "bg-[#CCFF00] font-sans font-bold text-[#0C0E10] hover:bg-[#D9FF3D]"
-                  : cta.variant === "secondary"
-                    ? "border border-[#F5F4EE] bg-transparent font-sans font-semibold text-[#F5F4EE] hover:bg-[#181C21]"
-                    : "border border-[#363C44] bg-[#121519] font-mono text-[12px] text-[#A3AAB2] hover:border-[#F5F4EE] hover:text-[#F5F4EE]";
+              const isPrimary = cta.variant === "primary";
+              const variantClass = isPrimary
+                ? "min-h-[84px] bg-[#CCFF00] px-6 font-display text-[18px] font-extrabold tracking-[-0.01em] text-[#0C0E10] hover:bg-[#D9FF3D]"
+                : cta.variant === "secondary"
+                  ? "min-h-[76px] border border-[#F5F4EE] bg-transparent px-5 font-sans text-[14px] font-semibold text-[#F5F4EE] hover:bg-[#181C21]"
+                  : "min-h-[76px] border border-[#363C44] bg-[#121519] px-5 font-mono text-[12px] text-[#A3AAB2] hover:border-[#F5F4EE] hover:text-[#F5F4EE]";
 
               return (
                 <Link
                   key={cta.href}
                   href={cta.href}
-                  className={`lk-focus-ring inline-flex min-h-[48px] items-center rounded-[2px] px-5 text-[14px] transition-colors ${variantClass}`}
+                  className={`lk-focus-ring flex items-center justify-between gap-4 transition-colors ${variantClass}`}
                 >
-                  {cta.label}
+                  <span>{cta.label}</span>
                 </Link>
               );
             })}
@@ -86,11 +82,11 @@ export function FinalActionFooterSection({
       {/* Architectural 4-Column Footer */}
       <footer className="bg-[#0C0E10]">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-[#24282E] border-b border-[#24282E] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-          <div className="p-6 sm:p-8">
+          <div className="p-5 sm:p-6">
             <h3 className="font-mono text-[10px] font-normal tracking-[0.12em] text-[#767E87]">
               01 // PROYEK
             </h3>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
               <BrandMark size={26} />
               <span className="font-display text-[17px] font-bold tracking-[-0.03em] text-[#F5F4EE]">
                 {brandName}
@@ -99,21 +95,21 @@ export function FinalActionFooterSection({
                 {brandBadge}
               </span>
             </div>
-            <p className="mt-3 font-sans text-[13px] leading-[1.6] text-[#A3AAB2]">
+            <p className="mt-3 font-sans text-[12.5px] leading-[1.5] text-[#A3AAB2]">
               {closing.tagline}
             </p>
           </div>
 
-          <div className="p-6 sm:p-8">
+          <div className="p-5 sm:p-6">
             <h3 className="font-mono text-[10px] font-normal tracking-[0.12em] text-[#767E87]">
               02 // RUTE APLIKASI
             </h3>
-            <ul className="mt-2 space-y-0.5 font-mono text-[12px]">
-              {closing.routes.map((route) => (
+            <ul className="mt-1 font-mono text-[12px]">
+              {closing.routes.slice(0, 4).map((route) => (
                 <li key={route.href}>
                   <Link
                     href={route.href}
-                    className="lk-focus-ring inline-flex min-h-[44px] items-center text-[#F5F4EE] transition-colors hover:text-[#CCFF00]"
+                    className="lk-focus-ring inline-flex min-h-[40px] items-center text-[#F5F4EE] transition-colors hover:text-[#CCFF00]"
                   >
                     - {route.label}
                   </Link>
@@ -122,30 +118,30 @@ export function FinalActionFooterSection({
             </ul>
           </div>
 
-          <div className="p-6 sm:p-8">
+          <div className="p-5 sm:p-6">
             <h3 className="font-mono text-[10px] font-normal tracking-[0.12em] text-[#767E87]">
               03 // ARSITEKTUR &amp; KEAMANAN
             </h3>
-            <ul className="mt-4 space-y-2 font-sans text-[13px] text-[#F5F4EE]/90">
-              {closing.architectureHighlights.map((item) => (
+            <ul className="mt-3 space-y-1.5 font-sans text-[12.5px] leading-[1.5] text-[#F5F4EE]/90">
+              {closing.architectureHighlights.slice(0, 4).map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
 
-          <div className="p-6 sm:p-8">
+          <div className="p-5 sm:p-6">
             <h3 className="font-mono text-[10px] font-normal tracking-[0.12em] text-[#767E87]">
               04 // BATASAN JUJUR MVP
             </h3>
-            <ul className="mt-4 space-y-2 font-sans text-[13px] text-[#A3AAB2]">
-              {closing.honestMvpLimits.map((item) => (
+            <ul className="mt-3 space-y-1.5 font-sans text-[12.5px] leading-[1.5] text-[#A3AAB2]">
+              {closing.honestMvpLimits.slice(0, 4).map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-[11px] text-[#767E87] sm:px-8">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-[10.5px] text-[#767E87] sm:px-8">
           <span>{closing.bottomLeft}</span>
           <span>{closing.bottomRight}</span>
         </div>

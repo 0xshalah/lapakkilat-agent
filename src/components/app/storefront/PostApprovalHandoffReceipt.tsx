@@ -88,60 +88,57 @@ export function PostApprovalHandoffReceipt({
       data-polarity="light"
       className="min-h-screen bg-[#F5F4EE] text-[#0C0E10] font-sans flex flex-col"
     >
-      <header className="border-b border-[#DCDAD0] px-4 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <header className="border-b border-[#DCDAD0] px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <img
             src="/assets/svg/lapakkilat-lockup-horizontal-light.svg"
             alt="LapakKilat AGENT"
-            width={140}
-            height={28}
-            className="h-7 w-auto"
+            width={120}
+            height={24}
+            className="h-6 w-auto shrink-0"
           />
-          <span className="text-[#DCDAD0] font-mono" aria-hidden="true">
-            |
-          </span>
-          <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#5A626B]">
-            / KONFIRMASI TRANSAKSI // {handoff.storefrontTitle}
+          <span className="min-w-0 font-mono text-[10px] uppercase tracking-[0.08em] text-[#5A626B] break-words">
+            STRUK // {handoff.storefrontTitle}
           </span>
         </div>
 
         <span
           role="status"
-          className="bg-[#087A42] text-[#FFFFFF] font-mono text-xs font-semibold uppercase tracking-[0.08em] px-3 py-1.5"
+          className="bg-[#087A42] px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FFFFFF]"
         >
-          STATUS: APPROVED BY SELLER (HITL)
+          DISETUJUI PENJUAL
         </span>
       </header>
 
-      <main className="flex-1 flex items-center justify-center p-4 lg:p-10">
-        <article className="w-full max-w-5xl bg-[#FFFFFF] border border-[#DCDAD0] border-t-4 border-t-[#087A42]">
-          <div className="p-6 lg:p-8 border-b border-[#DCDAD0] flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="font-mono text-xs text-[#5A626B] uppercase tracking-[0.08em]">
-                [ DEAL DISETUJUI PENJUAL // STOK TERKUNCI ATOMIK ]
+      <main className="flex-1 w-full max-w-5xl mx-auto p-4 lg:p-8">
+        <article className="bg-[#FFFFFF] border border-[#DCDAD0] border-t-4 border-t-[#087A42]">
+          <div className="border-b border-[#DCDAD0] p-4 lg:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#5A626B]">
+                STRUK DEAL // STOK TERKUNCI
               </div>
-              <h1 className="text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-[#0C0E10]">
-                Deal Disetujui. Stok Dikunci untuk Anda.
+              <h1 className="text-xl lg:text-2xl font-bold tracking-[-0.02em] break-words">
+                DEAL DISETUJUI
               </h1>
             </div>
 
-            <div className="bg-[#0C0E10] text-[#FFFFFF] px-5 py-3.5 text-center shrink-0">
+            <div className="shrink-0 bg-[#0C0E10] px-4 py-2.5 text-center text-[#FFFFFF]">
               <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A3AAB2]">
                 KODE BOOKING
               </div>
-              <div className="font-mono text-xl lg:text-2xl font-bold tracking-[0.08em] mt-0.5 lk-tabular">
+              <div className="mt-0.5 font-mono text-lg lg:text-xl font-bold tracking-[0.08em] lk-tabular">
                 {handoff.bookingCode}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#DCDAD0]">
-            <section className="p-6 lg:p-8 space-y-5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#0C0E10]">
-                01 // RINGKASAN KESEPAKATAN &amp; JADWAL COD
+            <section className="p-4 lg:p-6 space-y-4">
+              <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#0C0E10]">
+                01 // RINCIAN
               </h2>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2">
                 {handoff.itemThumbnails.map((thumb) => (
                   <img
                     key={thumb.id}
@@ -150,83 +147,98 @@ export function PostApprovalHandoffReceipt({
                     width={640}
                     height={640}
                     loading="lazy"
-                    className="w-20 h-20 object-cover border border-[#DCDAD0] bg-[#ECEAE2]"
+                    className="w-16 h-16 object-cover border border-[#DCDAD0] bg-[#ECEAE2]"
                   />
                 ))}
               </div>
 
-              <dl className="divide-y divide-[#DCDAD0] font-mono text-xs lk-tabular">
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">ITEM:</dt>
-                  <dd className="text-right font-semibold text-[#0C0E10]">{handoff.targetLabel}</dd>
+              <dl className="divide-y divide-[#DCDAD0] font-mono text-[11px] lk-tabular">
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">ITEM</dt>
+                  <dd className="min-w-0 text-right font-semibold text-[#0C0E10] break-words">
+                    {handoff.targetLabel}
+                  </dd>
                 </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">HARGA SEPAKAT FINAL:</dt>
-                  <dd className="text-right font-bold text-[#0C0E10]">
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">HARGA</dt>
+                  <dd className="min-w-0 text-right font-bold text-[#0C0E10]">
                     {formatIdr(handoff.agreedPriceIdr)}
                   </dd>
                 </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">PENGHEMATAN BUNDEL:</dt>
-                  <dd className="text-right font-semibold text-[#087A42]">
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">HEMAT</dt>
+                  <dd className="min-w-0 text-right font-semibold text-[#087A42]">
                     {formatIdr(handoff.savingsIdr)}
                   </dd>
                 </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">PEMBELI:</dt>
-                  <dd className="text-right text-[#0C0E10]">
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">PEMBELI</dt>
+                  <dd className="min-w-0 text-right text-[#0C0E10] break-words">
                     {handoff.buyerName} ({handoff.buyerPhoneMasked})
                   </dd>
                 </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">JADWAL SERAH TERIMA:</dt>
-                  <dd className="text-right text-[#0C0E10]">{handoff.pickupScheduleLabel}</dd>
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">AMBIL</dt>
+                  <dd className="min-w-0 text-right text-[#0C0E10] break-words">
+                    {handoff.pickupScheduleLabel}
+                  </dd>
                 </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">TITIK COD:</dt>
-                  <dd className="text-right text-[#0C0E10]">{handoff.codLocation}</dd>
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">LOKASI</dt>
+                  <dd className="min-w-0 text-right text-[#0C0E10] break-words">
+                    {handoff.codLocation}
+                  </dd>
                 </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">DISETUJUI PADA:</dt>
-                  <dd className="text-right text-[#0C0E10]">{formatDateTime(handoff.approvedAt)}</dd>
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">DISETUJUI</dt>
+                  <dd className="min-w-0 text-right text-[#0C0E10]">
+                    {formatDateTime(handoff.approvedAt)}
+                  </dd>
                 </div>
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A626B]">MASA BERLAKU DEAL:</dt>
-                  <dd className="text-right text-[#0C0E10]">{formatDateTime(handoff.expiresAt)}</dd>
+                <div className="flex items-start justify-between gap-3 py-2">
+                  <dt className="shrink-0 text-[#5A626B]">BERLAKU</dt>
+                  <dd className="min-w-0 text-right text-[#0C0E10]">
+                    {formatDateTime(handoff.expiresAt)}
+                  </dd>
                 </div>
               </dl>
 
-              <div className="font-mono text-[11px] text-[#5A626B]">
-                [ STATUS STOK: LOCKED ATOMICALLY // VERSION v{handoff.lockVersion} ]
+              <div className="font-mono text-[10px] text-[#5A626B]">
+                STOK TERKUNCI // V{handoff.lockVersion}
               </div>
             </section>
 
-            <section className="p-6 lg:p-8 flex flex-col justify-between gap-5">
-              <div className="space-y-4">
-                <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#0C0E10]">
-                  02 // INSTRUKSI PEMBAYARAN &amp; HANDOFF
-                </h2>
+            <section className="p-4 lg:p-6 flex flex-col gap-4">
+              <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#0C0E10]">
+                02 // BAYAR &amp; AMBIL
+              </h2>
 
-                <div className="border border-[#DCDAD0] bg-[#F5F4EE] p-5 flex flex-col items-center text-center gap-3">
-                  <img
-                    src={qrisSvgSrc}
-                    alt="Simulasi QRIS Penjual"
-                    width={160}
-                    height={160}
-                    className="w-40 h-40 border border-[#DCDAD0] bg-[#FFFFFF]"
-                  />
-                  <div className="font-mono text-xs text-[#5A626B]">
-                    SIMULASI QRIS PENJUAL (MVP DEMO)
-                  </div>
-                  <div className="font-mono text-base font-bold text-[#0C0E10] lk-tabular">
-                    TOTAL: {formatIdr(handoff.agreedPriceIdr)}
-                  </div>
+              <div className="border border-[#DCDAD0] bg-[#F5F4EE] p-4 flex flex-col items-center gap-2 text-center">
+                <img
+                  src={qrisSvgSrc}
+                  alt="Simulasi QRIS Penjual"
+                  width={160}
+                  height={160}
+                  className="w-36 h-36 border border-[#DCDAD0] bg-[#FFFFFF]"
+                />
+                <div className="font-mono text-[10px] uppercase text-[#5A626B]">
+                  SIMULASI QRIS // DEMO
+                </div>
+                <div className="font-mono text-base font-bold text-[#0C0E10] lk-tabular">
+                  TOTAL {formatIdr(handoff.agreedPriceIdr)}
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <label className="flex items-center justify-center w-full min-h-[44px] text-center cursor-pointer border border-[#0C0E10] px-3 py-2.5 font-mono text-xs font-semibold text-[#0C0E10] hover:bg-[#F5F4EE] lk-focus-light">
-                  {proofFileName ? `Bukti Dipilih: ${proofFileName}` : "Pilih Bukti Transfer (Opsional)"}
+              <div className="space-y-0.5 font-mono text-[11px] leading-snug text-[#0C0E10]">
+                <p>Scan QRIS atau bayar tunai.</p>
+                <p>Tunjukkan kode booking.</p>
+              </div>
+
+              <div className="space-y-2">
+                <label className="flex min-h-[44px] w-full cursor-pointer items-center justify-center border border-[#0C0E10] px-3 font-mono text-xs font-semibold text-[#0C0E10] hover:bg-[#F5F4EE] lk-focus-light">
+                  <span className="min-w-0 truncate">
+                    {proofFileName ? `Bukti: ${proofFileName}` : "Pilih Bukti Transfer"}
+                  </span>
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
@@ -242,20 +254,20 @@ export function PostApprovalHandoffReceipt({
                 )}
 
                 {proofPreviewUrl && (
-                  <div className="border border-[#DCDAD0] bg-[#F5F4EE] p-3 flex items-center gap-3">
+                  <div className="flex items-center gap-2.5 border border-[#DCDAD0] bg-[#F5F4EE] p-2.5">
                     <img
                       src={proofPreviewUrl}
                       alt="Pratinjau bukti transfer"
                       width={160}
                       height={160}
-                      className="w-20 h-20 object-cover border border-[#DCDAD0] bg-[#FFFFFF]"
+                      className="w-16 h-16 shrink-0 object-cover border border-[#DCDAD0] bg-[#FFFFFF]"
                     />
-                    <div className="space-y-1">
-                      <div className="font-mono text-[11px] font-semibold text-[#0C0E10]">
-                        TIDAK DIUNGGAH (demo)
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-mono text-[10px] font-semibold uppercase text-[#0C0E10]">
+                        TIDAK DIUNGGAH
                       </div>
-                      <p className="font-mono text-[10px] text-[#5A626B] leading-relaxed">
-                        Pratinjau hanya di browser ini. Tidak ada file yang dikirim ke server.
+                      <p className="font-mono text-[10px] text-[#5A626B]">
+                        Pratinjau di browser saja.
                       </p>
                     </div>
                   </div>
@@ -265,22 +277,18 @@ export function PostApprovalHandoffReceipt({
                   href={handoff.sellerWhatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center w-full min-h-[44px] text-center bg-[#087A42] text-[#FFFFFF] px-3 py-3 font-mono text-xs font-bold uppercase tracking-[0.08em] hover:brightness-95 lk-focus-light"
+                  className="flex min-h-[44px] w-full items-center justify-center bg-[#087A42] px-3 text-center font-mono text-xs font-bold uppercase tracking-[0.06em] text-[#FFFFFF] hover:brightness-95 lk-focus-light"
                 >
-                  Konfirmasi ke WhatsApp Penjual -&gt;
+                  Konfirmasi via WhatsApp
                 </a>
-
-                <p className="font-mono text-[11px] text-[#5A626B]">
-                  * Tunjukkan Kode Booking {handoff.bookingCode} saat serah terima barang di lokasi.
-                </p>
 
                 {onBackToStorefront && (
                   <button
                     type="button"
                     onClick={onBackToStorefront}
-                    className="min-h-[44px] font-mono text-xs underline text-[#5A626B] hover:text-[#0C0E10] lk-focus-light"
+                    className="min-h-[44px] w-full border border-[#DCDAD0] bg-[#F5F4EE] px-3 font-mono text-xs font-semibold text-[#5A626B] hover:text-[#0C0E10] lk-focus-light"
                   >
-                    &lt;- Kembali ke Etalase /s/{handoff.storefrontSlug}
+                    &lt;- Etalase
                   </button>
                 )}
               </div>
@@ -289,12 +297,9 @@ export function PostApprovalHandoffReceipt({
         </article>
       </main>
 
-      <footer className="border-t border-[#DCDAD0] px-4 lg:px-8 py-3 font-mono text-[11px] text-[#5A626B] flex flex-wrap justify-between gap-2">
-        <span>
-          SIMULATED QRIS &amp; COD HANDOFF // ATOMIC STOCK LOCK v{handoff.lockVersion} // ZERO LOGIN
-          BUYER
-        </span>
-        <span>LAPAKKILAT AGENT // {handoff.storefrontTitle}</span>
+      <footer className="border-t border-[#DCDAD0] px-4 lg:px-8 py-3 font-mono text-[10px] text-[#5A626B] flex flex-wrap justify-between gap-2">
+        <span>LAPAKKILAT // {handoff.storefrontSlug}</span>
+        <span>ZERO LOGIN // COD</span>
       </footer>
     </div>
   );

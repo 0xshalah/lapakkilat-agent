@@ -32,7 +32,7 @@ export function SectionHeading({
 
       <h2
         id={headingId}
-        className="mt-3 font-display text-[32px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F5F4EE] sm:text-[42px]"
+        className="mt-3 font-display text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#F5F4EE] sm:text-[44px]"
       >
         {headlinePrefix}
         <span className={accentBlock ? "mt-1 block text-[#CCFF00]" : "text-[#CCFF00]"}>
@@ -41,7 +41,9 @@ export function SectionHeading({
       </h2>
 
       {subheadline ? (
-        <p className="mt-3 max-w-[68ch] font-sans text-[15px] text-[#A3AAB2]">{subheadline}</p>
+        <p className="mt-3 max-w-[56ch] font-sans text-[15px] leading-[1.6] text-[#A3AAB2]">
+          {subheadline}
+        </p>
       ) : null}
     </div>
   );

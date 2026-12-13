@@ -65,7 +65,7 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-gpu"],
 });
 
-const routes = ["/", "/demo/split/"];
+const routes = ["/", "/judge/", "/demo/split/"];
 const viewports = [
   { name: "280", width: 280, height: 653 },
   { name: "320", width: 320, height: 568 },

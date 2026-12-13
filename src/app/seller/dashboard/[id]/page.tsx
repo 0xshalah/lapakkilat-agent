@@ -66,17 +66,19 @@ export default async function SellerDashboardPage({ params }: SellerDashboardPag
             <h1 className="text-[#F5F4EE] uppercase tracking-[0.12em]">
               ANTREAN HITL KOSONG
             </h1>
-            <p className="text-[#8B929A]">
-              Belum ada deal yang menunggu persetujuan penjual. Target dana{" "}
-              <strong className="text-[#F5F4EE]">
-                {formatIdr(campaign.revenueTargetIdr)}
-              </strong>{" "}
-              dengan sisa waktu{" "}
-              <strong className="text-[#F5F4EE]">
-                {formatHoursLabel(campaign.hoursRemaining)}
-              </strong>{" "}
-              tetap berjalan di etalase publik.
-            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[#8B929A] lk-tabular">
+              <span>
+                TARGET{" "}
+                <strong className="text-[#F5F4EE]">{formatIdr(campaign.revenueTargetIdr)}</strong>
+              </span>
+              <span>
+                SISA{" "}
+                <strong className="text-[#F5F4EE]">
+                  {formatHoursLabel(campaign.hoursRemaining)}
+                </strong>
+              </span>
+            </div>
+            <p className="text-[#8B929A]">ETALASE PUBLIK TETAP BERJALAN</p>
             <a
               href={`/s/${id}`}
               className="inline-flex items-center bg-[#CCFF00] text-[#0C0E10] font-bold uppercase tracking-[0.08em] min-h-[44px] px-4 py-2 lk-focus-dark"

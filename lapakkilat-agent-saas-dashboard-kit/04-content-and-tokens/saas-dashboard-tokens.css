@@ -1,0 +1,33 @@
+/* LapakKilat-Agent Modern Dark SaaS Dashboard Tokens (Linear/Vercel Scannability)
+ * Hard Rules: 0 pill/capsule radii, 0 purple gradients, 0 neon glow, 0 em/en dashes
+ */
+:root {
+  --lk-saas-canvas: #0C0E10;
+  --lk-saas-sidebar: #0F1216;
+  --lk-saas-card: #121519;
+  --lk-saas-hover: #181C22;
+  --lk-saas-border: #24282E;
+  --lk-saas-border-strong: #363C44;
+
+  --lk-saas-ink: #F5F4EE;
+  --lk-saas-muted: #8B929A;
+  --lk-saas-subtle: #666E77;
+
+  --lk-saas-volt: #CCFF00;
+  --lk-saas-volt-hover: #D9FF3D;
+  --lk-saas-amber: #F59E0B;
+  --lk-saas-red: #E5484D;
+  --lk-saas-emerald: #10B981;
+
+  --lk-radius-card: 2px;
+  --lk-radius-control: 2px;
+}
+
+.lk-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.lk-saas-focus:focus-visible {
+  outline: 2px solid var(--lk-saas-volt);
+  outline-offset: 2px;
+}

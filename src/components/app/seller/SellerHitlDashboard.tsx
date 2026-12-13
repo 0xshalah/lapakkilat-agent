@@ -392,14 +392,14 @@ export function SellerHitlDashboard({
     : pendingDeal.status === "APPROVED"
       ? "Stok Terkunci [SOLD]"
       : isDemoMode
-        ? "Setujui Deal (Simulasi Demo)"
+        ? "Setujui Deal [Demo]"
         : "Setujui Deal & Kunci Stok";
 
   return (
     <div className="min-h-screen bg-[#0C0E10] text-[#F5F4EE] font-sans flex flex-col">
       {/* Top Bar */}
       <header className="border-b border-[#24282E] px-4 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 min-w-0">
           <img
             src="/assets/svg/lapakkilat-lockup-horizontal-dark.svg" width={600} height={120}
             alt="LapakKilat AGENT"
@@ -408,8 +408,8 @@ export function SellerHitlDashboard({
           <span className="text-[#24282E] font-mono" aria-hidden="true">
             |
           </span>
-          <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8B929A] break-all">
-            / SELLER HITL COMMAND CENTER // {slug}
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8B929A] break-all min-w-0">
+            / HITL COMMAND CENTER // {slug}
           </span>
         </div>
 
@@ -432,7 +432,7 @@ export function SellerHitlDashboard({
           role="status"
           className="border-b border-[#F59E0B] bg-[#1B1710] px-4 lg:px-8 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F59E0B]"
         >
-          MODE DEMO LOKAL (tanpa backend) // PERSETUJUAN DAN PENERAPAN BUNDEL HANYA SIMULASI UI, TIDAK ADA STOK YANG TERKUNCI DI SERVER
+          MODE DEMO LOKAL // TIDAK ADA STOK TERKUNCI DI SERVER
         </div>
       )}
 
@@ -440,28 +440,31 @@ export function SellerHitlDashboard({
       <main className="flex-1 p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         {/* PANEL 01: Revenue Target & Clearance Countdown */}
         <section className="border border-[#24282E] bg-[#121519] p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h1 className="font-mono text-xs uppercase tracking-[0.12em] text-[#F5F4EE] flex items-center gap-2">
               <span className="w-2 h-2 bg-[#CCFF00] inline-block" aria-hidden="true" />
-              01 // REVENUE TARGET &amp; CLEARANCE COUNTDOWN
+              01 TARGET &amp; WAKTU
             </h1>
             <button
               type="button"
               onClick={() => setHoursRemaining((current) => (current <= 24 ? initialHoursRemaining : 23.3))}
               className="border border-[#24282E] hover:border-[#CCFF00] min-h-[44px] px-2 py-0.5 font-mono text-[10px] uppercase text-[#8B929A] hover:text-[#CCFF00] lk-focus-dark"
             >
-              SIMULASI: {hoursRemaining <= 24 ? "<= 24J (URGENT)" : "> 24J (NORMAL)"}
+              SIMULASI {hoursRemaining <= 24 ? "<=24J" : ">24J"}
             </button>
           </div>
 
           <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 lk-tabular">
-              <div className="font-mono text-xl lg:text-2xl font-bold text-[#F5F4EE]">
-                TERKUMPUL: {formatIdr(collectedIdr)}{" "}
-                <span className="text-sm font-normal text-[#8B929A]">
-                  / {formatIdr(revenueTargetIdr)}
-                </span>
-              </div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8B929A]">
+              TERKUMPUL
+            </div>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 lk-tabular">
+              <span className="font-mono text-2xl font-bold text-[#F5F4EE] break-all">
+                {formatIdr(collectedIdr)}
+              </span>
+              <span className="font-mono text-sm text-[#8B929A] break-all">
+                / {formatIdr(revenueTargetIdr)}
+              </span>
               <span className="font-mono text-sm font-bold text-[#CCFF00]">({progressPct}%)</span>
             </div>
 
@@ -486,21 +489,19 @@ export function SellerHitlDashboard({
               ))}
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-[#8B929A] lk-tabular">
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase text-[#8B929A] lk-tabular">
               <span>
-                REVENUE GAP:{" "}
+                GAP{" "}
                 <strong className="text-[#F5F4EE]">{formatIdr(revenueGapIdr)}</strong>
               </span>
-              <span aria-hidden="true">|</span>
               <span>
-                STOK TERSEDIA:{" "}
+                STOK{" "}
                 <strong className="text-[#F5F4EE]">
-                  {availableCount} / {items.length}
+                  {availableCount}/{items.length}
                 </strong>
               </span>
-              <span aria-hidden="true">|</span>
               <span>
-                SISA WAKTU:{" "}
+                SISA{" "}
                 <strong className="text-[#F5F4EE]">{formatHoursLabel(hoursRemaining)}</strong>
               </span>
             </div>
@@ -508,8 +509,8 @@ export function SellerHitlDashboard({
 
           <div className="border border-[#F59E0B]/60 bg-[#1B1710] px-3 py-2 font-mono text-[11px] text-[#F59E0B]">
             {hoursRemaining <= 24
-              ? "MODE URGENT <= 24J AKTIF: BOBOT KECEPATAN COD NAIK KE 40%"
-              : "MODE NORMAL > 24J: BOBOT HARGA 55% | KECEPATAN COD 20%"}
+              ? "URGENT <=24J // BOBOT COD 40%"
+              : "NORMAL >24J // HARGA 55% / COD 20%"}
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
@@ -528,7 +529,7 @@ export function SellerHitlDashboard({
                   }
                 >
                   [{item.status}
-                  {isDemoMode && item.status === "SOLD" ? " // SIMULASI DEMO" : ""}]
+                  {isDemoMode && item.status === "SOLD" ? " // DEMO" : ""}]
                 </div>
               </div>
             ))}
@@ -541,32 +542,38 @@ export function SellerHitlDashboard({
             canAct ? "border-[#F59E0B] bg-[#121519]" : "border-[#24282E] bg-[#121519]"
           }`}
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#F5F4EE] flex items-center gap-2">
               <span className="w-2 h-2 bg-[#F59E0B] inline-block" aria-hidden="true" />
-              02 // HITL DEAL APPROVAL QUEUE [{canAct ? "1 PENDING" : "0 PENDING"}]
+              02 PERSETUJUAN HITL
             </h2>
             <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#F59E0B] text-[#0C0E10]">
-              {canAct ? "1 ACTION REQUIRED" : pendingDeal.status}
+              {canAct ? "1 PERLU AKSI" : pendingDeal.status}
             </span>
           </div>
 
           <div className="border border-[#24282E] bg-[#0C0E10] p-4 font-mono text-xs space-y-2 lk-tabular">
-            <div className="text-[#F5F4EE] font-bold tracking-[0.06em] break-all">
+            <div className="text-[#8B929A] text-[10px] uppercase break-all">
               {pendingDeal.status} // BOOKING {pendingDeal.bookingCode}
             </div>
-            <div className="text-[#F5F4EE]">
-              {pendingDeal.buyerName} ({pendingDeal.buyerPhoneMasked}) | {pendingDeal.targetLabel}
+            <div className="text-[#F5F4EE] text-sm font-bold break-all">
+              {pendingDeal.buyerName}{" "}
+              <span className="text-[11px] font-normal text-[#8B929A]">
+                {pendingDeal.buyerPhoneMasked}
+              </span>
             </div>
+            <div className="text-[11px] text-[#8B929A] break-all">{pendingDeal.targetLabel}</div>
             <div className="text-[#8B929A]">
-              Harga Sepakat:{" "}
-              <strong className="text-[#F5F4EE]">{formatIdr(pendingDeal.agreedPriceIdr)}</strong>{" "}
-              (Pajang {formatIdr(pendingDeal.displaySumIdr)})
+              HARGA{" "}
+              <strong className="text-lg text-[#F5F4EE]">{formatIdr(pendingDeal.agreedPriceIdr)}</strong>
             </div>
-            <div className="text-[#CCFF00]">
-              Margin di Atas Floor: +{formatIdr(pendingDeal.marginAboveFloorIdr)} [AMAN // PRIVATE]
+            <div className="text-[11px] text-[#8B929A] break-all">
+              PAJANG {formatIdr(pendingDeal.displaySumIdr)} // TARGET {formatIdr(revenueTargetIdr)}
             </div>
-            <div className="text-[#8B929A]">Jadwal: {pendingDeal.pickupLabel}</div>
+            <div className="text-[#CCFF00] text-[11px]">
+              MARGIN +{formatIdr(pendingDeal.marginAboveFloorIdr)} [PRIVATE]
+            </div>
+            <div className="text-[11px] text-[#8B929A]">JADWAL {pendingDeal.pickupLabel}</div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
@@ -584,7 +591,7 @@ export function SellerHitlDashboard({
               onClick={handleRejectDeal}
               className="border border-[#24282E] hover:border-[#F5F4EE] disabled:opacity-40 disabled:cursor-not-allowed text-[#F5F4EE] uppercase tracking-[0.06em] min-h-[44px] py-3 px-4 lk-focus-dark"
             >
-              {rejecting ? "MENOLAK..." : "Tolak / Kembalikan ke Antrean"}
+              {rejecting ? "MENOLAK..." : "Tolak / Antrekan"}
             </button>
           </div>
 
@@ -608,24 +615,22 @@ export function SellerHitlDashboard({
               className="border border-[#CCFF00] bg-[#0C0E10] p-3 font-mono text-[11px] space-y-1"
             >
               <div className="text-[#CCFF00] font-bold break-all">
-                {isDemoMode ? "SIMULASI HANDOFF // " : "HANDOFF ACCEPTED // "}
+                {isDemoMode ? "SIMULASI HANDOFF // " : "HANDOFF // "}
                 BOOKING {handoffSummary?.bookingCode ?? pendingDeal.bookingCode}
               </div>
-              <div className="text-[#F5F4EE]">
-                DEAL {pendingDeal.dealId} TERKUNCI ATOMIK // LOCK VERSION{" "}
-                {handoffSummary?.lockVersion ?? "TIDAK ADA DATA BACKEND"}
+              <div className="text-[#F5F4EE] break-all">
+                DEAL {pendingDeal.dealId} // LOCK VERSION{" "}
+                {handoffSummary?.lockVersion ?? "TANPA DATA BACKEND"}
               </div>
-              <div className="text-[#8B929A]">
-                ETALASE /s/{handoffSummary?.storefrontSlug ?? slug} | PICKUP{" "}
+              <div className="text-[#8B929A] break-all">
+                /s/{handoffSummary?.storefrontSlug ?? slug} // PICKUP{" "}
                 {handoffSummary?.pickupScheduleLabel ?? pendingDeal.pickupLabel}
               </div>
-              <div className="text-[#8B929A]">
-                WAKTU PERSETUJUAN: {handoffSummary?.approvedAt ?? "TIDAK ADA DATA BACKEND"}
+              <div className="text-[#8B929A] break-all">
+                DISETUJUI {handoffSummary?.approvedAt ?? "TANPA DATA BACKEND"}
               </div>
               {isDemoMode && (
-                <div className="text-[#F59E0B]">
-                  MODE DEMO LOKAL: HANDOFF DI ATAS TIDAK BERASAL DARI SERVER.
-                </div>
+                <div className="text-[#F59E0B]">DEMO // HANDOFF TIDAK DARI SERVER</div>
               )}
             </div>
           )}
@@ -636,13 +641,13 @@ export function SellerHitlDashboard({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#F5F4EE] flex items-center gap-2">
               <span className="w-2 h-2 bg-[#CCFF00] inline-block" aria-hidden="true" />
-              03 // LIVE MULTI-BUYER AUCTION MONITOR
+              03 MONITOR TAWARAN
             </h2>
-            <span className="font-mono text-[10px] text-[#8B929A]">
-              WEIGHTS:{" "}
+            <span className="font-mono text-[10px] uppercase text-[#8B929A]">
+              BOBOT{" "}
               {hoursRemaining <= 24
-                ? "35% PRICE / 40% SPEED / 15% METHOD / 10% BUNDLE"
-                : "55% PRICE / 20% SPEED / 15% METHOD / 10% BUNDLE"}
+                ? "35 HARGA / 40 CEPAT / 15 METODE / 10 BUNDEL"
+                : "55 HARGA / 20 CEPAT / 15 METODE / 10 BUNDEL"}
             </span>
           </div>
 
@@ -654,11 +659,11 @@ export function SellerHitlDashboard({
               </caption>
               <thead>
                 <tr className="border-b border-[#24282E] bg-[#0C0E10] text-[10px] text-[#8B929A] uppercase">
-                  <th scope="col" className="p-2.5">RANK</th>
-                  <th scope="col" className="p-2.5">BUYER</th>
-                  <th scope="col" className="p-2.5">OFFER</th>
-                  <th scope="col" className="p-2.5">SCHEDULE</th>
-                  <th scope="col" className="p-2.5">SCORE</th>
+                  <th scope="col" className="p-2.5">#</th>
+                  <th scope="col" className="p-2.5">PEMBELI</th>
+                  <th scope="col" className="p-2.5">TAWAR</th>
+                  <th scope="col" className="p-2.5">JADWAL</th>
+                  <th scope="col" className="p-2.5">SKOR</th>
                   <th scope="col" className="p-2.5">STATUS</th>
                 </tr>
               </thead>
@@ -701,19 +706,24 @@ export function SellerHitlDashboard({
         <section className="border border-[#24282E] bg-[#121519] p-5 flex flex-col justify-between gap-4">
           <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#F5F4EE] flex items-center gap-2">
             <span className="w-2 h-2 bg-[#CCFF00] inline-block" aria-hidden="true" />
-            04 // DYNAMIC BUNDLE RE-ROUTING &amp; AUTO-PITCH
+            04 BUNDEL &amp; AUTO-PITCH
           </h2>
 
           <div className="border border-[#24282E] border-l-4 border-l-[#CCFF00] bg-[#0C0E10] p-4 font-mono text-xs space-y-2">
-            <div className="text-[#CCFF00] font-bold break-all">
-              PROPOSED_REROUTE // recalculate_remaining_bundles()
-            </div>
+            <div className="text-[10px] text-[#8B929A] uppercase">USULAN BUNDEL</div>
             {rerouteSuggestion ? (
               <>
-                <div className="text-[#F5F4EE]">
-                  Sisa Gap {formatIdr(revenueGapIdr)} -&gt; {rerouteSuggestion.name}:{" "}
-                  <strong>{formatIdr(rerouteSuggestion.bundlePriceIdr)}</strong> (Hemat{" "}
-                  {formatIdr(rerouteSuggestion.savingsIdr)})
+                <div className="text-[#F5F4EE] break-all">{rerouteSuggestion.name}</div>
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <strong className="text-lg text-[#CCFF00] lk-tabular">
+                    {formatIdr(rerouteSuggestion.bundlePriceIdr)}
+                  </strong>
+                  <span className="text-[11px] text-[#8B929A] lk-tabular">
+                    HEMAT {formatIdr(rerouteSuggestion.savingsIdr)}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[#8B929A] lk-tabular">
+                  GAP {formatIdr(revenueGapIdr)}
                 </div>
                 <button
                   type="button"
@@ -724,22 +734,20 @@ export function SellerHitlDashboard({
                   {applyingReroute
                     ? "MENERAPKAN..."
                     : rerouteApplied
-                      ? "Bundel Aktif di Etalase [OK]"
+                      ? "Bundel Aktif [OK]"
                       : onApplyReroute
-                        ? "Terapkan ke Etalase 1-Klik"
-                        : "Terapkan ke Etalase (Simulasi Demo)"}
+                        ? "Terapkan ke Etalase"
+                        : "Terapkan [Demo]"}
                 </button>
               </>
             ) : (
-              <div className="text-[#8B929A]">
-                Stok tersedia kurang dari 2 item untuk rakit bundel baru.
-              </div>
+              <div className="text-[#8B929A]">BUTUH MINIMAL 2 ITEM</div>
             )}
           </div>
 
           <div className="border border-[#24282E] bg-[#0C0E10] p-3.5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-              <span className="text-[#8B929A] uppercase">AUTO-PITCH SIAP SEBAR:</span>
+              <span className="text-[#8B929A] uppercase">AUTO-PITCH</span>
               <div className="flex flex-wrap gap-1.5">
                 {(["wa_group", "ig_story", "forum_local"] as const).map((channel) => (
                   <button
@@ -778,17 +786,17 @@ export function SellerHitlDashboard({
                 className="border border-[#24282E] hover:border-[#CCFF00] min-h-[44px] px-3 py-1.5 font-mono text-[11px] uppercase text-[#F5F4EE] lk-focus-dark"
               >
                 {copyState === "copied"
-                  ? "Tersalin ke Clipboard [OK]"
+                  ? "Tersalin [OK]"
                   : copyState === "error"
-                    ? "Salin Gagal // Salin Manual"
-                    : "Salin Teks Auto-Pitch"}
+                    ? "Salin Gagal // Manual"
+                    : "Salin Auto-Pitch"}
               </button>
               <span aria-live="polite" className="font-mono text-[10px] text-[#8B929A]">
                 {copyState === "error"
-                  ? "IZIN CLIPBOARD DITOLAK. BLOK TEKS DI ATAS LALU SALIN MANUAL."
+                  ? "CLIPBOARD DITOLAK // BLOK TEKS DI ATAS"
                   : copyState === "copied"
-                    ? "TEKS ADA DI CLIPBOARD."
-                    : "TOMBOL MENYALIN KE CLIPBOARD PERAMBAN."}
+                    ? "TERSALIN"
+                    : ""}
               </span>
             </div>
           </div>
@@ -798,8 +806,8 @@ export function SellerHitlDashboard({
       <footer className="border-t border-[#24282E] px-4 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#8B929A]">
         <span>
           {isDemoMode
-            ? "MODE DEMO LOKAL: TIDAK ADA COOKIE AUTH ATAU LOCK SERVER YANG AKTIF"
-            : "SIGNED HttpOnly SELLER AUTH | ATOMIC LOCK items.version | HITL SAFETY ENFORCED"}
+            ? "DEMO // TANPA AUTH & LOCK SERVER"
+            : "AUTH HttpOnly | LOCK items.version | HITL AKTIF"}
         </span>
         <span>LAPAKKILAT-AGENT // COMMAND CENTER</span>
       </footer>

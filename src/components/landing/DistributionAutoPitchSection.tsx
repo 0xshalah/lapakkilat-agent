@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 
@@ -14,6 +15,16 @@ interface DistributionAutoPitchSectionProps {
 interface CopyFeedback {
   id: string;
   ok: boolean;
+}
+
+/** "TARGET Rp 8.500.000 | 24 JAM" renders as a big figure plus a small timing suffix. */
+function splitMetric(metric: string) {
+  const separator = metric.indexOf("|");
+  if (separator === -1) return { primary: metric.trim(), suffix: "" };
+  return {
+    primary: metric.slice(0, separator).trim(),
+    suffix: metric.slice(separator + 1).trim(),
+  };
 }
 
 export function DistributionAutoPitchSection({ distribution }: DistributionAutoPitchSectionProps) {
@@ -104,33 +115,48 @@ export function DistributionAutoPitchSection({ distribution }: DistributionAutoP
 
         {/* 3 Real-World Target Customer Cards */}
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {distribution.personas.map((persona) => (
-            <article
-              key={persona.index}
-              className="flex flex-col justify-between border border-[#24282E] bg-[#121519] p-5"
-            >
-              <div>
-                <h3 className="font-mono text-[13px] font-bold tracking-[0.06em] text-[#F5F4EE]">
-                  {persona.index} / {persona.title}
-                </h3>
-                <div className="mt-3 inline-block border border-[#363C44] bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#CCFF00]">
-                  [ {persona.metric} ]
+          {distribution.personas.map((persona) => {
+            const metric = splitMetric(persona.metric);
+
+            return (
+              <article
+                key={persona.index}
+                className="flex flex-col border border-[#24282E] bg-[#121519] p-5"
+              >
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-[11px] font-bold text-[#CCFF00]">
+                    {persona.index}
+                  </span>
+                  <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#F5F4EE]">
+                    {persona.title}
+                  </h3>
                 </div>
-                <p className="mt-4 font-sans text-[14px] leading-[1.6] text-[#F5F4EE]/90">
+
+                <p className="mt-4 break-words font-display text-[22px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#CCFF00] sm:text-[24px]">
+                  {metric.primary}
+                </p>
+                {metric.suffix ? (
+                  <p className="mt-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#F5F4EE]">
+                    {metric.suffix}
+                  </p>
+                ) : null}
+
+                <p className="mt-3 line-clamp-2 font-sans text-[13px] leading-[1.5] text-[#F5F4EE]/90">
                   {persona.description}
                 </p>
-              </div>
-              <p className="mt-5 border-t border-[#24282E] pt-3 font-mono text-[11px] text-[#767E87]">
-                {persona.velocityTag}
-              </p>
-            </article>
-          ))}
+
+                <p className="mt-auto line-clamp-1 border-t border-[#24282E] pt-3 font-mono text-[10px] text-[#767E87]">
+                  {persona.velocityTag}
+                </p>
+              </article>
+            );
+          })}
         </div>
 
         {/* Multi-Channel Auto-Pitch Interactive Generator */}
         <div className="mt-8 border border-[#24282E] bg-[#121519]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#24282E] px-5 py-3.5">
-            <h3 className="font-mono text-[12px] font-bold tracking-[0.06em] text-[#F5F4EE]">
+            <h3 className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#F5F4EE]">
               {distribution.generatorTitle}
             </h3>
             <div
@@ -176,36 +202,38 @@ export function DistributionAutoPitchSection({ distribution }: DistributionAutoP
               tabIndex={0}
               className="lk-focus-ring grid grid-cols-1 divide-y divide-[#24282E] lg:grid-cols-2 lg:divide-x lg:divide-y-0"
             >
-              {/* Left: Copyable Generated Message */}
+              {/* Left: Copyable Generated Message (clamped, never the full wall of text) */}
               <div className="p-5">
-                <p className="font-mono text-[11px] text-[#767E87]">
+                <p className="font-mono text-[10px] tracking-[0.08em] text-[#767E87]">
                   GENERATED TEXT // READY TO BROADCAST
                 </p>
-                <pre className="mt-3 overflow-x-auto whitespace-pre-wrap border border-[#24282E] bg-[#0C0E10] p-4 font-mono text-[12px] leading-[1.65] text-[#F5F4EE]">
+                <p
+                  title={activeChannel.copyText}
+                  className="mt-3 line-clamp-4 whitespace-pre-line break-words border border-[#24282E] bg-[#0C0E10] p-4 font-mono text-[12px] leading-[1.6] text-[#F5F4EE]"
+                >
                   {activeChannel.copyText}
-                </pre>
-                <div className="mt-4 flex flex-wrap items-center justify-end gap-2.5">
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => handleCopy(activeChannel.copyText, activeChannel.id)}
                     className="lk-focus-ring min-h-[44px] border border-[#F5F4EE] bg-transparent px-4 font-mono text-[12px] font-semibold text-[#F5F4EE] transition-colors hover:bg-[#181C21]"
                   >
-                    {copyLabel(activeChannel.id, "[ Salin Teks ]", "[ Tersalin ]")}
+                    {copyLabel(activeChannel.id, "Salin", "Tersalin")}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleCopy(activeChannel.deepLink, `${activeChannel.id}_link`)
-                    }
-                    className="lk-focus-ring min-h-[44px] bg-[#CCFF00] px-4 font-sans text-[13px] font-bold text-[#0C0E10] transition-colors hover:bg-[#D9FF3D]"
+                  <Link
+                    href={activeChannel.deepLink}
+                    className="lk-focus-ring inline-flex min-h-[44px] items-center bg-[#CCFF00] px-4 font-sans text-[13px] font-bold text-[#0C0E10] transition-colors hover:bg-[#D9FF3D]"
                   >
-                    {copyLabel(
-                      `${activeChannel.id}_link`,
-                      activeChannel.primaryActionLabel,
-                      "Deep Link Tersalin"
-                    )}
-                  </button>
+                    Buka Deep Link -&gt;
+                  </Link>
                 </div>
+
+                <p className="mt-2 break-all font-mono text-[10px] text-[#767E87]">
+                  {activeChannel.deepLink}
+                </p>
+
                 <p role="status" aria-live="polite" className="sr-only">
                   {copyFeedback
                     ? copyFeedback.ok
@@ -218,12 +246,12 @@ export function DistributionAutoPitchSection({ distribution }: DistributionAutoP
               {/* Right: Context-Aware Deep-Link Storefront Greeting Preview */}
               <div className="flex flex-col justify-between p-5">
                 <div>
-                  <p className="font-mono text-[11px] text-[#767E87]">
-                    CONTEXT-AWARE DEEP-LINK GREETING // LIVE STOREFRONT PREVIEW
+                  <p className="font-mono text-[10px] tracking-[0.08em] text-[#767E87]">
+                    CONTEXT-AWARE DEEP-LINK GREETING
                   </p>
-                  <div className="mt-3 inline-block border border-[#363C44] bg-[#0C0E10] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#CCFF00]">
+                  <span className="mt-3 inline-block max-w-full break-words border border-[#363C44] bg-[#0C0E10] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#CCFF00]">
                     [ {activeChannel.contextTag} ]
-                  </div>
+                  </span>
 
                   <div className="mt-4 border border-[#24282E] bg-[#0C0E10] p-4">
                     <div className="flex items-start gap-3">
@@ -242,8 +270,8 @@ export function DistributionAutoPitchSection({ distribution }: DistributionAutoP
                   </div>
                 </div>
 
-                <p className="mt-4 font-mono text-[11px] text-[#767E87]">
-                  [ BUYER ENTRY: 0 LOGIN REQUIRED // DIRECT HAGGLING ENGAGED ]
+                <p className="mt-4 font-mono text-[10px] text-[#767E87]">
+                  [ BUYER ENTRY: 0 LOGIN // DIRECT HAGGLING ENGAGED ]
                 </p>
               </div>
             </div>
