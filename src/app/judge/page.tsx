@@ -48,45 +48,69 @@ const steps: Step[] = [
   },
   {
     n: "05",
-    action: "Cek dashboard penjual",
-    expect: "HITL queue terbuka dengan token lapakkilat-demo.",
+    action: "Cek dashboard SaaS",
+    expect: "KPI omzet, kartu HITL, dan tabel lelang terisi; token lapakkilat-demo.",
     path: "/seller/dashboard/bazar-kemang",
     note: "Butuh app penuh (npm run dev).",
   },
 ];
 
-const rubricRows = [
+type EvidenceLink = { label: string; href: string };
+
+type RubricRow = {
+  criterion: string;
+  weight: string;
+  where: readonly EvidenceLink[];
+  evidence: string;
+};
+
+const rubricRows: readonly RubricRow[] = [
   {
     criterion: "Agen AI + HITL",
     weight: "25%",
-    evidence: "Langkah 2 dan 3; Pane B ranking, Pane C approval.",
+    where: [
+      { label: "Mesin Tawar", href: "/#mesin-tawar" },
+      { label: "Dashboard SaaS", href: "/seller/dashboard/bazar-kemang" },
+    ],
+    evidence: "Langkah 2 dan 3; Pane C approval, kartu HITL dashboard.",
   },
   {
     criterion: "Fungsionalitas",
     weight: "20%",
-    evidence: "Langkah 1 sampai 5; tawar hingga deal terkunci.",
+    where: [
+      { label: "Cara Kerja", href: "/#cara-kerja" },
+      { label: "Demo", href: "/demo/split" },
+    ],
+    evidence: "Langkah 1 sampai 5; tawar sampai deal terkunci, KPI naik.",
   },
   {
     criterion: "Problem-solution",
     weight: "20%",
-    evidence: "Header dan Langkah 2; Time-Value ganti tawar manual.",
+    where: [{ label: "Segmen Pasar", href: "/#segmen-pasar" }],
+    evidence: "Time-Value untuk EO bazar, UMKM cuci gudang, kolektor.",
   },
   {
     criterion: "Arsitektur",
     weight: "15%",
-    evidence: "Tabel tool di halaman ini; batas safe vs sensitive.",
+    where: [{ label: "Sistem & Keamanan", href: "/#sistem-keamanan" }],
+    evidence: "Tabel tool di halaman ini; floor terisolasi, safe vs sensitive.",
   },
   {
     criterion: "UI/UX",
     weight: "10%",
-    evidence: "Demo 3 pane dan storefront yang mobile-first.",
+    where: [
+      { label: "Demo", href: "/demo/split" },
+      { label: "Dashboard SaaS", href: "/seller/dashboard/bazar-kemang" },
+    ],
+    evidence: "Pane A/B/C, storefront mobile-first, dashboard SaaS.",
   },
   {
     criterion: "Dampak",
     weight: "10%",
-    evidence: "Storefront publik, bundel hemat, omzet penjual.",
+    where: [{ label: "Dashboard SaaS", href: "/seller/dashboard/bazar-kemang" }],
+    evidence: "KPI omzet, tabel lelang, bundel tersisa, storefront publik.",
   },
-] as const;
+];
 
 const safeTools = [
   {
@@ -193,6 +217,10 @@ export default function JudgeGuidePage() {
               Panduan Juri
             </p>
           </div>
+
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#767E87]">
+            Landing SaaS + Dashboard SaaS
+          </p>
 
           <div className="mt-5 h-px w-10 bg-[#CCFF00]" aria-hidden="true" />
 
@@ -317,7 +345,18 @@ export default function JudgeGuidePage() {
                   </td>
                   <td className="block px-0 py-1 text-[12px] leading-relaxed text-[#A3AAB2] sm:table-cell sm:px-3 sm:py-3 sm:text-[13px]">
                     <MobileCellLabel>Bukti</MobileCellLabel>
-                    <span className="mt-0.5 block sm:mt-0">{row.evidence}</span>
+                    <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 sm:mt-0">
+                      {row.where.map((target) => (
+                        <a
+                          key={target.href}
+                          href={target.href}
+                          className="inline-flex min-h-[24px] items-center font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#CCFF00] underline underline-offset-2 transition-colors hover:text-[#F5F4EE]"
+                        >
+                          {target.label}
+                        </a>
+                      ))}
+                    </span>
+                    <span className="mt-0.5 block sm:mt-1">{row.evidence}</span>
                   </td>
                 </tr>
               ))}

@@ -70,6 +70,13 @@ Alias `/s/demo-bazar-kemang` dan `/app/storefront/*` di-rewrite ke rute kanonik.
 - Login seller memakai satu magic token bersama, bukan akun per penjual.
 - Empat zip distribusi masih ada di riwayat git (di luar build).
 
+## Layout SaaS (terbaru)
+
+- Landing `/` memakai `src/components/landing-saas/` (6 seksi: hero, cara kerja, mesin tawar, segmen pasar, sistem & keamanan, CTA/footer).
+- Dashboard `/seller/dashboard/[id]` memakai `src/components/seller-dashboard/` (sidebar 240px, 4 KPI, HITL card, tabel lelang Time-Value, intelligence rail).
+- Copy audit: landing 807 kata, dashboard 241, judge 392, storefront 116, item 94, demo 218. Semua 0 paragraf >140 karakter.
+- Responsif 150/150 dan Pages 63/63 setelah migrasi.
+
 ## Struktur
 
 ```

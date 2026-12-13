@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" role="img" aria-label="Scene Decomposition 5-Item Bounding Box Overlay">
+  <title>LapakKilat-Agent Scene Decomposition Overlay</title>
+  <g stroke="#CCFF00" stroke-width="2.5">
+    <!-- 01 Lampu -->
+    <rect x="130" y="96" width="320" height="400" fill="#CCFF00" fill-opacity="0.06"/>
+    <!-- 02 Rak Buku -->
+    <rect x="488" y="135" width="380" height="315" fill="#CCFF00" fill-opacity="0.06"/>
+    <!-- 03 Helm -->
+    <rect x="1030" y="140" width="370" height="335" fill="#CCFF00" fill-opacity="0.06"/>
+    <!-- 04 Keyboard -->
+    <rect x="260" y="535" width="600" height="275" fill="#CCFF00" fill-opacity="0.06"/>
+    <!-- 05 Tas -->
+    <rect x="945" y="495" width="490" height="335" fill="#CCFF00" fill-opacity="0.06"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">
+    <rect x="130" y="64" width="160" height="32" fill="#CCFF00"/>
+    <text x="142" y="87" fill="#0C0E10">01: Lampu</text>
+    <rect x="488" y="103" width="195" height="32" fill="#CCFF00"/>
+    <text x="500" y="126" fill="#0C0E10">02: Rak Buku</text>
+    <rect x="1030" y="108" width="145" height="32" fill="#CCFF00"/>
+    <text x="1042" y="131" fill="#0C0E10">03: Helm</text>
+    <rect x="260" y="503" width="195" height="32" fill="#CCFF00"/>
+    <text x="272" y="526" fill="#0C0E10">04: Keyboard</text>
+    <rect x="945" y="463" width="135" height="32" fill="#CCFF00"/>
+    <text x="957" y="486" fill="#0C0E10">05: Tas</text>
+  </g>
+</svg>

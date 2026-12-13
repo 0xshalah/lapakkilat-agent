@@ -44,6 +44,51 @@
   /* Typography */
   --lk-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --lk-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ===== Merged: SaaS dashboard kit (lapakkilat-agent-saas-dashboard-kit) ===== */
+  --lk-saas-canvas: #0c0e10;
+  --lk-saas-sidebar: #0f1216;
+  --lk-saas-card: #121519;
+  --lk-saas-hover: #181c22;
+  --lk-saas-border: #24282e;
+  --lk-saas-border-strong: #363c44;
+
+  --lk-saas-ink: #f5f4ee;
+  --lk-saas-muted: #8b929a;
+  --lk-saas-subtle: #666e77;
+
+  --lk-saas-volt: #ccff00;
+  --lk-saas-volt-hover: #d9ff3d;
+  --lk-saas-amber: #f59e0b;
+  --lk-saas-red: #e5484d;
+  --lk-saas-emerald: #10b981;
+
+  /* ===== Merged: SaaS full-view landing kit (lapakkilat-agent-saas-landing-fullview-kit) ===== */
+  --lk-canvas: #0c0e10;
+  --lk-surface: #121519;
+  --lk-surface-elevated: #171b20;
+  --lk-border: #24282e;
+  --lk-border-strong: #343a43;
+  --lk-ink-primary: #f5f4ee;
+  --lk-ink-secondary: #8b929a;
+  --lk-ink-muted: #68707a;
+  --lk-accent-volt: #ccff00;
+  --lk-accent-volt-hover: #b8e600;
+  --lk-accent-amber: #f59e0b;
+
+  /* Light storefront preview polarity (WCAG AA). */
+  --lk-chalk-card: #ffffff;
+  --lk-chalk-border: #dcd9ce;
+  --lk-chalk-ink: #0c0e10;
+  /* Kit calls this --lk-chalk-muted (#4a515a); renamed because the local
+   * --lk-chalk-muted above is already #e8e6dc and must stay untouched. */
+  --lk-chalk-ink-muted: #4a515a;
+
+  /* Radius scale (2px / 4px only: no pill capsules). */
+  --lk-radius-sm: 2px;
+  --lk-radius-md: 4px;
+  --lk-radius-card: 2px;
+  --lk-radius-control: 2px;
 }
 
 /* Utility classes referenced by ported components. */
@@ -80,6 +125,24 @@
 .lk-focus-ring-light:focus-visible,
 .lk-focus-light:focus-visible {
   outline: 2px solid var(--lk-emerald-aa);
+  outline-offset: 2px;
+}
+
+/* Merged from kit sources. Note: .lk-grid-bg above stays the SVG
+ * carbon-hairline-grid version, the landing kit gradient variant was not merged. */
+.lk-card {
+  background-color: var(--lk-surface);
+  border: 1px solid var(--lk-border);
+  border-radius: var(--lk-radius-md);
+}
+
+.lk-saas-focus:focus-visible {
+  outline: 2px solid var(--lk-saas-volt);
+  outline-offset: 2px;
+}
+
+.lk-focus:focus-visible {
+  outline: 2px solid var(--lk-accent-volt);
   outline-offset: 2px;
 }
 

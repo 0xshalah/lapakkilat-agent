@@ -1,0 +1,46 @@
+/* LapakKilat-Agent SaaS Full-View Landing Tokens
+ * Dual-Polarity Swiss Neo-Industrial (Sharp 2px-4px corners only, no pill capsules, no purple gradients, no neon glow)
+ */
+:root {
+  --lk-canvas: #0C0E10;
+  --lk-surface: #121519;
+  --lk-surface-elevated: #171B20;
+  --lk-border: #24282E;
+  --lk-border-strong: #343A43;
+  --lk-ink-primary: #F5F4EE;
+  --lk-ink-secondary: #8B929A;
+  --lk-ink-muted: #68707A;
+  --lk-accent-volt: #CCFF00;
+  --lk-accent-volt-hover: #B8E600;
+  --lk-accent-amber: #F59E0B;
+
+  /* Light Storefront Preview Polarity (WCAG AA) */
+  --lk-chalk: #F5F4EE;
+  --lk-chalk-card: #FFFFFF;
+  --lk-chalk-border: #DCD9CE;
+  --lk-chalk-ink: #0C0E10;
+  --lk-chalk-muted: #4A515A;
+  --lk-emerald-aa: #087A42;
+
+  --lk-radius-sm: 2px;
+  --lk-radius-md: 4px;
+}
+
+.lk-grid-bg {
+  background-color: var(--lk-canvas);
+  background-image:
+    linear-gradient(to right, rgba(36, 40, 46, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 40, 46, 0.35) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.lk-card {
+  background-color: var(--lk-surface);
+  border: 1px solid var(--lk-border);
+  border-radius: var(--lk-radius-md);
+}
+
+.lk-focus:focus-visible {
+  outline: 2px solid var(--lk-accent-volt);
+  outline-offset: 2px;
+}

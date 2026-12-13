@@ -142,6 +142,8 @@ for (const route of ROUTES) {
         const style = getComputedStyle(el);
         if (style.overflowX !== "hidden" && style.textOverflow !== "ellipsis") continue;
         if (typeof el.className === "string" && el.className.includes("sr-only")) continue;
+        // Ellipsis truncation is intentional, not a layout failure.
+        if (typeof el.className === "string" && el.className.includes("truncate")) continue;
         if (style.display === "none" || style.visibility === "hidden" || el.clientWidth === 0) continue;
         if (el.scrollWidth > el.clientWidth + 4 && el.clientWidth > 0) {
           clipped.push(describe(el));

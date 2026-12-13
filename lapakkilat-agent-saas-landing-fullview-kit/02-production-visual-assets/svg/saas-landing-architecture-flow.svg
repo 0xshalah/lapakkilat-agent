@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 140" fill="none" role="img" aria-label="Alur Sistem LapakKilat-Agent">
+  <title>LapakKilat-Agent 4-Step Autonomous Flow</title>
+  <rect width="1120" height="140" fill="#0C0E10"/>
+  <g stroke="#24282E" stroke-width="1.5">
+    <rect x="20" y="24" width="236" height="92" rx="4" fill="#121519"/>
+    <rect x="302" y="24" width="236" height="92" rx="4" fill="#121519"/>
+    <rect x="584" y="24" width="236" height="92" rx="4" fill="#121519"/>
+    <rect x="866" y="24" width="234" height="92" rx="4" fill="#121519" stroke="#CCFF00"/>
+  </g>
+  <g font-family="Plus Jakarta Sans, sans-serif" fill="#F5F4EE" font-weight="700" font-size="18" text-anchor="middle">
+    <text x="138" y="68">Input Foto</text>
+    <text x="420" y="68">Pecah &amp; Crop</text>
+    <text x="702" y="68">Mesin Tawar</text>
+    <text x="983" y="68" fill="#CCFF00">Persetujuan</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" fill="#8B929A" font-size="11" text-anchor="middle">
+    <text x="138" y="92">1 FOTO / VIDEO 5 DTK</text>
+    <text x="420" y="92">GEMINI 2.5 + REMBG</text>
+    <text x="702" y="92">ZERO-TRUST LADDER</text>
+    <text x="983" y="92">HITL + ATOMIC LOCK</text>
+  </g>
+  <g stroke="#CCFF00" stroke-width="2" stroke-linecap="square">
+    <line x1="262" y1="70" x2="294" y2="70"/>
+    <polyline points="286,62 294,70 286,78"/>
+    <line x1="544" y1="70" x2="576" y2="70"/>
+    <polyline points="568,62 576,70 568,78"/>
+    <line x1="826" y1="70" x2="858" y2="70"/>
+    <polyline points="850,62 858,70 850,78"/>
+  </g>
+</svg>

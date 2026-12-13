@@ -78,10 +78,11 @@ rm(path.join(OUT_DIR, "next.config.ts"));
 const ctaRewrite = [
   ['"/seller/new"', '"/demo/split"'],
   ['"/seller/dashboard/demo"', '"/demo/split"'],
+  ['"/seller/dashboard/bazar-kemang"', '"/demo/split"'],
   ['"/s/demo-bazar-kemang"', '"/demo/split"'],
   ['"/s/bazar-kemang', '"/demo/split'],
 ];
-for (const file of ["src/content/landing-content.id.json", "src/content/hero-content.id.json"]) {
+for (const file of ["src/content/landing-content.id.json", "src/content/hero-content.id.json", "src/content/landing-saas-content.id.json"]) {
   const full = path.join(OUT_DIR, file);
   let text = fs.readFileSync(full, "utf8");
   let hits = 0;

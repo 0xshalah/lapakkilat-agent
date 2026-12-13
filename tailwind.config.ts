@@ -56,6 +56,51 @@ const config: Config = {
           red: "#e5484d",
         },
         bazaar: { emerald: "#087a42" },
+        /* Merged: lapakkilat-agent-saas-dashboard-kit */
+        saas: {
+          canvas: "#0c0e10",
+          sidebar: "#0f1216",
+          card: "#121519",
+          hover: "#181c22",
+          border: "#24282e",
+          "border-strong": "#363c44",
+          ink: "#f5f4ee",
+          muted: "#8b929a",
+          subtle: "#666e77",
+          volt: "#ccff00",
+          "volt-hover": "#d9ff3d",
+          amber: "#f59e0b",
+          red: "#e5484d",
+          emerald: "#10b981",
+        },
+        /* Merged: lapakkilat-agent-saas-landing-fullview-kit */
+        landing: {
+          canvas: "#0c0e10",
+          surface: "#121519",
+          elevated: "#171b20",
+          border: "#24282e",
+          "border-strong": "#343a43",
+          ink: "#f5f4ee",
+          "ink-secondary": "#8b929a",
+          "ink-muted": "#68707a",
+          "ink-soft": "#c2c7ce",
+          volt: "#ccff00",
+          "volt-hover": "#b8e600",
+          amber: "#f59e0b",
+          chalk: "#f5f4ee",
+          "chalk-card": "#ffffff",
+          "chalk-border": "#dcd9ce",
+          "chalk-ink": "#0c0e10",
+          "chalk-muted": "#4a515a",
+          emerald: "#087a42",
+        },
+        /* Shared trade states across both kits */
+        state: {
+          emerald: "#10b981",
+          amber: "#f59e0b",
+          red: "#e5484d",
+          volt: "#ccff00",
+        },
       },
       fontFamily: {
         display: [
@@ -87,6 +132,9 @@ const config: Config = {
       borderRadius: {
         none: "0px",
         sharp: "2px",
+        /* Merged kit scale. Aliases only: no pill capsules. */
+        card: "4px",
+        control: "2px",
       },
     },
   },
